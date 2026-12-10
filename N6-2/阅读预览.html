@@ -7372,7 +7372,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'font.sans-serif'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Microsoft YaHei'</span><span class="p">,</span> <span class="s1">'SimHei'</span><span class="p">,</span> <span class="s1">'DejaVu Sans'</span><span class="p">],</span>
@@ -7490,7 +7490,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># 再试0、0.8；0 &lt;= q &lt;= 0.9</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># 再试0、0.8；0 &lt;= q &lt;= 0.9</span>
 <span class="n">theta_deg</span> <span class="o">=</span> <span class="mi">40</span>  <span class="c1"># 射线与+x轴夹角，0到90度</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">q</span> <span class="o">&lt;=</span> <span class="mf">0.9</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">theta_deg</span> <span class="o">&lt;=</span> <span class="mi">90</span><span class="p">):</span>
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'请使用题面范围。'</span><span class="p">)</span>
@@ -7562,7 +7562,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>以球心为原点、$OP$ 为 $x$ 轴，质点为 $P=(r,0,0)$。同一轴坐标 $x$ 上的球面点组成圆环。环上相对两点到 $P$ 距离相同，横向分力相反，轴向分力相同，因此每圈合力只沿轴。</p>
 <p><img alt="圆环上的相对两点、距离s与轴向投影" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png?v=R5-Reader-20261210"/></p>
-<p>图中的①②③分别说明三个关系：①的金色椭圆表示同一个圆环，$Q,Q'$ 是环上相对的两点；②只画几何关系，$QH$ 是环半径，$QP=s$，$HP=r-x$；③再单独画这两点对 $P$ 的引力。上下两个横向分量抵消，朝左的两个轴向分量相加。最下方把合力单独画出，避免它与原来的分力箭头重叠。</p>
+<p>图中的三栏可以对照阅读：①的金色椭圆表示同一个圆环，$Q,Q'$ 是环上相对的两点；②只画几何关系，$QH$ 是环半径，$QP=s$，$HP=r-x$；③再单独画这两点对 $P$ 的引力。上下两个横向分量抵消，朝左的两个轴向分量相加。最下方把合力单独画出，避免它与原来的分力箭头重叠。</p>
 <p>还需知道窄球面带有多少质量。若半径与轴的夹角为 $\theta$，圈周长是 $2\pi R\sin\theta$，经线弧宽是 $R|\mathrm d\theta|$。切线垂直于半径，弧宽在轴上的投影为 $|\mathrm dx|=R\sin\theta|\mathrm d\theta|$，于是</p>
 <p>$$\mathrm dA=2\pi R\sin\theta\,R|\mathrm d\theta|=2\pi R|\mathrm dx|.$$</p>
 <p><img alt="球面带的弧宽与轴向宽度" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png?v=R5-Reader-20261210"/></p>
@@ -7605,7 +7605,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="mf">1.5</span>  <span class="c1"># 本题比较1.5与0.5</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="mf">1.5</span>  <span class="c1"># 本题比较1.5与0.5</span>
 <span class="n">n</span> <span class="o">=</span> <span class="mi">2000</span>
 <span class="n">answer</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># 当前q下归一化的径向合力</span>
 <span class="n">u</span><span class="p">,</span> <span class="n">terms</span> <span class="o">=</span> <span class="n">ring_terms</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
@@ -7653,7 +7653,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>左图画每条带的径向贡献，右图从球壳左端开始，一圈一圈累加。$P$ 在壳外时，各圈都朝球心拉，贡献都是负的。$P$ 在壳内时，有些圈向左拉，有些向右拉，右图的累加值会先偏离零，最后又回到零。这也说明，不能只比较最近和最远的两片，就判断整壳的合力。</p>
-<p>把所有力的大小相加，会丢掉横向抵消和轴向投影。将每圈的轴向分量相加后，就可以继续计算积分，看看哪些位置的球壳引力与中心质量的引力精确相同。</p>
+<p>把所有力的大小相加，会丢掉横向抵消和轴向投影。接下来把各圈的轴向分量写进积分，看看哪些位置的球壳引力与中心质量的引力精确相同。</p>
 </div>
 </div>
 </div>
@@ -7703,7 +7703,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">q_values</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">]</span>  <span class="c1"># 再试[0.99,1.01]，不含1</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">q_values</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">]</span>  <span class="c1"># 再试[0.99,1.01]，不含1</span>
 <span class="n">ns</span> <span class="o">=</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span><span class="mi">160</span><span class="p">,</span><span class="mi">640</span><span class="p">,</span><span class="mi">2560</span><span class="p">,</span><span class="mi">10240</span><span class="p">]</span>
 <span class="n">fig</span><span class="p">,</span><span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'位置q    圆环数    绝对误差'</span><span class="p">)</span>
@@ -7803,7 +7803,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># 核心半径与R之比；再试0.25、0.8</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># 核心半径与R之比；再试0.25、0.8</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.2</span> <span class="o">&lt;=</span> <span class="n">c</span> <span class="o">&lt;=</span> <span class="mf">0.9</span><span class="p">:</span>
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'c须在[0.2,0.9]内。'</span><span class="p">)</span>
 <span class="n">qs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">500</span><span class="p">),</span><span class="n">c</span><span class="p">])</span>
@@ -7889,7 +7889,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.2</span><span class="p">,</span><span class="mf">2.0</span>  <span class="c1"># 1 &lt; a &lt; b &lt;= 20；再试b=5</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.2</span><span class="p">,</span><span class="mf">2.0</span>  <span class="c1"># 1 &lt; a &lt; b &lt;= 20；再试b=5</span>
 <span class="n">n</span> <span class="o">=</span> <span class="mi">8</span>  <span class="c1"># 再试32；正整数</span>
 <span class="n">answer</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">1</span><span class="o">&lt;</span><span class="n">a</span><span class="o">&lt;</span><span class="n">b</span><span class="o">&lt;=</span><span class="mi">20</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="mi">1</span><span class="o">&lt;=</span><span class="n">n</span><span class="o">&lt;=</span><span class="mi">10000</span><span class="p">):</span>
@@ -7968,7 +7968,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'6-2-C1'</span><span class="p">,</span> <span class="s1">'6-2-C2'</span><span class="p">]:</span>
+<div class="highlight hl-python"><pre><span></span><span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'6-2-C1'</span><span class="p">,</span> <span class="s1">'6-2-C2'</span><span class="p">]:</span>
     <span class="n">item</span> <span class="o">=</span> <span class="n">checks</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="p">{</span><span class="s1">'状态'</span><span class="p">:</span><span class="s1">'尚未运行本题'</span><span class="p">,</span> <span class="s1">'参数'</span><span class="p">:</span><span class="kc">None</span><span class="p">})</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">item</span><span class="p">[</span><span class="s1">'状态'</span><span class="p">],</span> <span class="s1">'所核参数'</span><span class="p">,</span> <span class="n">item</span><span class="p">[</span><span class="s1">'参数'</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'数值已通过'</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s1">'状态'</span><span class="p">]</span><span class="o">==</span><span class="s1">'已通过'</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">checks</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="s1">'题（共2题）'</span><span class="p">)</span>
