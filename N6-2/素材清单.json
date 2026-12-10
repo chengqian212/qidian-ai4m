@@ -1,0 +1,748 @@
+{
+  "unit": "N6-2_牛顿的球壳",
+  "version": "R4-GitHub-20261210",
+  "requirements": {
+    "body_experiments": 6,
+    "html_count": 3,
+    "video_count": 1,
+    "frontier_cards": 3,
+    "user_override": "本轮明确要求每部分仅1代码实验，覆盖原9至11项总配额"
+  },
+  "components": {
+    "opening": [
+      "c00"
+    ],
+    "story": [
+      "c02",
+      "c06",
+      "c10",
+      "c14",
+      "c18",
+      "c22"
+    ],
+    "thought_experiment": [
+      "c02",
+      "c06",
+      "c10",
+      "c14",
+      "c18",
+      "c22"
+    ],
+    "prediction": [
+      "c07",
+      "c14"
+    ],
+    "core_calculation": [
+      "c07",
+      "c08",
+      "c19",
+      "c20"
+    ],
+    "loophole": [
+      "c03",
+      "c07",
+      "c22"
+    ],
+    "modern_comparison": [
+      "c05",
+      "c11",
+      "c13",
+      "c15",
+      "c17"
+    ],
+    "explanation": [
+      "c05",
+      "c09",
+      "c13",
+      "c17",
+      "c21",
+      "c25"
+    ],
+    "completion": [
+      "c25",
+      "c26"
+    ],
+    "frontier_cards": [
+      "c28",
+      "c29",
+      "c30"
+    ]
+  },
+  "learning_design": {
+    "experiments": [
+      {
+        "id": "6-2-L1",
+        "task_cells": [
+          "c02",
+          "c03"
+        ],
+        "code_cells": [
+          "c04"
+        ]
+      },
+      {
+        "id": "6-2-L2",
+        "task_cells": [
+          "c06",
+          "c07"
+        ],
+        "code_cells": [
+          "c08"
+        ]
+      },
+      {
+        "id": "6-2-L3",
+        "task_cells": [
+          "c10",
+          "c11"
+        ],
+        "code_cells": [
+          "c12"
+        ]
+      },
+      {
+        "id": "6-2-L4",
+        "task_cells": [
+          "c14",
+          "c15"
+        ],
+        "code_cells": [
+          "c16"
+        ]
+      },
+      {
+        "id": "6-2-L5",
+        "task_cells": [
+          "c18",
+          "c19"
+        ],
+        "code_cells": [
+          "c20"
+        ]
+      },
+      {
+        "id": "6-2-L6",
+        "task_cells": [
+          "c22",
+          "c23"
+        ],
+        "code_cells": [
+          "c24"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "S1",
+        "title": "壳内配对",
+        "cell_ids": [
+          "c02",
+          "c03",
+          "c04",
+          "c05"
+        ],
+        "experiment_ids": [
+          "6-2-L1"
+        ]
+      },
+      {
+        "id": "S2",
+        "title": "圆环分量",
+        "cell_ids": [
+          "c06",
+          "c07",
+          "c08",
+          "c09"
+        ],
+        "experiment_ids": [
+          "6-2-L2"
+        ]
+      },
+      {
+        "id": "S3",
+        "title": "积分结果",
+        "cell_ids": [
+          "c10",
+          "c11",
+          "c12",
+          "c13"
+        ],
+        "experiment_ids": [
+          "6-2-L3"
+        ]
+      },
+      {
+        "id": "S4",
+        "title": "同心薄层",
+        "cell_ids": [
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ],
+        "experiment_ids": [
+          "6-2-L4"
+        ]
+      },
+      {
+        "id": "S5",
+        "title": "变力做功",
+        "cell_ids": [
+          "c18",
+          "c19",
+          "c20",
+          "c21"
+        ],
+        "experiment_ids": [
+          "6-2-L5"
+        ]
+      },
+      {
+        "id": "S6",
+        "title": "液体压力",
+        "cell_ids": [
+          "c22",
+          "c23",
+          "c24",
+          "c25"
+        ],
+        "experiment_ids": [
+          "6-2-L6"
+        ]
+      }
+    ]
+  },
+  "resources": [
+    {
+      "id": "6-2-H1",
+      "type": "interactive",
+      "storage": "github",
+      "path": "https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2a_%E7%90%83%E5%A3%B3%E5%9C%86%E7%8E%AF.html",
+      "cell_ids": [
+        "c07"
+      ],
+      "status": "generated",
+      "description": "I6-2a_球壳圆环",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "881384d7ca453e37b0a9b7cc8d9ce5311d3ad82960a0ca3cd7dbd3097e1f5d6a",
+      "verification": {
+        "content": "inherited_or_program_checked",
+        "frontend": "pending"
+      },
+      "role": "deep_model",
+      "local_path": "../交互/I6-2a_球壳圆环.html",
+      "url": "https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2a_%E7%90%83%E5%A3%B3%E5%9C%86%E7%8E%AF.html"
+    },
+    {
+      "id": "6-2-H3",
+      "type": "interactive",
+      "storage": "github",
+      "path": "https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2b_%E5%AE%9E%E5%BF%83%E7%90%83%E5%BC%95%E5%8A%9B.html",
+      "cell_ids": [
+        "c00",
+        "c03",
+        "c15"
+      ],
+      "status": "generated",
+      "description": "I6-2b_实心球引力",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "72c28079592b2a4126bd45704870958f9b4b67139ee9dd5feced21cf5e61bcd2",
+      "verification": {
+        "content": "inherited_or_program_checked",
+        "frontend": "pending"
+      },
+      "role": "entry_model",
+      "local_path": "../交互/I6-2b_实心球引力.html",
+      "url": "https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2b_%E5%AE%9E%E5%BF%83%E7%90%83%E5%BC%95%E5%8A%9B.html"
+    },
+    {
+      "id": "6-2-H2",
+      "type": "interactive",
+      "storage": "github",
+      "path": "https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2c_%E5%86%85%E9%83%A8%E5%8F%8D%E6%BC%94.html",
+      "cell_ids": [
+        "c14"
+      ],
+      "status": "generated",
+      "description": "I6-2c_内部反演",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "aad6e54b8fc1c50addc8b584deefa6fdaeb2bdb0671c2c811d3b59294b479049",
+      "verification": {
+        "content": "inherited_or_program_checked",
+        "frontend": "pending"
+      },
+      "role": "deep_model",
+      "local_path": "../交互/I6-2c_内部反演.html",
+      "url": "https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2c_%E5%86%85%E9%83%A8%E5%8F%8D%E6%BC%94.html"
+    },
+    {
+      "id": "6-2-F1",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png",
+      "cell_ids": [
+        "c06",
+        "c07"
+      ],
+      "status": "generated",
+      "description": "E6-2_球外情境",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "bd570614e93813f3c1abd3d67afb8e1a16a5febad55261f0ef9fc00c3e31e192",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/E6-2_球外情境.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png"
+    },
+    {
+      "id": "6-2-F2",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E9%97%B8%E9%97%A8%E6%83%85%E5%A2%83.png",
+      "cell_ids": [
+        "c22"
+      ],
+      "status": "generated",
+      "description": "E6-2_闸门情境",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "3737ca502160eb9cdffbc82e21cf2e0eac821c006685b25179c7f4d649efaddb",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/E6-2_闸门情境.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E9%97%B8%E9%97%A8%E6%83%85%E5%A2%83.png"
+    },
+    {
+      "id": "6-2-F3",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2a_%E7%AA%84%E9%94%A5%E9%85%8D%E5%AF%B9.png",
+      "cell_ids": [
+        "c03"
+      ],
+      "status": "generated",
+      "description": "F6-2a_窄锥配对",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "4869320c782cf32f20e9f23052fdd9d3c6ef0f87b2c808f5549604db5acd5807",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2a_窄锥配对.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2a_%E7%AA%84%E9%94%A5%E9%85%8D%E5%AF%B9.png"
+    },
+    {
+      "id": "6-2-F4",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png",
+      "cell_ids": [
+        "c07"
+      ],
+      "status": "generated",
+      "description": "F6-2b_圆环分量",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "fc28018d2e51444814194fb7c7caea05b8232ce50a69e417b8901327f5c2ea2f",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2b_圆环分量.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png"
+    },
+    {
+      "id": "6-2-F5",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2c_%E8%96%84%E7%90%83%E5%A3%B3%E6%A8%A1%E5%9E%8B.png",
+      "cell_ids": [
+        "c00"
+      ],
+      "status": "generated",
+      "description": "F6-2c_薄球壳模型",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "2be0e9c1ca533f7acc79b8a6f3032e9d31bed897849bc85152aeeb65116c27be",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2c_薄球壳模型.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2c_%E8%96%84%E7%90%83%E5%A3%B3%E6%A8%A1%E5%9E%8B.png"
+    },
+    {
+      "id": "6-2-F6",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2d_%E7%AD%89%E9%9D%A2%E7%A7%AF%E7%90%83%E9%9D%A2%E7%89%87.png",
+      "cell_ids": [
+        "c02"
+      ],
+      "status": "generated",
+      "description": "F6-2d_等面积球面片",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "28b7c2c9c6bb3f96fc880d8a5f07e270917789f77cf09dc26f5741fc34b4d160",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2d_等面积球面片.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2d_%E7%AD%89%E9%9D%A2%E7%A7%AF%E7%90%83%E9%9D%A2%E7%89%87.png"
+    },
+    {
+      "id": "6-2-F7",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2e_%E4%B8%A4%E7%AB%AF%E6%B3%95%E7%BA%BF%E4%B8%8E%E8%A7%92.png",
+      "cell_ids": [
+        "c03"
+      ],
+      "status": "generated",
+      "description": "F6-2e_两端法线与角",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "9a3542ef60cb4d21e1eea70b579523c25be35780d3f2e9088224f713b8c4f05b",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2e_两端法线与角.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2e_%E4%B8%A4%E7%AB%AF%E6%B3%95%E7%BA%BF%E4%B8%8E%E8%A7%92.png"
+    },
+    {
+      "id": "6-2-F8",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2f_%E7%AB%8B%E4%BD%93%E8%A7%92%E4%B8%8E%E7%BC%A9%E6%94%BE.png",
+      "cell_ids": [
+        "c03"
+      ],
+      "status": "generated",
+      "description": "F6-2f_立体角与缩放",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "28555eee10432fd596700285d3bb2dd71cd258960d1ad16a7293e4625ca4a127",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2f_立体角与缩放.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2f_%E7%AB%8B%E4%BD%93%E8%A7%92%E4%B8%8E%E7%BC%A9%E6%94%BE.png"
+    },
+    {
+      "id": "6-2-F9",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2g_%E9%9D%A2%E7%A7%AF%E6%8A%95%E5%BD%B1.png",
+      "cell_ids": [
+        "c03"
+      ],
+      "status": "generated",
+      "description": "F6-2g_面积投影",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "83716f5e6968fc457c23fa35aeaeb14328b2033cf94b716ab5f171f4ee791480",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2g_面积投影.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2g_%E9%9D%A2%E7%A7%AF%E6%8A%95%E5%BD%B1.png"
+    },
+    {
+      "id": "6-2-F10",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png",
+      "cell_ids": [
+        "c07"
+      ],
+      "status": "generated",
+      "description": "F6-2h_球面带宽度",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "7355de9f2ab221bfdbb12a2b05af3f6c4e3ee891495fab83d88309355a201a8d",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2h_球面带宽度.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png"
+    },
+    {
+      "id": "6-2-F19",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2i_%E7%AA%84%E9%94%A5%E5%8F%97%E5%8A%9B%E6%80%BB%E7%BB%93.png",
+      "cell_ids": [
+        "c03"
+      ],
+      "status": "generated",
+      "description": "F6-2i_窄锥受力总结",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "080698bc043c1f1f12f90c0489afbbc2c679ac1816462351afd6b8d78424472c",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2i_窄锥受力总结.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2i_%E7%AA%84%E9%94%A5%E5%8F%97%E5%8A%9B%E6%80%BB%E7%BB%93.png"
+    },
+    {
+      "id": "6-2-F20",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png",
+      "cell_ids": [
+        "c10"
+      ],
+      "status": "generated",
+      "description": "F6-2j_内外距离",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "e1ca80480be23c417f97645f9e1e27dbb3bffdbf1057e2f9e55761099a0b2cae",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2j_内外距离.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png"
+    },
+    {
+      "id": "6-2-F21",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png",
+      "cell_ids": [
+        "c15"
+      ],
+      "status": "generated",
+      "description": "F6-2k_薄层合成",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "0a7f1153725b1e643aa051141b341c3210bfcf651e6abc3136e497d4cfa96501",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2k_薄层合成.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png"
+    },
+    {
+      "id": "6-2-F22",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png",
+      "cell_ids": [
+        "c17"
+      ],
+      "status": "generated",
+      "description": "F6-2l_球外等效",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "bf6b5680ec39b5860b466461d527d0fdb32a8a212f3c1ab6288a0eeb1775a352",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2l_球外等效.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png"
+    },
+    {
+      "id": "6-2-F23",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png",
+      "cell_ids": [
+        "c29"
+      ],
+      "status": "generated",
+      "description": "F6-2m_偏差来源",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "c7ef1a49dd8bc4f657618fdbb4cb848702d9999de845969358e514aabe8c3558",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2m_偏差来源.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png"
+    },
+    {
+      "id": "6-2-F11",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png",
+      "cell_ids": [
+        "c18"
+      ],
+      "status": "generated",
+      "description": "做功",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "1e29b8995e5f70cfeb1f2c842f4e9165b37ff71d948030280fb50d20872c55bc",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/做功.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png"
+    },
+    {
+      "id": "6-2-F12",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png",
+      "cell_ids": [
+        "c14",
+        "c28"
+      ],
+      "status": "generated",
+      "description": "反演",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "2d8a25f695f166411d26839c64f548772d09e1faa658994520b4e6d42bb7cc11",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/反演.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png"
+    },
+    {
+      "id": "6-2-F13",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%A3%B3%E9%9D%A2.png",
+      "cell_ids": [
+        "c13"
+      ],
+      "status": "generated",
+      "description": "壳面",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "9c4e99671cd0d31c0a29e4b0bec590eb2237f1a2eef6eca36d8dd5e34c268f2b",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/壳面.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%A3%B3%E9%9D%A2.png"
+    },
+    {
+      "id": "6-2-F14",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%BF%AB%E9%80%9F.png",
+      "cell_ids": [
+        "c30"
+      ],
+      "status": "generated",
+      "description": "快速",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "f9c54842905a96a9b335f4fd30c9c90ff42c7f93a080763458b8781a604a7f5a",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/快速.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%BF%AB%E9%80%9F.png"
+    },
+    {
+      "id": "6-2-F15",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E6%A3%80%E9%AA%8C.png",
+      "cell_ids": [
+        "c29"
+      ],
+      "status": "generated",
+      "description": "检验",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "d9a86f6a063f207421c15fc2cb02b07ceccee2ba1a1d75586028a2a75c1afb01",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/检验.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E6%A3%80%E9%AA%8C.png"
+    },
+    {
+      "id": "6-2-F16",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png",
+      "cell_ids": [
+        "c14"
+      ],
+      "status": "generated",
+      "description": "球体",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "2e25e46aa9696fdfcce9875717321273a0be021649da2d2d89fb4c00afaad131",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/球体.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png"
+    },
+    {
+      "id": "6-2-F17",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E8%B0%B1%E7%B3%BB.png",
+      "cell_ids": [
+        "c31"
+      ],
+      "status": "generated",
+      "description": "谱系",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "79a046a806a51ff64166cb0693c957c65b579b24a8311d603b2aef09060f3ace",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "role": "genealogy",
+      "local_path": "../图示/谱系.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E8%B0%B1%E7%B3%BB.png"
+    },
+    {
+      "id": "6-2-F18",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E9%97%B8%E9%97%A8.png",
+      "cell_ids": [
+        "c23"
+      ],
+      "status": "generated",
+      "description": "闸门",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "3b4c637d50493f149e64c716b0312fdabe8cb0534b1e514712c47ef9a043df50",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/闸门.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E9%97%B8%E9%97%A8.png"
+    },
+    {
+      "id": "6-2-V1",
+      "type": "video",
+      "storage": "github",
+      "path": "https://chengqian212.github.io/qidian-ai4m/N6-2/%E8%A7%86%E9%A2%91/V6-2a_%E7%90%83%E5%A3%B3%E4%B8%8E%E5%9C%86%E7%8E%AF.mp4",
+      "cell_ids": [
+        "c13"
+      ],
+      "status": "generated",
+      "description": "V6-2a_球壳与圆环",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "c2e19023f1b36c7936709c0842d502ca7f94b564a89a9c1c74c28fc2592f8dfb",
+      "verification": {
+        "content": "inherited_or_program_checked",
+        "frontend": "pending"
+      },
+      "local_path": "../视频/V6-2a_球壳与圆环.mp4",
+      "url": "https://chengqian212.github.io/qidian-ai4m/N6-2/%E8%A7%86%E9%A2%91/V6-2a_%E7%90%83%E5%A3%B3%E4%B8%8E%E5%9C%86%E7%8E%AF.mp4"
+    }
+  ],
+  "reference_mode": "github",
+  "publication": {
+    "repository": "chengqian212/qidian-ai4m",
+    "branch": "main",
+    "unit_path": "N6-2",
+    "resource_mode": "github",
+    "pages_base": "https://chengqian212.github.io/qidian-ai4m/N6-2/",
+    "raw_base": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/",
+    "version": "R4-GitHub-20261210"
+  }
+}

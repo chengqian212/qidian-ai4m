@@ -1,0 +1,9 @@
+nbformat
+nbclient
+nbconvert
+ipykernel
+beautifulsoup4
+numpy
+matplotlib
+pillow
+# 重制视频还需要 manim、ffmpeg 和可用中文字体。

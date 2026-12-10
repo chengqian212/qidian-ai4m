@@ -1,0 +1,144 @@
+{
+  "figures": [
+    {
+      "file": "F6-2c_薄球壳模型.png",
+      "role": "question",
+      "explains": "从实心球到薄壳；同一个P与不同半径薄壳的位置关系",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "F6-2d_等面积球面片.png",
+      "role": "question",
+      "explains": "等面积近远片与整壳合力不同；不预先给答案",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "F6-2a_窄锥配对.png",
+      "role": "process",
+      "explains": "以P为共同顶点，正反射线到同一球面的两个端点",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "F6-2e_两端法线与角.png",
+      "role": "process",
+      "explains": "两端法线与窄锥轴的锐角相等",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "F6-2f_立体角与缩放.png",
+      "role": "process",
+      "explains": "辅助球面截片随半径平方缩放",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "F6-2g_面积投影.png",
+      "role": "process",
+      "explains": "切平面微元的射线投影面积等于dA cosα",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "F6-2i_窄锥受力总结.png",
+      "role": "result",
+      "explains": "面积距离补偿对应同一个P处的等大反向力",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "F6-2b_圆环分量.png",
+      "role": "process",
+      "explains": "三维圆环与平面截面对应；横向分力抵消与轴向合成",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "F6-2h_球面带宽度.png",
+      "role": "process",
+      "explains": "局部切线三角形解释弧宽到轴宽的sinθ投影",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "E6-2_球外情境.png",
+      "role": "question",
+      "explains": "球外测量的R/r/M与P对象",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "F6-2j_内外距离.png",
+      "role": "question",
+      "explains": "内外两种最近端与最远端；不预泄露预测答案",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "壳面.png",
+      "role": "process",
+      "explains": "接近壳面位置与非零间隙",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "球体.png",
+      "role": "question",
+      "explains": "同一个P下的两组层，文字引线直接对应具体球壳",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "F6-2k_薄层合成.png",
+      "role": "result",
+      "explains": "外层零作用加内层中心质量等效得到M(r)",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "F6-2l_球外等效.png",
+      "role": "result",
+      "explains": "同一个球心的质量叠加解释开场地球问题",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "反演.png",
+      "role": "question",
+      "explains": "两个模型公平比较的相同r、R和M；空核心外部明确标出",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "做功.png",
+      "role": "question",
+      "explains": "在相同位置画出外力和引力，力箭头长度按1/r²比例",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "E6-2_闸门情境.png",
+      "role": "question",
+      "explains": "闸门尺寸与水面；不预画切条答案",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "闸门.png",
+      "role": "process",
+      "explains": "明确h/H/dh/b和压力方向，删除无支点的力臂说法",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "检验.png",
+      "role": "question",
+      "explains": "用通用扭秤原理说明引力到转动的观测链，不冒充论文装置",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "F6-2m_偏差来源.png",
+      "role": "question",
+      "explains": "两个不同改变条件的对照，不直接给出非零残差结论",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "快速.png",
+      "role": "question",
+      "explains": "源间距、中心距离与投影力明确，区分近似和实际作用",
+      "source": "制作材料/R4_绘制教学图.py"
+    },
+    {
+      "file": "谱系.png",
+      "role": "genealogy",
+      "explains": "教学联系不暗示历史因果；三个追问按对应前提对齐",
+      "source": "制作材料/R4_绘制教学图.py"
+    }
+  ],
+  "geometry_checks": "sphere intersections, equal normal angles, ring radius and local tangent projection constructed analytically",
+  "research_diagram": "General torsion-balance principle, not a reconstruction; Lee 2020 abstract rechecked https://arxiv.org/abs/2002.11761"
+}

@@ -1,0 +1,33 @@
+{
+  "runtime": "离线 HTML 已内置依赖；运行展示不需要 Python、Node.js、npm 或 pip。",
+  "browser": "需要支持 WebGL 和 JavaScript 的浏览器。",
+  "development": {
+    "build": "Python 3.10+，仅标准库；本机核验版本 3.10.4。",
+    "verification": "Node.js 18+，仅内置模块；本机核验版本 24.14.1。",
+    "commands_from_this_folder": [
+      "python build.py",
+      "node verify-math.cjs",
+      "node verify-workflow.cjs"
+    ],
+    "output": "../实心球的引力_离线单文件.html",
+    "verification_scope": "数学与CPU流程检查；流程测试使用模拟DOM/渲染器，不能代替浏览器视觉和真实指针实测。"
+  },
+  "bundled": [
+    {
+      "name": "Three.js",
+      "version": "r160",
+      "file": "vendor/three.min.js",
+      "license": "MIT",
+      "license_file": "vendor/LICENSE-three.txt",
+      "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
+    },
+    {
+      "name": "MathJax",
+      "version": "3.2.2",
+      "file": "vendor/tex-svg.js",
+      "license": "Apache-2.0",
+      "license_file": "vendor/LICENSE-mathjax.txt",
+      "sha256": "d4295dc33744836935c1399feece5159577b34c5c8ffb9f1c6324cd82e03a882"
+    }
+  ]
+}

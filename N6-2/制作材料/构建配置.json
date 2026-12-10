@@ -1,0 +1,214 @@
+{
+  "mode": "sources",
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Python 3",
+      "language": "python",
+      "name": "python3"
+    },
+    "language_info": {
+      "name": "python",
+      "version": "3.12.16"
+    },
+    "revision": "R4-20261210",
+    "source_of_truth": "源稿与制作材料/构建配置.json"
+  },
+  "cells": [
+    {
+      "id": "c00",
+      "cell_type": "markdown",
+      "path": "源稿/00_开场.md",
+      "metadata": {}
+    },
+    {
+      "id": "c01",
+      "cell_type": "code",
+      "path": "源稿/01_准备.py",
+      "metadata": {
+        "jupyter": {
+          "source_hidden": true
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "cell_type": "markdown",
+      "path": "源稿/02_壳内情境.md",
+      "metadata": {}
+    },
+    {
+      "id": "c03",
+      "cell_type": "markdown",
+      "path": "源稿/03_壳内配对.md",
+      "metadata": {}
+    },
+    {
+      "id": "c04",
+      "cell_type": "code",
+      "path": "源稿/04_壳内实验.py",
+      "metadata": {}
+    },
+    {
+      "id": "c05",
+      "cell_type": "markdown",
+      "path": "源稿/05_壳内解释.md",
+      "metadata": {}
+    },
+    {
+      "id": "c06",
+      "cell_type": "markdown",
+      "path": "源稿/06_壳外情境.md",
+      "metadata": {}
+    },
+    {
+      "id": "c07",
+      "cell_type": "markdown",
+      "path": "源稿/07_圆环讲解.md",
+      "metadata": {}
+    },
+    {
+      "id": "c08",
+      "cell_type": "code",
+      "path": "源稿/08_圆环实验.py",
+      "metadata": {}
+    },
+    {
+      "id": "c09",
+      "cell_type": "markdown",
+      "path": "源稿/09_圆环解释.md",
+      "metadata": {}
+    },
+    {
+      "id": "c10",
+      "cell_type": "markdown",
+      "path": "源稿/10_积分情境.md",
+      "metadata": {}
+    },
+    {
+      "id": "c11",
+      "cell_type": "markdown",
+      "path": "源稿/11_积分推导.md",
+      "metadata": {}
+    },
+    {
+      "id": "c12",
+      "cell_type": "code",
+      "path": "源稿/12_积分实验.py",
+      "metadata": {}
+    },
+    {
+      "id": "c13",
+      "cell_type": "markdown",
+      "path": "源稿/13_积分解释.md",
+      "metadata": {}
+    },
+    {
+      "id": "c14",
+      "cell_type": "markdown",
+      "path": "源稿/14_球体情境.md",
+      "metadata": {}
+    },
+    {
+      "id": "c15",
+      "cell_type": "markdown",
+      "path": "源稿/15_球体讲解.md",
+      "metadata": {}
+    },
+    {
+      "id": "c16",
+      "cell_type": "code",
+      "path": "源稿/16_球体实验.py",
+      "metadata": {}
+    },
+    {
+      "id": "c17",
+      "cell_type": "markdown",
+      "path": "源稿/17_球体解释.md",
+      "metadata": {}
+    },
+    {
+      "id": "c18",
+      "cell_type": "markdown",
+      "path": "源稿/18_做功情境.md",
+      "metadata": {}
+    },
+    {
+      "id": "c19",
+      "cell_type": "markdown",
+      "path": "源稿/19_做功计算.md",
+      "metadata": {}
+    },
+    {
+      "id": "c20",
+      "cell_type": "code",
+      "path": "源稿/20_做功实验.py",
+      "metadata": {}
+    },
+    {
+      "id": "c21",
+      "cell_type": "markdown",
+      "path": "源稿/21_做功解释.md",
+      "metadata": {}
+    },
+    {
+      "id": "c22",
+      "cell_type": "markdown",
+      "path": "源稿/22_压力情境.md",
+      "metadata": {}
+    },
+    {
+      "id": "c23",
+      "cell_type": "markdown",
+      "path": "源稿/23_压力计算.md",
+      "metadata": {}
+    },
+    {
+      "id": "c24",
+      "cell_type": "code",
+      "path": "源稿/24_压力实验.py",
+      "metadata": {}
+    },
+    {
+      "id": "c25",
+      "cell_type": "markdown",
+      "path": "源稿/25_压力解释与回扣.md",
+      "metadata": {}
+    },
+    {
+      "id": "c26",
+      "cell_type": "code",
+      "path": "源稿/26_统计.py",
+      "metadata": {}
+    },
+    {
+      "id": "c27",
+      "cell_type": "markdown",
+      "path": "源稿/27_前沿入口.md",
+      "metadata": {}
+    },
+    {
+      "id": "c28",
+      "cell_type": "markdown",
+      "path": "源稿/28_P1.md",
+      "metadata": {}
+    },
+    {
+      "id": "c29",
+      "cell_type": "markdown",
+      "path": "源稿/29_P2.md",
+      "metadata": {}
+    },
+    {
+      "id": "c30",
+      "cell_type": "markdown",
+      "path": "源稿/30_P3.md",
+      "metadata": {}
+    },
+    {
+      "id": "c31",
+      "cell_type": "markdown",
+      "path": "源稿/31_文献.md",
+      "metadata": {}
+    }
+  ]
+}
