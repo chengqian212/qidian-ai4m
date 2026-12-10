@@ -5,154 +5,154 @@
       "role": "question",
       "explains": "从实心球到薄壳；同一个P与不同半径薄壳的位置关系",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "均匀实心球的同心薄壳分解"
+      "title": "实心球分成一层层薄球壳"
     },
     {
       "file": "F6-2d_等面积球面片.png",
       "role": "question",
       "explains": "等面积近远片与整壳合力不同；不预先给答案",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "等面积球面微元到偏心质点的距离"
+      "title": "等面积的近片和远片到P的距离"
     },
     {
       "file": "F6-2a_窄锥配对.png",
       "role": "process",
       "explains": "以P为共同顶点，正反射线到同一球面的两个端点",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "反向窄锥截取的近端与远端球面微元"
+      "title": "窄锥截出的近片和远片"
     },
     {
       "file": "F6-2f_立体角与缩放.png",
       "role": "process",
       "explains": "辅助球面截片随半径平方缩放",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "相同立体角下截面面积的平方距离关系"
+      "title": "同一窄锥在两个辅助球面上截出的面积"
     },
     {
       "file": "F6-2i_窄锥受力总结.png",
       "role": "result",
       "explains": "面积距离补偿对应同一个P处的等大反向力",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "球面微元面积增长与引力衰减的补偿"
+      "title": "远片面积更大，两片引力相等"
     },
     {
       "file": "F6-2b_圆环分量.png",
       "role": "process",
       "explains": "三维圆环与平面截面对应；横向分力抵消与轴向合成",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "球壳圆环的空间位置与分力合成"
+      "title": "圆环的位置与各部分引力的方向"
     },
     {
       "file": "E6-2_球外情境.png",
       "role": "question",
       "explains": "球外测量的R/r/M与P对象",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "球外测量中的球壳半径与球心距离"
+      "title": "球壳半径R与球心到P的距离r"
     },
     {
       "file": "F6-2j_内外距离.png",
       "role": "question",
       "explains": "内外两种最近端与最远端；不预泄露预测答案",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "球壳内外测量点的最近与最远距离"
+      "title": "P在壳内外时的最近和最远距离"
     },
     {
       "file": "壳面.png",
       "role": "process",
       "explains": "接近壳面位置与非零间隙",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "近壳面测量点与球壳表面的间隙"
+      "title": "P与球壳表面之间的间隙"
     },
     {
       "file": "球体.png",
       "role": "question",
       "explains": "同一个P下的两组层，文字引线直接对应具体球壳",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "测量半径与内外同心薄壳的位置关系"
+      "title": "P以内和包住P的两类球层"
     },
     {
       "file": "F6-2k_薄层合成.png",
       "role": "result",
       "explains": "外层零作用加内层中心质量等效得到M(r)",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "内外球层引力的分解与合成"
+      "title": "各层球壳的引力相加"
     },
     {
       "file": "F6-2l_球外等效.png",
       "role": "result",
       "explains": "同一个球心的质量叠加解释开场地球问题",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "球对称质量分布的外部引力等效"
+      "title": "球外引力等于球心处总质量的引力"
     },
     {
       "file": "反演.png",
       "role": "question",
       "explains": "两个模型公平比较的相同r、R和M；空核心外部明确标出",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "等总质量模型的内部质量分布比较"
+      "title": "总质量相同、内部密度不同的两个球"
     },
     {
       "file": "做功.png",
       "role": "question",
       "explains": "在相同位置画出外力和引力，力箭头长度按1/r²比例",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "径向缓慢搬运中的外力与引力"
+      "title": "向外搬运物体时的拉力与引力"
     },
     {
       "file": "检验.png",
       "role": "question",
       "explains": "用通用扭秤原理说明引力到转动的观测链，不冒充论文装置",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "扭秤测量微弱引力的原理与信号链"
+      "title": "扭秤怎样测量微弱引力"
     },
     {
       "file": "F6-2m_偏差来源.png",
       "role": "question",
       "explains": "两个不同改变条件的对照，不直接给出非零残差结论",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "引力规律与面密度对微元配对的影响"
+      "title": "引力规律或密度改变后的近片和远片"
     },
     {
       "file": "快速.png",
       "role": "question",
       "explains": "源间距、中心距离与投影力明确，区分近似和实际作用",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "双点源引力与中心质量近似的比较"
+      "title": "两个点质量的引力与中心质量近似"
     },
     {
       "file": "谱系.png",
       "role": "genealogy",
       "explains": "教学联系不暗示历史因果；三个追问按对应前提对齐",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "球壳引力方法与前沿研究问题的联系"
+      "title": "本节方法与三个前沿问题的联系"
     },
     {
       "file": "F6-2g_面积投影.png",
       "role": "process",
       "explains": "从原球壳近端A放大，区分实际面积与垂直射线的截面面积",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "反向窄锥球面微元的局部投影"
+      "title": "球壳小片的实际面积与投影面积"
     },
     {
       "file": "F6-2h_球面带宽度.png",
       "role": "process",
       "explains": "窄带展开解释面积乘积，切线三角形解释dx与经线弧宽的关系",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "窄球面带的面积与轴向宽度"
+      "title": "球面窄带的周长、弧宽与面积"
     },
     {
       "file": "F6-2n_径向力推导.png",
       "role": "process",
       "explains": "单片平方反比力乘轴向投影，整圈累加后得到dm的径向力",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "圆环微元引力的径向投影与合成"
+      "title": "圆环小片的引力及其向心分量"
     },
     {
       "file": "F6-2o_归一化几何量.png",
       "role": "question",
       "explains": "同一球壳内外的r与R定义、环坐标x及归一化q的物理含义",
       "source": "制作材料/R4_绘制教学图.py",
-      "title": "圆环求和中的几何量与无量纲坐标"
+      "title": "圆环求和中R、r、x的含义"
     }
   ],
   "geometry_checks": "sphere intersections, equal normal angles, ring radius and local tangent projection constructed analytically",

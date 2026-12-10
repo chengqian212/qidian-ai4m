@@ -93,7 +93,9 @@ for rad,col,label in [(1,GOLD,r'$\mathrm{d}\Omega$'),(2.5,TEAL,r'$s^2\mathrm{d}\
  yy=-.60 if rad==1 else -.88
  dimension(ax,(0,yy),(rad,yy),'1' if rad==1 else r'$s$',(0,-.10),col)
 for theta in [-.23,.23]:segment(ax,p,(2.5*np.cos(theta),2.5*np.sin(theta)),GRAY,1.1)
-note(fig,'两块弧面都以 P 为球心；这里解释空间开口的面积缩放，还没有处理原球壳的倾斜。')
+segment(ax,p,(3.0,0),RED,1.1,ls='--')
+text(ax,1.65,.11,'中心射线 PA',RED,14,ha='center')
+note(fig,'两块弧面都属于以 P 为球心的辅助球面；这里还没有计算球心为 O 的原球壳小片面积。')
 save(fig,'F6-2f_立体角与缩放','process','辅助球面截片随半径平方缩放')
 
 fig,axs=canvas('质量更多与距离更远，在平方反比下恰好补偿',2)
