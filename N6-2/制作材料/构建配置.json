@@ -10,7 +10,7 @@
       "name": "python",
       "version": "3.12.16"
     },
-    "revision": "R11-Prose-20261210",
+    "revision": "R12-Emphasis-20261210",
     "source_of_truth": "源稿与制作材料/构建配置.json"
   },
   "cells": [

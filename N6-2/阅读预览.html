@@ -7350,7 +7350,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="6-2-%E7%89%9B%E9%A1%BF%E7%9A%84%E7%90%83%E5%A3%B3">6-2 牛顿的球壳<a class="anchor-link" href="#6-2-%E7%89%9B%E9%A1%BF%E7%9A%84%E7%90%83%E5%A3%B3">¶</a></h1><p>站在地面上时，你脚下的岩石离你很近，地球另一侧的岩石离你很远。假如每一小块岩石都按距离的平方反比吸引你，为什么算地球的引力时，却常把全部质量写在球心？</p>
+<h1 id="6-2-%E7%89%9B%E9%A1%BF%E7%9A%84%E7%90%83%E5%A3%B3">6-2 牛顿的球壳<a class="anchor-link" href="#6-2-%E7%89%9B%E9%A1%BF%E7%9A%84%E7%90%83%E5%A3%B3">¶</a></h1><p>站在地面上时，你脚下的岩石离你很近，地球另一侧的岩石离你很远。假如每一小块岩石都按距离的平方反比吸引你，<strong>为什么算地球的引力时，却常把全部质量写在球心？</strong></p>
 <p>下面用一个密度均匀的实心球来研究这个问题。模型中的 $O$ 是球心，红色的 $P$ 是测量引力的位置；先把它放在球内，方便同时观察包住它和位于它以内的薄层。我们每次只算其中一层：暂时拿开其他各层，足够薄的一层就可以近似成一个空心球壳。先弄清单层怎样吸引 $P$，再把各层的作用相加。</p>
 <p>可以先从“整体展示”看起：拖动空白处旋转球体，用“剖面”按钮切换剖切显示，再拖动红色的 $P$ 改变位置。观察哪些球层包住 $P$，哪些位于它以内。这里先看清两类球层的位置关系，后文再逐步解释窄锥、圆环和相应的公式。</p>
 <iframe allow="fullscreen" allowfullscreen="" height="820" loading="eager" src="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2b_%E5%AE%9E%E5%BF%83%E7%90%83%E5%BC%95%E5%8A%9B.html" style="display:block;width:100%;height:820px;border:0;border-radius:16px;background:#0e141c;" title="三维交互：一颗球的引力，怎样算？" width="100%"></iframe>
@@ -7681,7 +7681,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>左图画每条带的径向贡献，右图从球壳左端开始，一圈一圈累加。$P$ 在壳外时，各圈都朝球心拉，贡献都是负的。$P$ 在壳内时，有些圈向左拉，有些向右拉，右图的累加值会先偏离零，最后又回到零。这也说明，不能只比较最近和最远的两片，就判断整壳的合力。</p>
+<p>左图画每条带的径向贡献，右图从球壳左端开始，一圈一圈累加。$P$ 在壳外时，<strong>各圈都朝球心拉，贡献都是负的</strong>。$P$ 在壳内时，有些圈向左拉，有些向右拉，右图的累加值会先偏离零，最后又回到零。这也说明，不能只比较最近和最远的两片，就判断整壳的合力。</p>
 <p>把所有力的大小相加，会丢掉横向抵消和轴向投影。接下来把各圈的轴向分量写进积分，看看哪些位置的球壳引力与中心质量的引力精确相同。</p>
 </div>
 </div>
@@ -7707,7 +7707,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>前面比较了几个位置的数值结果，现在继续用积分说明，为什么结论适用于所有壳外位置。关键是最近距离：壳外为 $r-R$，壳内为 $R-r$，统一写成 $|r-R|$。换元后，这个区别决定积分是保留一个非零结果，还是两端恰好相减为零。</p>
+<p>前面比较了几个位置的数值结果，现在继续用积分说明，为什么结论适用于所有壳外位置。关键是最近距离：<strong>壳外为 $r-R$，壳内为 $R-r$，统一写成 $|r-R|$</strong>。换元后，这个区别决定积分是保留一个非零结果，还是两端恰好相减为零。</p>
 <details><summary>展开积分证明：用距离 s 换元，并分别代入内外两种下限</summary>
 <p>先记向内分量中的积分为</p>
 <p>$$I=\int_{-R}^{R}\dfrac{r-x}{(R^2+r^2-2rx)^{\frac{3}{2}}}\,\mathrm dx,\qquad F_{\rm 内}=2\pi Gm\sigma RI.$$</p>
@@ -7817,10 +7817,10 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>用 $a$ 表示某一薄层到球心的距离。若密度只随 $a$ 变化，记为 $\rho(a)$，就称质量分布具有球对称性：内层可以比外层密，但同一层各处密度相同。本节只讨论密度非负、有限且分段连续的情况，允许密度在分层边界处跳变。半径为 $a$、厚度为 $\mathrm da$ 的薄层，体积近似为球面面积乘厚度；取微元后，其质量为</p>
+<p>用 $a$ 表示某一薄层到球心的距离。若密度只随 $a$ 变化，记为 $\rho(a)$，就称质量分布具有球对称性：内层可以比外层密，但<strong>同一层各处密度相同</strong>。本节只讨论密度非负、有限且分段连续的情况，允许密度在分层边界处跳变。半径为 $a$、厚度为 $\mathrm da$ 的薄层，体积近似为球面面积乘厚度；取微元后，其质量为</p>
 <p>$$\mathrm dM=4\pi\rho(a)a^2\,\mathrm da.$$</p>
 <p>若质点在整颗球外 $r&gt;R$，它在每层之外。各层等效到同一个球心，质量相加就有 $F_r=-\dfrac{GMm}{r^2}$。</p>
-<p>若 $0&lt;r&lt;R$，半径 $a&gt;r$ 的层包住质点，贡献为零；只有 $a&lt;r$ 的层参与合力。记半径 $r$ 内的质量为 $M(r)$，便有</p>
+<p>若 $0&lt;r&lt;R$，半径 $a&gt;r$ 的层包住质点，贡献为零；<strong>只有 $a&lt;r$ 的层参与合力</strong>。记半径 $r$ 内的质量为 $M(r)$，便有</p>
 <p>$$M(r)=\int_0^r4\pi\rho(a)a^2\,\mathrm da,\qquad F_r=-\dfrac{GmM(r)}{r^2}.$$</p>
 <p><img alt="各层球壳的引力相加" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/061ba88c0516c4dc0bea1c743b2f8d72b30505d3/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png?v=R11-Prose-20261210"/></p>
 <p>这里的“外侧球层”是指它的半径 $a$ 大于测量距离 $r$，所以这层壳反而包住 $P$。对照图中的前两栏，可以先问“这一层包住 $P$ 吗”，再判断适合用壳内还是壳外的结论。也可在<a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2b_%E5%AE%9E%E5%BF%83%E7%90%83%E5%BC%95%E5%8A%9B.html">同一个三维入口模型</a>中保持 $P$ 不动，分别查看外层窄锥和内层圆环。</p>
@@ -7874,10 +7874,10 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>均匀球中，半径 $r$ 内的质量占总质量的比例，等于体积比 $\dfrac{r^3}{R^3}$，所以</p>
 <p>$$F_r=-\dfrac{GMmr}{R^3}\qquad(0\le r&lt;R).$$</p>
-<p>它在内部随 $r$ 线性变化，只有球心为零。薄球壳内部却处处为零，两颗球在内部的区别，正是由这些薄层的质量分布造成的。</p>
-<p>把质量集中到半径 $cR$ 的核心后，在核心内仍有 $\dfrac{M(r)}{M}=\left(\dfrac{r}{cR}\right)^3$，引力大小也随 $r$ 线性增加，只是增大得更快；走出核心后便按平方反比减弱。因此 B 的引力大小在核心边界达到最大。两模型的总质量相同，又都具有球对称性，所以在 $r&gt;R$ 处给出完全相同的引力。仅测外部引力，无法分辨它们的内部差别，前沿卡 P1 会继续讨论这个限制。</p>
+<p><strong>它在内部随 $r$ 线性变化，只有球心为零</strong>。薄球壳内部却处处为零，两颗球在内部的区别，正是由这些薄层的质量分布造成的。</p>
+<p>把质量集中到半径 $cR$ 的核心后，在核心内仍有 $\dfrac{M(r)}{M}=\left(\dfrac{r}{cR}\right)^3$，引力大小也随 $r$ 线性增加，只是增大得更快；走出核心后便按平方反比减弱。因此 B 的引力大小在核心边界达到最大。<strong>两模型的总质量相同，又都具有球对称性，所以在 $r&gt;R$ 处给出完全相同的引力</strong>。仅测外部引力，无法分辨它们的内部差别，前沿卡 P1 会继续讨论这个限制。</p>
 <h3 id="%E5%9B%9E%E5%88%B0%E5%BC%80%E5%A4%B4%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E8%83%BD%E6%8A%8A%E5%9C%B0%E7%90%83%E8%B4%A8%E9%87%8F%E5%86%99%E5%9C%A8%E7%90%83%E5%BF%83">回到开头：为什么能把地球质量写在球心<a class="anchor-link" href="#%E5%9B%9E%E5%88%B0%E5%BC%80%E5%A4%B4%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E8%83%BD%E6%8A%8A%E5%9C%B0%E7%90%83%E8%B4%A8%E9%87%8F%E5%86%99%E5%9C%A8%E7%90%83%E5%BF%83">¶</a></h3><p><img alt="球外引力等于球心处总质量的引力" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/061ba88c0516c4dc0bea1c743b2f8d72b30505d3/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png?v=R11-Prose-20261210"/></p>
-<p>站在球对称天体外，每一层的作用都等效于放在同一球心的质量，所有质量相加就是 $M$，所以引力大小为 $\dfrac{GMm}{r^2}$。这里不要求内部密度处处相同，只要求同一半径上的密度相同。均匀球的表面值可由内外两侧连续取极限得到；它与零厚度薄壳的壳面问题不同。</p>
+<p>站在球对称天体外，每一层的作用都等效于放在同一球心的质量，所有质量相加就是 $M$，所以引力大小为 $\dfrac{GMm}{r^2}$。这里不要求内部密度处处相同，<strong>只要求同一半径上的密度相同</strong>。均匀球的表面值可由内外两侧连续取极限得到；它与零厚度薄壳的壳面问题不同。</p>
 <p>远近不同的局部引力经过方向合成和逐层累加，得到的球外引力就与质量集中在球心时相同，开头的地球问题也由此得到回答。天体的地形、形变和横向密度差异会带来额外的引力变化。接着把物体向外搬运，还可以沿用逐段累加的办法计算所做的功。</p>
 </div>
 </div>
@@ -7903,7 +7903,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C2%E3%80%80%E6%8A%8A%E4%B8%8A%E4%B8%8B%E7%95%8C%E7%AE%97%E5%87%BA%E6%9D%A5">核心计算 <code>6-2-C2</code>　把上下界算出来<a class="anchor-link" href="#%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C2%E3%80%80%E6%8A%8A%E4%B8%8A%E4%B8%8B%E7%95%8C%E7%AE%97%E5%87%BA%E6%9D%A5">¶</a></h3><p>每小段上的力都夹在该段起点力与终点力之间。把“力乘小段位移”累加后，就得到整个功的上下界。功以 $\dfrac{GMm}{R}$ 为单位。</p>
+<h3 id="%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C2%E3%80%80%E6%8A%8A%E4%B8%8A%E4%B8%8B%E7%95%8C%E7%AE%97%E5%87%BA%E6%9D%A5">核心计算 <code>6-2-C2</code>　把上下界算出来<a class="anchor-link" href="#%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C2%E3%80%80%E6%8A%8A%E4%B8%8A%E4%B8%8B%E7%95%8C%E7%AE%97%E5%87%BA%E6%9D%A5">¶</a></h3><p>每小段上的力都夹在该段起点力与终点力之间。<strong>把“力乘小段位移”累加后，就得到整个功的上下界</strong>。功以 $\dfrac{GMm}{R}$ 为单位。</p>
 <p>取 <code>a=1.2,b=2,n=8</code>。图上画的是中点矩形，输出会同时列出用每段起点、中点、终点计算的三个和。再将 <code>n</code> 改为 <code>32</code>，观察上界与下界怎样靠近。把 <code>b</code> 改为 <code>5</code>，比较“起点力乘全程”与精确值的差别。将你计算的外力功填入 <code>answer</code>，绝对容差为 $10^{-4}$。</p>
 <details><summary>提示 1 · 方向</summary>
 <p>缓慢向外移动，外力与位移同向，外力功为正。引力功为负。</p>
@@ -7979,11 +7979,11 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>起点矩形始终盖住相应曲线下面积，终点矩形始终落在它里面，因此真实功被夹在两者之间。分割越细，上下界之差越小，误差范围也随之缩小。中点和在本题通常更准，把它与上下界一起比较，就能判断这次近似的精度。</p>
+<p>起点矩形始终盖住相应曲线下面积，终点矩形始终落在它里面，因此真实功被夹在两者之间。<strong>分割越细，上下界之差越小，误差范围也随之缩小</strong>。中点和在本题通常更准，把它与上下界一起比较，就能判断这次近似的精度。</p>
 <p>让各段长度都趋于零，就得到沿路的功积分。外力功元素为 $\mathrm dW_{\rm 外}=\dfrac{GMm}{r^2}\,\mathrm dr$，因此</p>
 <p>$$W_{\rm 外}=\int_{aR}^{bR}\dfrac{GMm}{r^2}\,\mathrm dr
 =\dfrac{GMm}{R}\left(\dfrac1a-\dfrac1b\right).$$</p>
-<p>引力功取它的负值。若一直搬到无穷远，外力功趋于 $\dfrac{GMm}{aR}$，因为后面的力越来越小。前面固定 $P$，累加不同圆环的分力；这里让 $P$ 移动，累加沿途各小段的功，两次积分的对象不同。</p>
+<p><strong>引力功取它的负值</strong>。若一直搬到无穷远，外力功趋于 $\dfrac{GMm}{aR}$，因为后面的力越来越小。前面固定 $P$，累加不同圆环的分力；这里让 $P$ 移动，累加沿途各小段的功，两次积分的对象不同。</p>
 </div>
 </div>
 </div>
@@ -8048,7 +8048,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P1%E3%80%80%E5%A4%96%E9%83%A8%E5%BC%95%E5%8A%9B%E8%83%BD%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E5%A4%9A%E5%B0%91%E5%86%85%E9%83%A8%E7%BB%93%E6%9E%84">前沿问题卡 P1　外部引力能告诉我们多少内部结构<a class="anchor-link" href="#%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P1%E3%80%80%E5%A4%96%E9%83%A8%E5%BC%95%E5%8A%9B%E8%83%BD%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E5%A4%9A%E5%B0%91%E5%86%85%E9%83%A8%E7%BB%93%E6%9E%84">¶</a></h3><p><img alt="总质量相同、内部密度不同的两个球" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/061ba88c0516c4dc0bea1c743b2f8d72b30505d3/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png?v=R11-Prose-20261210"/></p>
-<p><strong>6-2-P1</strong>　第四部分的两个模型内部不同，外部引力却相同。由内部质量求引力叫正问题；反过来由轨迹或引力推断内部质量分布，叫反问题。两个不同模型产生完全相同的观测时，再精确的这一类观测也不能区分它们。</p>
+<p><strong>6-2-P1</strong>　第四部分的两个模型内部不同，外部引力却相同。由内部质量求引力叫正问题；反过来由轨迹或引力推断内部质量分布，叫反问题。<strong>两个不同模型产生完全相同的观测时，再精确的这一类观测也不能区分它们</strong>。</p>
 <p>真实小天体的形状通常不规则，外部引力也会偏离球对称的结果，这些差异能提供额外信息。Scheeres 等人在 2020 年结合航天器和小行星表面抛出颗粒的轨迹，估计 Bennu 的引力场；再与“按实际形状、内部密度均匀”算出的引力比较，得到质量分布不均匀的证据。[2，摘要及密度不均匀分析小节] 要从这些差异推断内部结构，还需要采用形状和内部质量分区等假设。</p>
 <h4 id="%E4%BB%8E%E5%A4%96%E9%83%A8%E6%AF%94%E8%BE%83%E8%B5%B0%E5%88%B0%E5%86%85%E9%83%A8%E6%AF%94%E8%BE%83">从外部比较走到内部比较<a class="anchor-link" href="#%E4%BB%8E%E5%A4%96%E9%83%A8%E6%AF%94%E8%BE%83%E8%B5%B0%E5%88%B0%E5%86%85%E9%83%A8%E6%AF%94%E8%BE%83">¶</a></h4><p>回到第四部分的交互页和代码，对照上图的两个测量位置。固定 <code>c=0.5</code>，先在外部的 $q=1.5$ 比较，再改到内部的 $q=0.25$。用测量半径内的质量 $M(r)$ 解释：为什么第一次读数相同，第二次不同？如果只在外部增加测量点，能改变结论吗？阅读原论文上述小节时，还可以留意作者采用了哪些形状或分区模型假设，选出其中一项，想一想去掉它后，哪一步推断会缺少依据。</p>
 <details><summary>参考解释</summary>
@@ -8064,7 +8064,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P2%E3%80%80%E5%B9%B3%E6%96%B9%E5%8F%8D%E6%AF%94%E6%80%8E%E6%A0%B7%E6%8E%A5%E5%8F%97%E6%9B%B4%E7%BB%86%E7%9A%84%E6%A3%80%E9%AA%8C">前沿问题卡 P2　平方反比怎样接受更细的检验<a class="anchor-link" href="#%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P2%E3%80%80%E5%B9%B3%E6%96%B9%E5%8F%8D%E6%AF%94%E6%80%8E%E6%A0%B7%E6%8E%A5%E5%8F%97%E6%9B%B4%E7%BB%86%E7%9A%84%E6%A3%80%E9%AA%8C">¶</a></h3><p><img alt="扭秤怎样测量微弱引力" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/061ba88c0516c4dc0bea1c743b2f8d72b30505d3/N6-2/%E5%9B%BE%E7%A4%BA/%E6%A3%80%E9%AA%8C.png?v=R11-Prose-20261210"/></p>
-<p><strong>6-2-P2</strong>　第一部分的面积按距离平方增长，恰好补偿平方反比衰减。但在真实仪器里发现小偏差，还要辨别它来自作用规律，还是来自质量分布、装置间距或其他作用。</p>
+<p><strong>6-2-P2</strong>　第一部分的面积按距离平方增长，恰好补偿平方反比衰减。但在真实仪器里发现小偏差，<strong>还要辨别它来自作用规律，还是来自质量分布、装置间距或其他作用</strong>。</p>
 <p>扭秤把微弱引力转成可测的微小转角。左图是俯视图：悬丝垂直纸面，蓝色悬杆受到两侧吸引体的引力，绕中点转动；灰色虚线标出原方向，红色角弧标出放大后的转角。实验中，吸引体的形状和间距决定预期力矩，需要精确测量，并控制其他干扰。</p>
 <p>Lee 等人在 2020 年用扭秤和旋转吸引体，在 $52\,\mu\mathrm m$ 至 $3.0\,\mathrm{mm}$ 的间距内检验牛顿模型，测量结果与模型相符。[3，摘要] 论文还考察一种随距离增大而迅速减弱的额外作用，称为 Yukawa 型附加作用。当模型把额外作用的强度系数设成与牛顿引力相同时，数据给出的 $95\%$ 置信约束是：作用范围小于 $38.6\,\mu\mathrm m$。</p>
 <h4 id="%E5%85%88%E6%89%BE%E8%83%BD%E9%80%A0%E6%88%90%E5%81%8F%E5%B7%AE%E7%9A%84%E6%9D%A1%E4%BB%B6%EF%BC%8C%E5%86%8D%E8%AF%BB%E5%AE%9E%E9%AA%8C%E8%8C%83%E5%9B%B4">先找能造成偏差的条件，再读实验范围<a class="anchor-link" href="#%E5%85%88%E6%89%BE%E8%83%BD%E9%80%A0%E6%88%90%E5%81%8F%E5%B7%AE%E7%9A%84%E6%9D%A1%E4%BB%B6%EF%BC%8C%E5%86%8D%E8%AF%BB%E5%AE%9E%E9%AA%8C%E8%8C%83%E5%9B%B4">¶</a></h4><p><img alt="引力规律或密度改变后的近片和远片" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/061ba88c0516c4dc0bea1c743b2f8d72b30505d3/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png?v=R11-Prose-20261210"/></p>
@@ -8086,7 +8086,7 @@ a.anchor-link {
 <p>Barnes 与 Hut 在 1986 年提出分层树方法，把空间逐层分成小区域，远处的一组质点先合起来近似计算，从而减少逐对求力的次数。[4，摘要] Dehnen 在 2002 年进一步采用对称的组间作用，并改进判断“哪些组可以近似合并”的条件，兼顾动量守恒、精度和计算量。[5，摘要] 下面先用两个质点检查近似误差从哪里来。完整算法还要应对不均匀的质量分布、不同方向的力互相抵消，以及误差随运动时间积累等问题。</p>
 <h4 id="%E7%94%A8%E4%B8%A4%E4%B8%AA%E6%BA%90%E8%AF%95%E5%87%BA%E5%90%88%E5%B9%B6%E7%9A%84%E4%BB%A3%E4%BB%B7">用两个源试出合并的代价<a class="anchor-link" href="#%E7%94%A8%E4%B8%A4%E4%B8%AA%E6%BA%90%E8%AF%95%E5%87%BA%E5%90%88%E5%B9%B6%E7%9A%84%E4%BB%A3%E4%BB%B7">¶</a></h4><p>对照上图左栏，把各为 $\dfrac{M}{2}$ 的两个源放在 $(0,d,0)$、$(0,-d,0)$，测量点放在 $(r,0,0)$。右栏把分力、实际合力和中心质量的近似力分开画：先抵消横向分量，算出实际轴向力，再与中心质量的结果比较。以 $G=M=m=1$、$d=0.4$ 为例，用计算器核对 $r=1,4,10$，哪些位置的相对误差不超过 $1\%$？最后考虑：若几团引力互相抵消，总合力已很小，每团近似造成的一点误差，会占总合力的多大比例？</p>
 <details><summary>参考解释</summary>
-<p>直接力为 $-\dfrac{r}{(r^2+d^2)^{\frac{3}{2}}}$，中心近似为 $-\dfrac{1}{r^2}$。相对直接力的误差为 $(1+\dfrac{d^2}{r^2})^{\frac{3}{2}}-1$，三处约为 $24.94\%$、$1.50\%$、$0.24\%$，只有 $r=10$ 达到要求。这说明缺少球对称时，中心替代需要距离及误差条件。总力可能因抵消而很小，还须累计绝对误差或选择适当的整体尺度，逐团相对误差不能直接照搬。求长期轨道还要另外控制时间推进误差。</p>
+<p>直接力为 $-\dfrac{r}{(r^2+d^2)^{\frac{3}{2}}}$，中心近似为 $-\dfrac{1}{r^2}$。相对直接力的误差为 $(1+\dfrac{d^2}{r^2})^{\frac{3}{2}}-1$，三处约为 $24.94\%$、$1.50\%$、$0.24\%$，只有 $r=10$ 达到要求。这说明<strong>缺少球对称时，中心替代需要距离及误差条件</strong>。总力可能因抵消而很小，还须累计绝对误差或选择适当的整体尺度，逐团相对误差不能直接照搬。求长期轨道还要另外控制时间推进误差。</p>
 </details>
 </div>
 </div>
