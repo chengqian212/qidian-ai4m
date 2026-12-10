@@ -1,6 +1,6 @@
 {
   "unit": "N6-2_牛顿的球壳",
-  "version": "R14-Canvas-20261210",
+  "version": "R15-Compact-20261210",
   "requirements": {
     "body_experiments": 5,
     "html_count": 3,
@@ -219,7 +219,7 @@
       "status": "generated",
       "description": "I6-2b_实心球引力",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "78dcf90cb4835cc740164e8d18043e28b185b34d7eeb64cb2b948405befcf508",
+      "sha256": "e0145c069987412c7597a154079c63e65d79665fd49096506cdc79ce03d34015",
       "verification": {
         "content": "inherited_or_program_checked",
         "frontend": "pending"
@@ -704,7 +704,7 @@
     "resource_mode": "github",
     "pages_base": "https://chengqian212.github.io/qidian-ai4m/N6-2/",
     "raw_base": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/061ba88c0516c4dc0bea1c743b2f8d72b30505d3/N6-2/",
-    "version": "R14-Canvas-20261210",
+    "version": "R15-Compact-20261210",
     "asset_version": "R11-Prose-20261210",
     "asset_commit": "061ba88c0516c4dc0bea1c743b2f8d72b30505d3"
   }

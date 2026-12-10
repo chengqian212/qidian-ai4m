@@ -114,6 +114,37 @@ html,body{min-height:520px}
 .workspace{height:calc(max(100dvh,520px) - var(--header))}
 @media(max-width:900px) and (max-height:700px){.workspace{height:calc(max(100dvh,520px) - var(--header))}}
 
+/* Compact header typography and one slim floating camera toolbar. */
+:root{--header:72px}
+.topbar{padding:8px 16px;gap:18px}
+.topbar h1{font-size:18px;line-height:1.35}
+.core-formula{font-size:18px;line-height:1.2}
+.core-note{font-size:11px}
+.shared-position label{font-size:12px}
+.shared-position output{font-size:18px}
+.shared-position input{margin:6px 0 2px}
+.header-actions button{font-size:12px;line-height:1.35;padding:4px 8px}
+.scene-card>.view-tools{top:5px;gap:3px}
+.scene-card>.view-tools button,.scene-navigation button{font-size:12px;line-height:1.35;padding:2px 7px;border-radius:8px}
+.scene-navigation{top:5px}
+#viewport{top:36px}
+@media(max-width:900px){
+ :root{--header:118px}
+ .topbar{padding:7px 12px;gap:3px 9px}
+ .core-formula{font-size:18px;line-height:1.2}
+ .shared-position label{font-size:12px}
+ .shared-position output{font-size:17px}
+ .shared-position input{margin:0}
+}
+@media(max-width:900px) and (max-height:700px){
+ :root{--header:66px}
+ .topbar{padding:5px 12px;gap:2px 9px}
+ .topbar h1{font-size:17px;line-height:1.25}
+ .scene-tabs button{min-height:32px;padding:4px}
+ #viewport{top:34px}
+}
+@media(pointer:coarse){.scene-card>.view-tools button,.scene-navigation button{min-height:30px}}
+
 </style></head><body>
 <header class="topbar"><h1>一颗球的引力，怎样算？</h1><div class="shared-core"><div class="core-formula">\(\rho=\dfrac{3M}{4\pi R^3}\)</div><span class="core-note">均匀实心球 · 薄壳配对与引力合成</span></div><div class="shared-position"><label for="position">P 的位置 <span>\(\dfrac{r}{R}\)</span><output id="positionValue">0.50</output></label><input aria-label="P 到球心的距离与总半径之比" id="position" max="0.8" min="0.2" step="0.01" type="range" value="0.5"/></div><div class="header-actions"><button aria-controls="sidePanel" aria-expanded="false" id="explainToggle">面板</button><button id="fullscreen">全屏</button></div></header>
 <main class="workspace"><nav aria-label="观察模式" class="scene-tabs"><div class="module-heading"><span id="moduleKicker">整体展示</span><h2 id="moduleTitle">实心球的内外分区</h2><p id="moduleDescription"></p></div><button aria-pressed="true" class="active" data-view="whole" id="returnWhole"><span class="mode-number">01</span><strong>整体展示</strong><small>以 P 的位置分区</small></button><button aria-pressed="false" data-view="outer"><span class="mode-number">02</span><strong>壳内 · 窄锥配对</strong><small>包住 P 的外侧薄壳</small></button><button aria-pressed="false" data-view="inner"><span class="mode-number">03</span><strong>壳外 · 圆环累加</strong><small>位于 P 以内的薄壳</small></button></nav>
