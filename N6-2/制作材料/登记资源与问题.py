@@ -61,6 +61,6 @@ if github:
   p['资源']='https://github.com/'+publication['repository']+'/blob/'+publication['branch']+'/'+publication['unit_path']+'/'+quote(local,safe='/#')
 problem_path.write_text(json.dumps(problems,ensure_ascii=False,indent=2),encoding='utf-8')
 report={'version':'R4','parts':6,'thought_experiments':6,'body_code_experiments':6,'html_pages':sum(r['type']=='interactive' for r in resources),'video_count':sum(r['type']=='video' for r in resources),'frontier_cards':3,'images':sum(r['type']=='image' for r in resources),'local_missing':[],'frontend':'pending'}
-assert report['html_pages']==3 and report['images']==23 and report['video_count']==1
+assert report['html_pages']==3 and report['images']==22 and report['video_count']==1
 (ROOT/'制作材料/结构核验.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(report,ensure_ascii=False,indent=2))

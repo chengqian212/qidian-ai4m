@@ -7351,10 +7351,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="6-2-%E7%89%9B%E9%A1%BF%E7%9A%84%E7%90%83%E5%A3%B3">6-2 牛顿的球壳<a class="anchor-link" href="#6-2-%E7%89%9B%E9%A1%BF%E7%9A%84%E7%90%83%E5%A3%B3">¶</a></h1><p>站在地面上时，你脚下的岩石离你很近，地球另一侧的岩石离你很远。假如每一小块岩石都按距离的平方反比吸引你，为什么算地球的引力时，却常把全部质量写在球心？</p>
-<p><img alt="把实心球分成同心薄壳，同一个P可能在某层内部，也可能在另一层外部" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2c_%E8%96%84%E7%90%83%E5%A3%B3%E6%A8%A1%E5%9E%8B.png"/></p>
-<p>图中的 $P$ 是测量引力的位置，$O$ 是球心。薄壳把质量铺在球面上，内部为空；实心球则有一层又一层的质量。先把一层的作用弄清，再把各层相加，就能回答地球的问题。</p>
+<p>下面用一个密度均匀的实心球来研究这个问题。模型中的 $O$ 是球心，红色的 $P$ 是测量引力的位置。把球分成许多同心薄壳，每层只在球面上铺有质量，壳内为空；先弄清一层怎样吸引 $P$，再把各层的作用相加。</p>
+<p>先在“整体展示”中观察：拖动空白处旋转球体，用“剖面”按钮切换剖切显示，再拖动红色的 $P$ 改变位置。留意哪些球层包住 $P$，哪些位于它以内。开头只需看清这两类球层，窄锥、圆环和公式会在后文逐步解释。</p>
 <iframe allow="fullscreen" allowfullscreen="" height="820" loading="eager" src="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2b_%E5%AE%9E%E5%BF%83%E7%90%83%E5%BC%95%E5%8A%9B.html" style="display:block;width:100%;height:820px;border:0;border-radius:16px;background:#0e141c;" title="三维交互：一颗球的引力，怎样算？" width="100%"></iframe>
-<p>先旋转、剖开球体，再拖动 $P$，看看哪些球层包住它、哪些位于它以内。可以先只观察分层，带着问题往下读；演示时也可以沿页面的“壳内窄锥—壳外圆环—叠回实心球”走完整个过程。后文仍会一步步解释这些关系，不需要在开头读懂全部公式。</p>
 <p>这节课先回答三个问题：偏离空心球壳的中心，会被拉向近处吗？站在球壳外，怎样合成整张球面的引力？薄壳的结论叠在一起，怎样变成实心球的结论？第四部分完成这条主线；第五、六部分再把“分小块、算局部、再累加”的办法用于做功和液体压力。</p>
 <p>牛顿在《自然哲学的数学原理》第一编第 XII 节讨论球形物体的吸引。[1] 壳内的窄锥配对沿用命题 70 的几何思路；壳外采用现代圆环积分重述。</p>
 <details><summary>本节的模型、符号与代码单位</summary>

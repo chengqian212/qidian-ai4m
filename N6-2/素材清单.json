@@ -358,25 +358,6 @@
       "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png"
     },
     {
-      "id": "6-2-F5",
-      "type": "image",
-      "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2c_%E8%96%84%E7%90%83%E5%A3%B3%E6%A8%A1%E5%9E%8B.png",
-      "cell_ids": [
-        "c00"
-      ],
-      "status": "generated",
-      "description": "F6-2c_薄球壳模型",
-      "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "2be0e9c1ca533f7acc79b8a6f3032e9d31bed897849bc85152aeeb65116c27be",
-      "verification": {
-        "content": "passed",
-        "frontend": "pending"
-      },
-      "local_path": "../图示/F6-2c_薄球壳模型.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2c_%E8%96%84%E7%90%83%E5%A3%B3%E6%A8%A1%E5%9E%8B.png"
-    },
-    {
       "id": "6-2-F6",
       "type": "image",
       "storage": "github",
