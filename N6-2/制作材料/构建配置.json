@@ -10,7 +10,7 @@
       "name": "python",
       "version": "3.12.16"
     },
-    "revision": "R4-20261210",
+    "revision": "R4-GitHub-20261210",
     "source_of_truth": "源稿与制作材料/构建配置.json"
   },
   "cells": [

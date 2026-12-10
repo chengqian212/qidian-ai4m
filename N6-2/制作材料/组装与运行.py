@@ -21,13 +21,14 @@ cells = [{'id':'c'+p.stem.split('_')[0],
 config = {'mode':'sources', 'metadata':{
     'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},
     'language_info':{'name':'python','version':sys.version.split()[0]},
-    'revision':'R4-20261210','source_of_truth':'源稿与制作材料/构建配置.json'}, 'cells':cells}
+    'revision':json.loads((ROOT/'制作材料/资源引用配置.json').read_text(encoding='utf-8')).get('revision','R4-20261210'),'source_of_truth':'源稿与制作材料/构建配置.json'}, 'cells':cells}
 cp = ROOT/'制作材料/构建配置.json'
 cp.write_text(json.dumps(config,ensure_ascii=False,indent=2),encoding='utf-8')
 nbpath = ROOT/'notebook/N6-2_牛顿的球壳.ipynb'
 reuse_outputs = '--reuse-outputs' in sys.argv
 if reuse_outputs:
     nb = nbformat.read(nbpath,as_version=4)
+    nb.metadata.update(config['metadata'])
     assert [c.id for c in nb.cells] == [c['id'] for c in cells], '单元格身份有变，须重新运行'
     for c,entry in zip(nb.cells,cells):
         source = (ROOT/entry['path']).read_text(encoding='utf-8')
