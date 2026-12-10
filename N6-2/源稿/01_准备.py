@@ -7,7 +7,7 @@ plt.rcParams.update({'font.sans-serif': ['Microsoft YaHei', 'SimHei', 'DejaVu Sa
 checks = {}
 
 def ring_terms(q, n=1000):
-    # 等轴向宽度的球面带，每带质量权重为1/n。
+    # 等轴向宽度的球面带，每带质量权重为总质量的n分之一。
     if not np.isfinite(q) or q < 0 or q == 1:
         raise ValueError('q须非负且不等于1，壳面需另作处理。')
     if not isinstance(n, (int, np.integer)) or n < 2:

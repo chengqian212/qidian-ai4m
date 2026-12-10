@@ -1,6 +1,9 @@
 """ManimCE 48秒圆环扫描。坐标由球面几何生成，不依赖旧稿。"""
 from manim import *
 import numpy as np
+from pathlib import Path
+from matplotlib.mathtext import math_to_image
+from matplotlib import rc_context
 
 
 class ShellRings(Scene):
@@ -34,7 +37,14 @@ class ShellRings(Scene):
         hlabel=always_redraw(lambda: Text('H',font_size=21,color=gold).next_to(H,DOWN,buff=.55))
         plabel=always_redraw(lambda: Text('P',font_size=21,color=gold).next_to(P,DOWN,buff=.15))
         side=VGroup(*[Text(s,font='Microsoft YaHei',font_size=23,color=ink) for s in
-            ['金色椭圆表示圆环的斜视图','QH 是环半径','HP 的有符号轴向差为 r-x','QP 是距离 s','向内的投影比例为 (r-x)/s']]).arrange(DOWN,aligned_edge=LEFT,buff=.3).move_to([3.5,.3,0])
+            ['金色椭圆表示圆环的斜视图','QH 是环半径','HP 的有符号轴向差为 r-x','QP 是距离 s']]).arrange(DOWN,aligned_edge=LEFT,buff=.3).move_to([3.5,.3,0])
+        formula_svg=Path(config.media_dir)/'projection-fraction.svg'
+        formula_svg.parent.mkdir(parents=True,exist_ok=True)
+        with rc_context({'savefig.transparent':True}):
+            math_to_image(r'$\frac{r-x}{s}$',formula_svg,format='svg',color=ink)
+        fraction=SVGMobject(str(formula_svg)).set_height(.58)
+        projection=VGroup(Text('向内的投影比例为',font='Microsoft YaHei',font_size=23,color=ink),fraction).arrange(RIGHT,buff=.15)
+        side.add(projection);side.arrange(DOWN,aligned_edge=LEFT,buff=.3).move_to([3.5,.3,0])
         stage=Text('壳外 q=1.5，每一圈沿轴向内拉',font='Microsoft YaHei',font_size=25,color=ink).to_edge(DOWN)
         self.play(FadeIn(VGroup(title,sphere,axis,labels,side,stage)),run_time=2)
         self.add(ring,Q,H,P,qh,hp,qp,qlabel,hlabel,plabel)

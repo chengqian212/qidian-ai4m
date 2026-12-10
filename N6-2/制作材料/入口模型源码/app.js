@@ -274,6 +274,12 @@ function frame(ms){
   $('aggregateIn').hidden=$('aggregateOut').hidden=true;
  }raf=requestAnimationFrame(frame);
 }
+const inlineMathCache=new Map();
+function inlineMath(tex){
+ if(typeof window.MathJax?.tex2svg!=='function')return '\\('+tex+'\\)';
+ if(!inlineMathCache.has(tex))inlineMathCache.set(tex,window.MathJax.tex2svg(tex,{display:false}).outerHTML);
+ return inlineMathCache.get(tex);
+}
 function updateLiveProof(){
  const whole=state.view==='whole',outer=state.view==='outer',st=state.stage;
  const key=whole?'whole':st<=1?'layers':outer?(st===2?'coneSelect':st===3?'conePair':'coneTotal'):st===2?'shell':st===3?'ring':'inner';
@@ -286,13 +292,13 @@ function updateLiveProof(){
  if(outer&&st>=2){
   const c=coneCurrent(),near=c.near==='a'?'A':'B',far=near==='A'?'B':'A',s1=Math.min(c.sA,c.sB),s2=Math.max(c.sA,c.sB),ratio=(s2/s1)**2;
   $('coneSelectStatus').textContent=state.conePreview?'预览已更新，点击球面或确认按钮锁定方向。':'还没有选方向。先在球面移动鼠标，或调整下面的方向角。';
-  $('coneReadout').innerHTML='<div class="cone-distances"><span>近片 '+near+' · s₁/a<strong>'+s1.toFixed(3)+'</strong></span><span>远片 '+far+' · s₂/a<strong>'+s2.toFixed(3)+'</strong></span></div><div class="comparison-row"><span>远片 / 近片面积</span><strong>'+ratio.toFixed(3)+' 倍</strong></div><div class="comparison-row"><span>距离平方之比</span><strong>'+ratio.toFixed(3)+' 倍</strong></div>'+(state.forceStep>0?'<div class="balance-result"><span>两端微元引力大小之比</span><strong>1 : 1</strong><small>等大、共线、反向 → 这一对合力为 0</small></div>':'<p class="reading-note">远片质量更多，但离 P 更远。点击下方按钮比较这对引力。</p>');
+  $('coneReadout').innerHTML='<div class="cone-distances"><span>近片 '+near+' · '+inlineMath('\\dfrac{s_1}{a}')+'<strong>'+s1.toFixed(3)+'</strong></span><span>远片 '+far+' · '+inlineMath('\\dfrac{s_2}{a}')+'<strong>'+s2.toFixed(3)+'</strong></span></div><div class="comparison-row"><span>远片与近片的面积比</span><strong>'+ratio.toFixed(3)+' 倍</strong></div><div class="comparison-row"><span>距离平方之比</span><strong>'+ratio.toFixed(3)+' 倍</strong></div>'+(state.forceStep>0?'<div class="balance-result"><span>两端微元引力大小之比</span><strong>1 : 1</strong><small>等大、共线、反向 → 这一对合力为 0</small></div>':'<p class="reading-note">远片质量更多，但离 P 更远。点击下方按钮比较这对引力。</p>');
   $('coneTotalReadout').textContent='当前方向的两端法线夹角均为 '+(Math.acos(c.cosAlpha)*180/Math.PI).toFixed(1)+'°。改变方向或 P 的位置，面积与距离一起变化，抵消关系仍成立。';
  }
  if(key==='ring'){
   const pair=ringPair(state.q,state.u,state.pair*Math.PI/4+.15),inward=-2*pair.fa[0];
-  $('proofRingState').textContent='当前 x/a = '+state.u.toFixed(2)+'。轴向分量指向球心。';
-  $('proofPairResult').innerHTML=state.forceStep>0?'横向合成为 0<strong class="force-reading">'+inward.toFixed(5)+'</strong><small>这一对的向内轴向贡献 · 以 Gmₐ/a² 为单位</small>':'点选力箭头或下方按钮，查看横向抵消与轴向相加。';
+  $('proofRingState').innerHTML='当前 '+inlineMath('\\dfrac{x}{a}')+' = '+state.u.toFixed(2)+'。轴向分量指向球心。';
+  $('proofPairResult').innerHTML=state.forceStep>0?'横向合成为 0<strong class="force-reading">'+inward.toFixed(5)+'</strong><small>这一对的向内轴向贡献 · 以 '+inlineMath('\\dfrac{Gm_a}{a^2}')+' 为单位</small>':'点选力箭头或下方按钮，查看横向抵消与轴向相加。';
  }
 }
 function showDrawer(open){state.drawer=open;if(!open&&matchMedia('(max-width:900px)').matches)readingHover=false;document.body.classList.toggle('panel-open',open);$('explainToggle').setAttribute('aria-expanded',open);$('explainToggle').textContent=open?'收起面板':'面板';pauseMotion();}

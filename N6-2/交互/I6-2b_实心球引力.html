@@ -81,7 +81,7 @@ input[type=range]{appearance:none;width:100%;height:4px;background:#515963;borde
 .cone-angle-label{color:var(--red);background:#18212bf2}
 
 </style></head><body>
-<header class="topbar"><h1>一颗球的引力，怎样算？</h1><div class="shared-core"><div class="core-formula">\(\rho=\dfrac{3M}{4\pi R^3}\)</div><span class="core-note">均匀实心球 · 薄壳配对与引力合成</span></div><div class="shared-position"><label for="position">P 的位置 <span>\(r/R\)</span><output id="positionValue">0.50</output></label><input aria-label="P 到球心的距离与总半径之比" id="position" max="0.8" min="0.2" step="0.01" type="range" value="0.5"/></div><div class="header-actions"><button aria-controls="sidePanel" aria-expanded="false" id="explainToggle">面板</button><button id="fullscreen">全屏</button></div></header>
+<header class="topbar"><h1>一颗球的引力，怎样算？</h1><div class="shared-core"><div class="core-formula">\(\rho=\dfrac{3M}{4\pi R^3}\)</div><span class="core-note">均匀实心球 · 薄壳配对与引力合成</span></div><div class="shared-position"><label for="position">P 的位置 <span>\(\dfrac{r}{R}\)</span><output id="positionValue">0.50</output></label><input aria-label="P 到球心的距离与总半径之比" id="position" max="0.8" min="0.2" step="0.01" type="range" value="0.5"/></div><div class="header-actions"><button aria-controls="sidePanel" aria-expanded="false" id="explainToggle">面板</button><button id="fullscreen">全屏</button></div></header>
 <main class="workspace"><nav aria-label="观察模式" class="scene-tabs"><div class="module-heading"><span id="moduleKicker">整体展示</span><h2 id="moduleTitle">实心球的内外分区</h2><p id="moduleDescription"></p></div><button aria-pressed="true" class="active" data-view="whole" id="returnWhole"><span class="mode-number">01</span><strong>整体展示</strong><small>以 P 的位置分区</small></button><button aria-pressed="false" data-view="outer"><span class="mode-number">02</span><strong>壳内 · 窄锥配对</strong><small>包住 P 的外侧薄壳</small></button><button aria-pressed="false" data-view="inner"><span class="mode-number">03</span><strong>壳外 · 圆环累加</strong><small>位于 P 以内的薄壳</small></button></nav>
 <section class="content-area"><section class="scene-card">
 <div aria-label="可交互的实心球与薄壳。先选球壳；P在壳内时，鼠标在球面上选择反向窄锥，点击确认并拖动金色方向点；P在壳外时选择圆环。空白拖动旋转。" id="viewport" role="application" tabindex="0"><div hidden="" id="error" role="alert"></div><svg aria-hidden="true" class="annotation-lines" id="annotationLines"></svg>
@@ -439,6 +439,12 @@ function frame(ms){
   $('aggregateIn').hidden=$('aggregateOut').hidden=true;
  }raf=requestAnimationFrame(frame);
 }
+const inlineMathCache=new Map();
+function inlineMath(tex){
+ if(typeof window.MathJax?.tex2svg!=='function')return '\\('+tex+'\\)';
+ if(!inlineMathCache.has(tex))inlineMathCache.set(tex,window.MathJax.tex2svg(tex,{display:false}).outerHTML);
+ return inlineMathCache.get(tex);
+}
 function updateLiveProof(){
  const whole=state.view==='whole',outer=state.view==='outer',st=state.stage;
  const key=whole?'whole':st<=1?'layers':outer?(st===2?'coneSelect':st===3?'conePair':'coneTotal'):st===2?'shell':st===3?'ring':'inner';
@@ -451,13 +457,13 @@ function updateLiveProof(){
  if(outer&&st>=2){
   const c=coneCurrent(),near=c.near==='a'?'A':'B',far=near==='A'?'B':'A',s1=Math.min(c.sA,c.sB),s2=Math.max(c.sA,c.sB),ratio=(s2/s1)**2;
   $('coneSelectStatus').textContent=state.conePreview?'预览已更新，点击球面或确认按钮锁定方向。':'还没有选方向。先在球面移动鼠标，或调整下面的方向角。';
-  $('coneReadout').innerHTML='<div class="cone-distances"><span>近片 '+near+' · s₁/a<strong>'+s1.toFixed(3)+'</strong></span><span>远片 '+far+' · s₂/a<strong>'+s2.toFixed(3)+'</strong></span></div><div class="comparison-row"><span>远片 / 近片面积</span><strong>'+ratio.toFixed(3)+' 倍</strong></div><div class="comparison-row"><span>距离平方之比</span><strong>'+ratio.toFixed(3)+' 倍</strong></div>'+(state.forceStep>0?'<div class="balance-result"><span>两端微元引力大小之比</span><strong>1 : 1</strong><small>等大、共线、反向 → 这一对合力为 0</small></div>':'<p class="reading-note">远片质量更多，但离 P 更远。点击下方按钮比较这对引力。</p>');
+  $('coneReadout').innerHTML='<div class="cone-distances"><span>近片 '+near+' · '+inlineMath('\\dfrac{s_1}{a}')+'<strong>'+s1.toFixed(3)+'</strong></span><span>远片 '+far+' · '+inlineMath('\\dfrac{s_2}{a}')+'<strong>'+s2.toFixed(3)+'</strong></span></div><div class="comparison-row"><span>远片与近片的面积比</span><strong>'+ratio.toFixed(3)+' 倍</strong></div><div class="comparison-row"><span>距离平方之比</span><strong>'+ratio.toFixed(3)+' 倍</strong></div>'+(state.forceStep>0?'<div class="balance-result"><span>两端微元引力大小之比</span><strong>1 : 1</strong><small>等大、共线、反向 → 这一对合力为 0</small></div>':'<p class="reading-note">远片质量更多，但离 P 更远。点击下方按钮比较这对引力。</p>');
   $('coneTotalReadout').textContent='当前方向的两端法线夹角均为 '+(Math.acos(c.cosAlpha)*180/Math.PI).toFixed(1)+'°。改变方向或 P 的位置，面积与距离一起变化，抵消关系仍成立。';
  }
  if(key==='ring'){
   const pair=ringPair(state.q,state.u,state.pair*Math.PI/4+.15),inward=-2*pair.fa[0];
-  $('proofRingState').textContent='当前 x/a = '+state.u.toFixed(2)+'。轴向分量指向球心。';
-  $('proofPairResult').innerHTML=state.forceStep>0?'横向合成为 0<strong class="force-reading">'+inward.toFixed(5)+'</strong><small>这一对的向内轴向贡献 · 以 Gmₐ/a² 为单位</small>':'点选力箭头或下方按钮，查看横向抵消与轴向相加。';
+  $('proofRingState').innerHTML='当前 '+inlineMath('\\dfrac{x}{a}')+' = '+state.u.toFixed(2)+'。轴向分量指向球心。';
+  $('proofPairResult').innerHTML=state.forceStep>0?'横向合成为 0<strong class="force-reading">'+inward.toFixed(5)+'</strong><small>这一对的向内轴向贡献 · 以 '+inlineMath('\\dfrac{Gm_a}{a^2}')+' 为单位</small>':'点选力箭头或下方按钮，查看横向抵消与轴向相加。';
  }
 }
 function showDrawer(open){state.drawer=open;if(!open&&matchMedia('(max-width:900px)').matches)readingHover=false;document.body.classList.toggle('panel-open',open);$('explainToggle').setAttribute('aria-expanded',open);$('explainToggle').textContent=open?'收起面板':'面板';pauseMotion();}

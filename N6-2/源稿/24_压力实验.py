@@ -11,8 +11,8 @@ top_force = rho_water*g*b_width*np.sum(edges[:-1])*H/n
 bottom_force = rho_water*g*b_width*np.sum(edges[1:])*H/n
 fig,ax = plt.subplots()
 ax.barh(h,rho_water*g*h,height=0.8*H/n)
-ax.invert_yaxis(); ax.set(xlabel='各条中点的表压 / Pa',ylabel='深度 h / m')
+ax.invert_yaxis(); ax.set(xlabel='各条中点的表压（Pa）',ylabel='深度 h（m）')
 plt.show()
-print('用各条上端、中点、下端计算的总压力 / N')
+print('用各条上端、中点、下端计算的总压力（N）')
 print(top_force,mid_force,bottom_force)
-print('用最底压强乘整块面积 / N',rho_water*g*H*b_width*H)
+print('用最底压强乘整块面积（N）',rho_water*g*H*b_width*H)

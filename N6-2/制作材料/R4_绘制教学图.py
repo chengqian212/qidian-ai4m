@@ -115,7 +115,7 @@ fig,axs=canvas('质量更多与距离更远，在平方反比下恰好补偿',2)
 p,a,b,d=cone(axs[0],forces=True);title(axs[0],'两股力都作用在同一个 P')
 ax=axs[1];ax.set(xlim=(0,1),ylim=(0,1));ax.set_aspect('auto');title(ax,'只比较同一对微元')
 text(ax,.5,.82,'远片面积增大的倍数',TEAL,17,ha='center',transform=ax.transAxes)
-text(ax,.5,.64,r'$\mathrm{d}A_2/\mathrm{d}A_1=(s_2/s_1)^2$',INK,19,ha='center',transform=ax.transAxes)
+text(ax,.5,.64,r'$\frac{\mathrm{d}A_2}{\mathrm{d}A_1}=\left(\frac{s_2}{s_1}\right)^2$',INK,19,ha='center',transform=ax.transAxes)
 text(ax,.5,.44,'恰好等于距离平方的倍数',GOLD,17,ha='center',transform=ax.transAxes)
 text(ax,.5,.20,r'$\mathrm{d}F_1=\mathrm{d}F_2$',BLUE,23,ha='center',transform=ax.transAxes)
 note(fig,'面片放大仅为看清；等式按微元理解。箭头等大、共线、反向，所以这一对的合力为零。')
@@ -194,12 +194,12 @@ save(fig,'球体','question','同一个P下的两组层，文字引线直接对�
 
 fig,axs=canvas('先分别计算两组薄壳，再合成整个球体',3)
 for ax,rad,head in zip(axs,[.86,.32,1],['外侧层 a > r','内侧层 a < r','合成实心球的结果']):
- shell(ax,.55,R=rad,limit=(-1.2,1.55,-1.25,1.25));title(ax,head)
- if rad==.86:text(ax,0,-.95,'包住 P → 合力为零',BLUE,14,ha='center')
+ shell(ax,.55,R=rad,limit=(-1.2,1.55,-1.65,1.25));title(ax,head)
+ if rad==.86:text(ax,0,-1.35,'包住 P → 合力为零',BLUE,14,ha='center')
  elif rad==.32:
-  dot(ax,(0,0),'',color=TEAL);arrow(ax,(.55,0),(.09,0),TEAL,2.6);text(ax,0,-.95,'等效到 O，再累加质量',TEAL,14,ha='center')
+  dot(ax,(0,0),'',color=TEAL);arrow(ax,(.55,0),(.09,0),TEAL,2.6);text(ax,0,-1.35,'等效到 O，再累加质量',TEAL,14,ha='center')
  else:
-  circ(ax,.55,TEAL,fill=True,alpha=.15);arrow(ax,(.55,0),(.1,0),TEAL,2.7);text(ax,0,-.95,r'$F_r=-GmM(r)/r^2$',INK,14,ha='center')
+  circ(ax,.55,TEAL,fill=True,alpha=.15);arrow(ax,(.55,0),(.1,0),TEAL,2.7);text(ax,0,-1.35,r'$F_r=-\frac{GmM(r)}{r^2}$',INK,14,ha='center')
 note(fig,'只有测量半径以内的质量 M(r) 参与合力；这不是把整个实心球内部都当成零引力。')
 save(fig,'F6-2k_薄层合成','result','外层零作用加内层中心质量等效得到M(r)')
 
@@ -273,14 +273,14 @@ save(fig,'检验','question','用通用扭秤原理说明引力到转动的观�
 fig,axs=canvas('残差来自规律，还是来自质量分布？',2)
 for ax,heading in zip(axs,['改变距离衰减规律','保持平方反比，改变面密度']):
  cone(ax);title(ax,heading)
- if ax is axs[0]:text(ax,0,-1.17,r'$\mathrm{d}F\propto\mathrm{d}A/s^{1.8}$',size=17,ha='center')
+ if ax is axs[0]:text(ax,0,-1.17,r'$\mathrm{d}F\propto\frac{\mathrm{d}A}{s^{1.8}}$',size=17,ha='center')
  else:text(ax,0,-1.17,r'$\sigma_1\ne\sigma_2$',size=20,ha='center')
 note(fig,'两幅图保留同一球面与窄锥方向。先检查改变了哪个条件，再判断原来的补偿关系还成立吗。')
 save(fig,'F6-2m_偏差来源','question','两个不同改变条件的对照，不直接给出非零残差结论')
 
 fig,[ax]=canvas('两点源合到中心，只能在误差允许时近似')
 ax.set(xlim=(-.75,2.6),ylim=(-1,1.1));d=.4;r=1.7
-dot(ax,(0,d),'M/2',(-.40,.12),BLUE);dot(ax,(0,-d),'M/2',(-.40,-.12),BLUE);dot(ax,(0,0),'中心',(-.35,-.03),TEAL);dot(ax,(r,0),'P',(.06,-.16),RED)
+dot(ax,(0,d),r'$\frac{M}{2}$',(-.40,.12),BLUE);dot(ax,(0,-d),r'$\frac{M}{2}$',(-.40,-.12),BLUE);dot(ax,(0,0),'中心',(-.35,-.03),TEAL);dot(ax,(r,0),'P',(.06,-.16),RED)
 dimension(ax,(-.58,0),(-.58,d),'d',(-.12,0),TEAL)
 dimension(ax,(0,.85),(r,.85),'r',(0,.12),GOLD)
 factor=.5/(r*r+d*d)**1.5;force_scale=2.0

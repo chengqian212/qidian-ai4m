@@ -224,7 +224,7 @@
       "status": "generated",
       "description": "I6-2a_球壳圆环",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "881384d7ca453e37b0a9b7cc8d9ce5311d3ad82960a0ca3cd7dbd3097e1f5d6a",
+      "sha256": "63e7dd1f0672a19245d081df4735db50da3d9103fd93ab82707c7831ff1cc6b6",
       "verification": {
         "content": "inherited_or_program_checked",
         "frontend": "pending"
@@ -246,7 +246,7 @@
       "status": "generated",
       "description": "I6-2b_实心球引力",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "72c28079592b2a4126bd45704870958f9b4b67139ee9dd5feced21cf5e61bcd2",
+      "sha256": "c17d40eaa963665b625d900002b972fc6053e44433bb84216a923b5d0c06bb05",
       "verification": {
         "content": "inherited_or_program_checked",
         "frontend": "pending"
@@ -271,7 +271,7 @@
       "status": "generated",
       "description": "I6-2c_内部反演",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "aad6e54b8fc1c50addc8b584deefa6fdaeb2bdb0671c2c811d3b59294b479049",
+      "sha256": "6604220a913b23d80326b28ac15752c8b99ea2f504987e12c60810fcfa428726",
       "verification": {
         "content": "inherited_or_program_checked",
         "frontend": "pending"
@@ -463,7 +463,7 @@
       "status": "generated",
       "description": "F6-2i_窄锥受力总结",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "080698bc043c1f1f12f90c0489afbbc2c679ac1816462351afd6b8d78424472c",
+      "sha256": "8c0a1b09010cba68fffdc0a1a4a1ba4b70bf6cc4c81694cd8743ce231bacef0e",
       "verification": {
         "content": "passed",
         "frontend": "pending"
@@ -501,7 +501,7 @@
       "status": "generated",
       "description": "F6-2k_薄层合成",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "0a7f1153725b1e643aa051141b341c3210bfcf651e6abc3136e497d4cfa96501",
+      "sha256": "b22877099f608d000fa4c87a8f947c96a4a18b04f37f572a1e06e367dbc76927",
       "verification": {
         "content": "passed",
         "frontend": "pending"
@@ -539,7 +539,7 @@
       "status": "generated",
       "description": "F6-2m_偏差来源",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "c7ef1a49dd8bc4f657618fdbb4cb848702d9999de845969358e514aabe8c3558",
+      "sha256": "958f1b4e0f6da591849456a01303c4452d68003a850b4283c96c8b1eb9f28cb9",
       "verification": {
         "content": "passed",
         "frontend": "pending"
@@ -616,7 +616,7 @@
       "status": "generated",
       "description": "快速",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "f9c54842905a96a9b335f4fd30c9c90ff42c7f93a080763458b8781a604a7f5a",
+      "sha256": "4b735e92c214bf7c2759b1d294dbc61fe478c7d4c6fce4b2d34339c0e1711a4c",
       "verification": {
         "content": "passed",
         "frontend": "pending"
@@ -712,7 +712,7 @@
       "status": "generated",
       "description": "V6-2a_球壳与圆环",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "c2e19023f1b36c7936709c0842d502ca7f94b564a89a9c1c74c28fc2592f8dfb",
+      "sha256": "ea83799ab9e56f3387fb682c903ad23f961b2c12325f94c4349267948b8a57bb",
       "verification": {
         "content": "inherited_or_program_checked",
         "frontend": "pending"
