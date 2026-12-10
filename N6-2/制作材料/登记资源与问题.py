@@ -47,6 +47,7 @@ for path,cids in sorted(uses.items()):
   r['url']=r['path'];r['storage']='github'
   if kind=='image' and publication.get('asset_version'):
    r['path']+='?v='+quote(publication['asset_version'],safe='');r['url']=r['path']
+ if kind=='image':r['title']=json.loads((ROOT/'制作材料/图片标题.json').read_text(encoding='utf-8'))[f.name]
  resources.append(r)
 old['version']='R4-20261210';old['requirements']['html_count']=3;old['resources']=resources
 old.pop('publication',None);old['reference_mode']='local'
@@ -63,6 +64,6 @@ if github:
   p['资源']='https://github.com/'+publication['repository']+'/blob/'+publication['branch']+'/'+publication['unit_path']+'/'+quote(local,safe='/#')
 problem_path.write_text(json.dumps(problems,ensure_ascii=False,indent=2),encoding='utf-8')
 report={'version':publication['version'] if github else 'local','parts':5,'thought_experiments':5,'body_code_experiments':5,'html_pages':sum(r['type']=='interactive' for r in resources),'video_count':sum(r['type']=='video' for r in resources),'frontier_cards':3,'images':sum(r['type']=='image' for r in resources),'local_missing':[],'frontend':'pending'}
-assert report['html_pages']==3 and report['images']==20 and report['video_count']==1
+assert report['html_pages']==3 and report['images']==21 and report['video_count']==1
 (ROOT/'制作材料/结构核验.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(report,ensure_ascii=False,indent=2))

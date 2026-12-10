@@ -7,6 +7,7 @@ h = np.sqrt(1-q*q*np.sin(t)**2)
 s_near, s_far = h-q*np.cos(t), h+q*np.cos(t)
 area_ratio = (s_far/s_near)**2
 fig, ax = plt.subplots()
+fig.suptitle('等面积与等立体角配对的微元引力比较')
 x = np.arange(2)
 ax.bar(x-0.17, [1,1], width=0.34, label='近片')
 ax.bar(x+0.17, [(s_near/s_far)**2,1], width=0.34, label='远片')

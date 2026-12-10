@@ -1,0 +1,112 @@
+"""Context-preserving diagrams for cone area and ring force derivations."""
+import numpy as np
+from matplotlib.patches import Rectangle, Circle, ConnectionPatch
+
+
+def draw_focus_figures(h):
+    canvas,save,note,title,text=[h[k] for k in ['canvas','save','note','title','text']]
+    segment,arrow,dot,circ,shell,dimension,cone,endpoints=[h[k] for k in ['segment','arrow','dot','circ','shell','dimension','cone','endpoints']]
+    INK,BLUE,TEAL,GOLD,RED,GRAY,BG=[h[k] for k in ['INK','BLUE','TEAL','GOLD','RED','GRAY','BG']]
+
+    # Original sphere and cone remain visible; alpha is at A, not at P.
+    fig,axs=canvas('反向窄锥球面微元的局部投影',2,height=6.2)
+    ax=axs[0];title(ax,'① 球壳、P 与近端面片 A')
+    p,a,b,d=cone(ax);segment(ax,(0,0),a,BLUE,1.5)
+    ax.add_patch(Circle(a,.20,fill=False,edgecolor=RED,lw=1.4,ls='--'))
+    text(ax,-1.17,1.15,r'$OA=OB=R$',BLUE,16)
+    text(ax,-1.15,-1.13,'近端 A 与远端 B 来自同一对窄锥',size=13)
+    ax=axs[1];title(ax,'② A 点放大：实际宽度与投影宽度')
+    ax.set(xlim=(-.7,2.1),ylim=(-1.3,1.18));alpha=np.arccos(abs(a@d))
+    tangent=np.array([np.sin(alpha),np.cos(alpha)]);normal=np.array([np.cos(alpha),-np.sin(alpha)])
+    top=.7*tangent;bottom=-top
+    segment(ax,top,bottom,GOLD,4);segment(ax,(1.05,bottom[1]),(1.05,top[1]),TEAL,4)
+    for v in [top,bottom]:segment(ax,v,(1.05,v[1]),GRAY,1,ls='--')
+    dot(ax,(0,0),'A',(-.15,-.18),GOLD)
+    segment(ax,(-.55,0),(1.65,0),RED,1.2,ls='--')
+    arrow(ax,(0,0),.72*normal,BLUE,1.8,scale=13)
+    text(ax,.7,-.42,'法线 OA',BLUE,14)
+    text(ax,.95,.98,'PA 射线方向 →',RED,14,ha='center')
+    t=np.linspace(-alpha,0,35);ax.plot(.34*np.cos(t),.34*np.sin(t),color=RED,lw=1.5)
+    ax.annotate(r'$\alpha$',xy=(.33*np.cos(alpha/2),-.33*np.sin(alpha/2)),xytext=(.35,-.56),color=RED,fontsize=18,arrowprops={'arrowstyle':'-','color':RED,'lw':.9})
+    text(ax,-.32,.42,r'$\ell$',GOLD,19)
+    text(ax,1.23,.28,r'$\ell\cos\alpha$',TEAL,18)
+    text(ax,.55,-.95,r'$\mathrm{d}A=b\ell$',GOLD,18,ha='center')
+    text(ax,.55,-1.21,r'$\mathrm{d}A_\perp=b\ell\cos\alpha$',TEAL,18,ha='center')
+    fig.add_artist(ConnectionPatch(xyA=a+np.array([.18,.06]),coordsA=axs[0].transData,xyB=(-.58,.67),coordsB=axs[1].transData,color=GRAY,lw=1,ls='--'))
+    note(fig,'局部图转向后，PA 沿水平方向。垂直纸面的宽度 b 不变；α 位于面片 A 的法线与射线之间。')
+    save(fig,'F6-2g_面积投影','process','从原球壳近端A放大，区分实际面积与垂直射线的截面面积')
+
+    # Band area and dx projection are separate geometric operations.
+    fig,axs=canvas('窄球面带的面积与轴向宽度',3,height=6.6)
+    theta=np.deg2rad(50);x=np.cos(theta);radius=np.sin(theta)
+    ax=axs[0];title(ax,'① 球面带与圆环半径');ax.set(xlim=(-1.2,1.65),ylim=(-1.42,1.35))
+    circ(ax,1);segment(ax,(-1.1,0),(1.4,0),GRAY,1)
+    dot(ax,(0,0),'O',(-.16,-.18));v=np.array([x,radius]);segment(ax,(0,0),v,BLUE,2)
+    segment(ax,(x,0),v,TEAL,2);dot(ax,v,'Q',(.05,.12),GOLD)
+    for sign in [1,-1]:
+        ts=np.linspace(sign*theta-.055,sign*theta+.055,30);ax.plot(np.cos(ts),np.sin(ts),color=GOLD,lw=7)
+    text(ax,.11,.60,'R',BLUE,17);text(ax,x+.10,.32,r'$R\sin\theta$',TEAL,15)
+    ts=np.linspace(0,theta,25);ax.plot(.28*np.cos(ts),.28*np.sin(ts),color=RED);text(ax,.34,.12,r'$\theta$',RED,17)
+    text(ax,1.43,-.12,'x',GRAY,14);text(ax,.2,-1.24,r'周长 $2\pi R\sin\theta$',INK,15,ha='center')
+    ax=axs[1];title(ax,'② 窄带的局部展开');ax.set(xlim=(-.15,2.65),ylim=(-.65,1.35))
+    ax.add_patch(Rectangle((.12,.25),2.25,.42,facecolor=GOLD,edgecolor=GOLD,alpha=.22,lw=2))
+    dimension(ax,(.12,.95),(2.37,.95),r'$2\pi R\sin\theta$',(0,.16),GOLD,16)
+    dimension(ax,(2.52,.25),(2.52,.67),'',color=TEAL)
+    text(ax,1.25,-.04,r'弧宽 $R|\mathrm{d}\theta|$',TEAL,15,ha='center')
+    segment(ax,(2.52,.46),(2.05,.03),TEAL,1)
+    text(ax,1.25,-.43,'面积 = 周长 × 经线弧宽',INK,14,ha='center')
+    ax=axs[2];title(ax,'③ 弧宽在 x 轴上的投影');ax.set(xlim=(-.2,1.5),ylim=(-.42,1.10))
+    aa=np.array([1.,-.02]);bb=aa+.95*np.array([-np.sin(theta),np.cos(theta)]);cc=np.array([bb[0],aa[1]])
+    segment(ax,aa,bb,GOLD,3.5);segment(ax,aa,cc,TEAL,2.5);segment(ax,cc,bb,GRAY,1.1,ls='--')
+    text(ax,.56,.61,r'$R|\mathrm{d}\theta|$',GOLD,16)
+    text(ax,.60,-.16,r'$|\mathrm{d}x|$',TEAL,18,ha='center')
+    ts=np.linspace(-np.pi/2,-np.pi/2+theta,30);ax.plot(bb[0]+.20*np.cos(ts),bb[1]+.20*np.sin(ts),color=RED)
+    text(ax,bb[0]+.20,bb[1]-.31,r'$\theta$',RED,17)
+    text(ax,.65,.94,'切线垂直于半径；竖线垂直于 x 轴',INK,11,ha='center')
+    note(fig,'② 的长宽不按比例，窄带取微元极限。③ 的水平边是斜边乘 sinθ，因此轴宽不同于经线弧宽。')
+    save(fig,'F6-2h_球面带宽度','process','窄带展开解释面积乘积，切线三角形解释dx与经线弧宽的关系')
+
+    # Ring-force derivation: distinguish one patch dmu from entire band dm.
+    fig,axs=canvas('圆环微元引力的径向投影与合成',2,height=6.1)
+    R=1.;r=1.8;x=.35;rr=np.sqrt(1-x*x);s=np.hypot(r-x,rr);beta=np.arctan2(rr,r-x)
+    ax=axs[0];title(ax,'① 距离 s 与向心投影比例');shell(ax,r,limit=(-1.2,2.25,-1.55,1.4))
+    Q=np.array([x,rr]);P=np.array([r,0]);segment(ax,(0,0),Q,BLUE,1.5);segment(ax,Q,(x,0),GOLD,1.8);segment(ax,Q,P,GOLD,1.7)
+    dot(ax,Q,'Q',(-.10,.13),GOLD);dot(ax,(x,0),'H',(.05,-.19));text(ax,.03,.56,'R',BLUE,16)
+    text(ax,1.06,.63,'s',GOLD,18)
+    for xx in [x,r]:segment(ax,(xx,-.08),(xx,-.72),GRAY,.8,ls='--')
+    dimension(ax,(x,-.68),(r,-.68),r'$r-x$',(0,-.22),INK,17)
+    ts=np.linspace(np.pi-beta,np.pi,30);ax.plot(r+.38*np.cos(ts),.38*np.sin(ts),color=RED)
+    text(ax,r-.58,.16,r'$\beta$',RED,18)
+    text(ax,.52,-1.25,r'$\cos\beta=\frac{r-x}{s}$',INK,18,ha='center')
+    ax=axs[1];title(ax,'② 一个球面小片的力与分量');ax.set(xlim=(-.8,1.9),ylim=(-1.25,1.40))
+    P=np.array([1.15,0]);tip=P+.95*np.array([-np.cos(beta),np.sin(beta)])
+    arrow(ax,P,tip,GOLD,3,scale=15);arrow(ax,P,(tip[0],0),BLUE,2.7,scale=14)
+    segment(ax,tip,(tip[0],0),TEAL,1.5,ls='--');dot(ax,P,'P',(.07,-.11),RED)
+    ts=np.linspace(np.pi-beta,np.pi,30);ax.plot(P[0]+.36*np.cos(ts),.36*np.sin(ts),color=RED)
+    text(ax,.61,.16,r'$\beta$',RED,18)
+    text(ax,.38,1.01,r'$\mathrm{d}F=\frac{Gm\,\mathrm{d}\mu}{s^2}$',GOLD,20,ha='center')
+    text(ax,.58,-.28,r'$\mathrm{d}F\cos\beta$',BLUE,18,ha='center')
+    text(ax,-.36,.62,'垂直于 OP 的分量',TEAL,12)
+    arrow(ax,(.88,-.78),(1.65,-.78),GRAY,1.4,scale=12)
+    text(ax,1.25,-1.02,'向外为径向正方向',INK,13,ha='center')
+    note(fig,'dμ 是一个小片的质量，dm 是整条窄球面带的质量。环上各片的 s 与 cosβ 相同，横向分量相消。')
+    save(fig,'F6-2n_径向力推导','process','单片平方反比力乘轴向投影，整圈累加后得到dm的径向力')
+    assert abs(np.cos(beta)-(r-x)/s)<1e-12
+
+    fig,axs=canvas('圆环求和中的几何量与无量纲坐标',2,height=5.9)
+    for ax,q,head in zip(axs,[1.5,.5],['壳外测量：r = 1.5R，q = 1.5','壳内测量：r = 0.5R，q = 0.5']):
+        title(ax,head);ax.set(xlim=(-1.25,2.0),ylim=(-1.65,1.40));circ(ax,1)
+        segment(ax,(-1.14,0),(1.8,0),GRAY,1)
+        for xx in [-.8,-.5,.1,.45,.75]:
+            hh=np.sqrt(1-xx*xx);ax.plot([xx,xx],[hh,-hh],'.',color=GRAY,ms=5)
+        xx=-.30;hh=np.sqrt(1-xx*xx);segment(ax,(xx,-hh),(xx,hh),GOLD,1.1,ls='--')
+        dot(ax,(xx,hh),'Q',(-.13,.12),GOLD);ax.plot(xx,-hh,'o',color=GOLD,ms=5)
+        dot(ax,(0,0),'O',(-.15,-.18));dot(ax,(q,0),'P',(.06,-.18),RED)
+        arrow(ax,(0,0),(0,1),TEAL,1.6,scale=13);text(ax,.10,.62,'R',TEAL,18)
+        dot(ax,(xx,0),'H',(-.18,-.18),GRAY)
+        arrow(ax,(0,-.45),(xx,-.45),GOLD,1.4,scale=10)
+        text(ax,-.15,-.67,r'$x=-0.3R$',GOLD,13,ha='center')
+        for zz in [0,q]:segment(ax,(zz,-.1),(zz,-1.22),GRAY,.8,ls='--')
+        dimension(ax,(0,-1.18),(q,-1.18),r'$r=OP$',(0,-.24),RED,17)
+    note(fig,'R 为球壳半径，r 为球心到 P 的距离。图为过 OP 的截面；上下两个金色截点属于同一圆环。')
+    save(fig,'F6-2o_归一化几何量','question','同一球壳内外的r与R定义、环坐标x及归一化q的物理含义')

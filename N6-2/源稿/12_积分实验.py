@@ -7,5 +7,6 @@ for q in q_values:
     ax.loglog(ns,np.maximum(errors,1e-16),'o-',label=f'q={q}')
     for n,e in zip(ns,errors):
         print(f'{q:5.2f} {n:8d} {e:12.4g}')
+ax.set_title('圆环离散求和误差随分割数的变化')
 ax.set(xlabel='圆环数 n',ylabel='相对精确公式的绝对误差')
 ax.legend(); plt.show()

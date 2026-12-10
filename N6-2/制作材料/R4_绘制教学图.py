@@ -9,6 +9,7 @@ from matplotlib.patches import Circle, Rectangle, Polygon, Arc
 from PIL import Image, ImageOps, ImageDraw, ImageFont
 
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'图示'
+TITLES=json.loads((ROOT/'制作材料/图片标题.json').read_text(encoding='utf-8'))
 INK='#26354d';BLUE='#466bb7';TEAL='#158b91';GOLD='#c58c27';RED='#bf605d';PALE='#e9eff9';BG='#fafbfE';GRAY='#9ba9bd'
 plt.rcParams.update({'font.sans-serif':['Microsoft YaHei','DejaVu Sans'],'font.size':15,'axes.unicode_minus':False,'mathtext.fontset':'dejavusans','savefig.facecolor':BG})
 records=[]
@@ -19,8 +20,9 @@ def canvas(title,n=1,height=5.1):
  for ax in axs[0]:ax.set_aspect('equal');ax.axis('off');ax.set_facecolor(BG)
  return fig,list(axs[0])
 def save(fig,name,role,meaning):
- fig.savefig(OUT/(name+'.png'),dpi=160)
- plt.close(fig);records.append({'file':name+'.png','role':role,'explains':meaning,'source':'制作材料/R4_绘制教学图.py'})
+ fig.texts[0].set_text(TITLES[name+'.png'])
+ fig.savefig(OUT/(name+'.png'),dpi=180)
+ plt.close(fig);records.append({'file':name+'.png','role':role,'explains':meaning,'source':'制作材料/R4_绘制教学图.py','title':TITLES[name+'.png']})
 def note(fig,text):fig.text(.04,.045,text,fontsize=13,color='#5e6d84',va='bottom')
 def title(ax,text):ax.set_title(text,fontsize=16,color=INK,pad=10,loc='left')
 def text(ax,x,y,s,color=INK,size=15,ha='left',va='center',**kw):return ax.text(x,y,s,color=color,fontsize=size,ha=ha,va=va,**kw)
@@ -83,26 +85,6 @@ text(ax,*(p*.5+b*.5+np.array([.0,-.17])),r'$s_2$',TEAL,18)
 note(fig,'通过 O、P 和窄锥轴的截面。两端是同一空间开口截出的球面片，远片通常更大。')
 save(fig,'F6-2a_窄锥配对','process','以P为共同顶点，正反射线到同一球面的两个端点')
 
-fig,axs=canvas('先看等腰三角形，再分别放大两个角',3,height=5.8)
-ax=axs[0];ax.set(xlim=(-1.25,1.3),ylim=(-1.4,1.25));title(ax,'整体：只保留中心弦')
-p,a,b,d=endpoints();circ(ax,1);segment(ax,b,a,GOLD,2)
-for v,label,off in [(a,'A',(.07,.10)),(b,'B',(-.20,-.12))]:
- segment(ax,(0,0),v,BLUE,2);dot(ax,v,label,off,BLUE)
-dot(ax,(0,0),'O',(-.20,.13));dot(ax,p,'P',(.03,-.22),RED)
-text(ax,0,-1.27,r'$OA=OB=R$',BLUE,17,ha='center')
-for ax,label,ray_label,sign in zip(axs[1:],['A','B'],['AB','BA'],[1,-1]):
- title(ax,label+' 点：转向放大');ax.set(xlim=(-.25,1.6),ylim=(-.8,.85))
- alpha=np.arccos(abs(a@d));origin=np.array([0.,0.])
- segment(ax,origin,(1.3,0),BLUE,2.2)
- tip=1.3*np.array([np.cos(alpha),sign*np.sin(alpha)]);segment(ax,origin,tip,GOLD,2.2)
- dot(ax,origin,label,(-.18,-.18));text(ax,1.34,-.12,label+'O',BLUE,16)
- text(ax,tip[0]+.04,tip[1]+sign*.13,ray_label,GOLD,16)
- ar=np.linspace(0,sign*alpha,40);ax.plot(.46*np.cos(ar),.46*np.sin(ar),color=RED,lw=2)
- mid=.46*np.array([np.cos(alpha/2),sign*np.sin(alpha/2)])
- ax.annotate(r'$\alpha$',xy=mid,xytext=(.57,-sign*.55),fontsize=20,color=RED,ha='center',arrowprops={'arrowstyle':'-','color':RED,'lw':1})
-note(fig,'两个 α 都是半径与弦的夹角，对应等腰三角形的两个底角。局部图只转向、放大，角度不变。')
-save(fig,'F6-2e_两端法线与角','process','两端法线与窄锥轴的锐角相等')
-
 fig,[ax]=canvas('开口不变：距离放大 s 倍，面积放大 s² 倍')
 ax.set(xlim=(-.3,3.4),ylim=(-1.05,1.15));p=np.array([0,0]);dot(ax,p,'P',(-.12,-.15),RED)
 for rad,col,label in [(1,GOLD,r'$\mathrm{d}\Omega$'),(2.5,TEAL,r'$s^2\mathrm{d}\Omega$')]:
@@ -114,21 +96,9 @@ for theta in [-.23,.23]:segment(ax,p,(2.5*np.cos(theta),2.5*np.sin(theta)),GRAY,
 note(fig,'两块弧面都以 P 为球心；这里解释空间开口的面积缩放，还没有处理原球壳的倾斜。')
 save(fig,'F6-2f_立体角与缩放','process','辅助球面截片随半径平方缩放')
 
-fig,[ax]=canvas('倾斜的小片，要先投影到垂直射线的平面')
-ax.set(xlim=(-.8,2.8),ylim=(-1,1.2));alpha=.48;l=1.45;v=np.array([-np.sin(alpha),np.cos(alpha)])
-a=v*l/2;b=-a;segment(ax,a,b,GOLD,5);segment(ax,(1.25,a[1]),(1.25,b[1]),TEAL,5)
-for point in [a,b]:segment(ax,point,(1.25,point[1]),GRAY,1,ls='--')
-arrow(ax,(0,0),(.65,0),RED,1.4);arrow(ax,(0,0),(.65*np.cos(alpha),.65*np.sin(alpha)),BLUE,1.5)
-t=np.linspace(0,alpha,30);ax.plot(.32*np.cos(t),.32*np.sin(t),color=RED);text(ax,.4,.10,r'$\alpha$',RED,17)
-text(ax,-.56,.35,r'$\ell$',GOLD,20);text(ax,1.4,0,r'$\ell\cos\alpha$',TEAL,19)
-text(ax,1.9,.65,'射线 →',RED,16);text(ax,.5,.47,'法线',BLUE,14)
-text(ax,.45,-.8,r'$\mathrm{d}A=b\ell$'+'     '+r'$\mathrm{d}A_{\perp}=b\ell\cos\alpha$',size=18,ha='center')
-note(fig,'这是小矩形的侧视图：垂直纸面的宽度 b 不变，图中的斜宽 ℓ 缩短。')
-save(fig,'F6-2g_面积投影','process','切平面微元的射线投影面积等于dA cosα')
-
 fig,axs=canvas('质量更多与距离更远，在平方反比下恰好补偿',2)
 p,a,b,d=cone(axs[0],forces=True);title(axs[0],'两股力都作用在同一个 P')
-ax=axs[1];ax.set(xlim=(0,1),ylim=(0,1));ax.set_aspect('auto');title(ax,'只比较同一对微元')
+ax=axs[1];ax.set(xlim=(0,1),ylim=(0,1));ax.set_aspect('auto');title(ax,'同一对微元的面积与引力')
 text(ax,.5,.82,'远片面积增大的倍数',TEAL,17,ha='center',transform=ax.transAxes)
 text(ax,.5,.64,r'$\frac{\mathrm{d}A_2}{\mathrm{d}A_1}=\left(\frac{s_2}{s_1}\right)^2$',INK,19,ha='center',transform=ax.transAxes)
 text(ax,.5,.44,'恰好等于距离平方的倍数',GOLD,17,ha='center',transform=ax.transAxes)
@@ -138,7 +108,7 @@ save(fig,'F6-2i_窄锥受力总结','result','面积距离补偿对应同一个P
 
 # A projected 3D ring followed by an exact plane force decomposition.
 fig,axs=canvas('把圆环、几何关系和受力分开看',3,height=6.2)
-ax=axs[0];ax.set(xlim=(-1.25,2.05),ylim=(-1.5,1.45));title(ax,'① 金色是一整圈')
+ax=axs[0];ax.set(xlim=(-1.25,2.05),ylim=(-1.5,1.45));title(ax,'① 圆环的三维位置')
 n=np.array([.35,.18,1]);n/=np.linalg.norm(n);e=np.array([1.,0,-.35]);e/=np.linalg.norm(e);f=np.cross(n,e)
 proj=lambda xyz:np.array([np.dot(xyz,e),np.dot(xyz,f)])
 circ(ax,1,BLUE,lw=1.5);t=np.linspace(0,2*np.pi,160)
@@ -148,7 +118,7 @@ u=.55;rr=np.sqrt(1-u*u);z=np.array([proj([u,rr*np.cos(v),rr*np.sin(v)]) for v in
 pp=proj([1.7,0,0]);dot(ax,proj([0,0,0]),'O',(-.13,-.14));dot(ax,pp,'P',(.05,-.14),RED)
 for xyz,label in [([u,rr,0],'Q'),([u,-rr,0],'Q′')]:
  v=proj(xyz);segment(ax,v,pp,GRAY,1,ls='--');dot(ax,v,label,(.04,.13 if label=='Q' else -.16),GOLD)
-ax=axs[1];title(ax,'② 只看距离，不画力');ax.set(xlim=(-.3,2.1),ylim=(-1.15,1.45))
+ax=axs[1];title(ax,'② 截面的几何关系');ax.set(xlim=(-.3,2.1),ylim=(-1.15,1.45))
 q=np.array([u,rr]);p=np.array([1.7,0]);segment(ax,(0,0),(1.95,0),GRAY)
 segment(ax,(0,0),q,BLUE,1.7);segment(ax,q,(u,0),GOLD,2);segment(ax,q,p,GRAY,1.5)
 dot(ax,(0,0),'O',(-.15,-.20));dot(ax,(u,0),'H',(.04,-.20));dot(ax,q,'Q',(-.08,.16),GOLD);dot(ax,p,'P',(.04,-.20),RED)
@@ -156,7 +126,7 @@ text(ax,.02,.55,'R',BLUE,15);text(ax,1.04,.64,'s',GRAY,16)
 for xx in [u,1.7]:segment(ax,(xx,-.08),(xx,-.64),GRAY,1,ls='--')
 dimension(ax,(u,-.6),(1.7,-.6),r'$r-x$',(0,-.24),INK,16)
 text(ax,u,-1.02,'H 的轴坐标是 x',size=13,ha='center')
-ax=axs[2];title(ax,'③ 只看力，不画球壳');ax.set(xlim=(-.9,1.6),ylim=(-1.55,1.5))
+ax=axs[2];title(ax,'③ 对称微元的分力合成');ax.set(xlim=(-.9,1.6),ylim=(-1.55,1.5))
 origin=np.array([1.2,0.25]);component=.46*(1.7-u);vertical=.46*rr
 for sign in [1,-1]:
  tip=origin+np.array([-component,sign*vertical]);arrow(ax,origin,tip,GOLD,2.5,scale=14)
@@ -169,24 +139,6 @@ start=np.array([1.2,-1.05]);arrow(ax,start,start+np.array([-2*component,0]),BLUE
 text(ax,.35,-1.39,'合力单独画在下方',BLUE,13,ha='center')
 note(fig,'② 的细线表示距离；③ 的箭头才表示力。下方合力的长度，是上方一个轴向分量的两倍。')
 save(fig,'F6-2b_圆环分量','process','三维圆环与平面截面对应；横向分力抵消与轴向合成')
-
-fig,axs=canvas('球面带的弧宽，与轴向宽度不同',2)
-theta=np.deg2rad(50);v=np.array([np.cos(theta),np.sin(theta)])
-ax=axs[0];ax.set(xlim=(-1.22,1.4),ylim=(-1.45,1.28));circ(ax,1);dot(ax,(0,0),'O',(-.16,-.18));title(ax,'整体：圈周长由环半径决定')
-segment(ax,(0,0),v,BLUE,2);segment(ax,(v[0],0),v,TEAL,2)
-segment(ax,(0,0),(1.25,0),GRAY,1);text(ax,1.28,-.08,'x',GRAY,14)
-tt=np.linspace(theta-.065,theta+.065,32);ax.plot(np.cos(tt),np.sin(tt),color=GOLD,lw=6)
-text(ax,v[0]+.10,.35,r'$R\sin\theta$',TEAL,16);text(ax,.23,.54,r'$R$',BLUE,17)
-tt=np.linspace(0,theta,30);ax.plot(.25*np.cos(tt),.25*np.sin(tt),color=RED);text(ax,.31,.13,r'$\theta$',RED,17)
-text(ax,-1.0,-1.22,r'周长 $2\pi R\sin\theta$',size=14)
-ax=axs[1];ax.set(xlim=(-.2,1.5),ylim=(-.25,1.15));title(ax,'局部放大：用切线近似短弧')
-aa=np.array([1.,.10]);bb=aa+.9*np.array([-np.sin(theta),np.cos(theta)]);cc=np.array([bb[0],aa[1]])
-segment(ax,aa,bb,GOLD,4);segment(ax,aa,cc,TEAL,2);segment(ax,cc,bb,GRAY,1.3,ls='--')
-text(ax,.66,.64,r'$R\,|\mathrm{d}\theta|$',GOLD,18);text(ax,.63,-.03,r'$|\mathrm{d}x|$',TEAL,18,ha='center')
-arc=np.linspace(-np.pi/2,-np.pi/2+theta,30);ax.plot(bb[0]+.22*np.cos(arc),bb[1]+.22*np.sin(arc),color=RED);text(ax,bb[0]+.12,bb[1]-.29,r'$\theta$',RED,16)
-text(ax,.65,.96,r'$|\mathrm{d}x|=R\sin\theta\,|\mathrm{d}\theta|$',INK,17,ha='center')
-note(fig,'局部图放大显示宽度关系。周长乘经线弧宽后，得到 dA = 2πR |dx|，而非周长直接乘轴宽。')
-save(fig,'F6-2h_球面带宽度','process','局部切线三角形解释弧宽到轴宽的sinθ投影')
 
 fig,[ax]=canvas('球外测量：先认清半径与距离')
 shell(ax,1.65,limit=(-1.25,2.15,-1.25,1.4));dimension(ax,(0,-.55),(1.65,-.55),r'$r=OP$',(0,-.14));arrow(ax,(0,0),(0,1),TEAL,1.5);text(ax,-.21,.6,'R',TEAL,17);text(ax,-1.13,1.15,'均匀薄球壳，质量 M',size=16)
@@ -208,7 +160,7 @@ for ax,q,heading in zip(axs[:2],[.55,.97],['① 离壳面较远','② 接近壳�
  shell(ax,q,limit=(-1.2,1.8,-1.2,1.25));title(ax,heading);ax.plot([1,1],[-.12,.12],color=GOLD,lw=5)
  if q==.55:ax.annotate('间隙 0.45R',xy=((1+q)/2,0),xytext=(.8,.9),color=GOLD,fontsize=14,arrowprops={'arrowstyle':'->','color':GOLD})
  else:ax.add_patch(Rectangle((.86,-.2),.3,.4,fill=False,edgecolor=RED,lw=1.3,ls='--'))
-ax=axs[2];title(ax,'③ 只放大②中的间隙');ax.set(xlim=(.94,1.06),ylim=(-.07,.07))
+ax=axs[2];title(ax,'③ 近壳面间隙的局部放大');ax.set(xlim=(.94,1.06),ylim=(-.07,.07))
 yy=np.linspace(-.065,.065,80);ax.plot(np.sqrt(1-yy**2),yy,color=GOLD,lw=3)
 dot(ax,(.97,0),'P',(-.008,.014),RED);segment(ax,(.95,0),(1.025,0),GRAY,.8)
 for xx in [.97,1]:segment(ax,(xx,-.005),(xx,-.035),GRAY,.8,ls='--')
@@ -321,6 +273,9 @@ for ax,upper,lower in zip(axs,['壳内窄锥配对\nNewton，命题70','壳外�
  arrow(ax,(.5,.54),(.5,.41),GOLD,1.8)
 note(fig,'箭头表示本节的问题联系，不表示历史传承或直接因果。正式文献与链接见正文参考文献。')
 save(fig,'谱系','genealogy','教学联系不暗示历史因果；三个追问按对应前提对齐')
+
+from R7_重点图 import draw_focus_figures
+draw_focus_figures(globals())
 
 # Geometry checks tied to actual drawing parameters.
 p,a,b,d=endpoints();assert abs(np.linalg.norm(a)-1)<1e-12 and abs(np.linalg.norm(b)-1)<1e-12

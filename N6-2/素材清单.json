@@ -1,6 +1,6 @@
 {
   "unit": "N6-2_牛顿的球壳",
-  "version": "R6-Tone-20261210",
+  "version": "R7-Derivation-20261210",
   "requirements": {
     "body_experiments": 5,
     "html_count": 3,
@@ -257,7 +257,7 @@
       "id": "6-2-F1",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c06",
         "c07"
@@ -265,266 +265,300 @@
       "status": "generated",
       "description": "E6-2_球外情境",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "bd570614e93813f3c1abd3d67afb8e1a16a5febad55261f0ef9fc00c3e31e192",
+      "sha256": "a2a1de6abdd7be0e179f932fd02d65e75c0858589c6eb858c18078aad41ac54d",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/E6-2_球外情境.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png?v=R7-Derivation-20261210",
+      "title": "球外测量中的球壳半径与球心距离"
     },
     {
       "id": "6-2-F3",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2a_%E7%AA%84%E9%94%A5%E9%85%8D%E5%AF%B9.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2a_%E7%AA%84%E9%94%A5%E9%85%8D%E5%AF%B9.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c03"
       ],
       "status": "generated",
       "description": "F6-2a_窄锥配对",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "4869320c782cf32f20e9f23052fdd9d3c6ef0f87b2c808f5549604db5acd5807",
+      "sha256": "1fe20bde4d6887e881584a0f4e3191d67620df5070fdc0af8906a8e04b2228cc",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2a_窄锥配对.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2a_%E7%AA%84%E9%94%A5%E9%85%8D%E5%AF%B9.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2a_%E7%AA%84%E9%94%A5%E9%85%8D%E5%AF%B9.png?v=R7-Derivation-20261210",
+      "title": "反向窄锥截取的近端与远端球面微元"
     },
     {
       "id": "6-2-F4",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c07"
       ],
       "status": "generated",
       "description": "F6-2b_圆环分量",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "44ca880a04ac15122869e00be02590921efdfa9697835b3a9f635da111042857",
+      "sha256": "c50c9aad1acfa9ff0c66f0d22af1e00acefad4b6a49487b9e7d02be82cc7e9e5",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2b_圆环分量.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png?v=R7-Derivation-20261210",
+      "title": "球壳圆环的空间位置与分力合成"
     },
     {
       "id": "6-2-F6",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2d_%E7%AD%89%E9%9D%A2%E7%A7%AF%E7%90%83%E9%9D%A2%E7%89%87.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2d_%E7%AD%89%E9%9D%A2%E7%A7%AF%E7%90%83%E9%9D%A2%E7%89%87.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c02"
       ],
       "status": "generated",
       "description": "F6-2d_等面积球面片",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "28b7c2c9c6bb3f96fc880d8a5f07e270917789f77cf09dc26f5741fc34b4d160",
+      "sha256": "fbbcf17dd95d3539f2b0259c23e59e31986e35d4d3f5e90f73e686db91cee98e",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2d_等面积球面片.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2d_%E7%AD%89%E9%9D%A2%E7%A7%AF%E7%90%83%E9%9D%A2%E7%89%87.png?v=R5-Reader-20261210"
-    },
-    {
-      "id": "6-2-F7",
-      "type": "image",
-      "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2e_%E4%B8%A4%E7%AB%AF%E6%B3%95%E7%BA%BF%E4%B8%8E%E8%A7%92.png?v=R5-Reader-20261210",
-      "cell_ids": [
-        "c03"
-      ],
-      "status": "generated",
-      "description": "F6-2e_两端法线与角",
-      "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "0cecd1e24dc20ff8c26fa76b1ea04785ef4394effc9df3463ff0fa6634efd56d",
-      "verification": {
-        "content": "passed",
-        "frontend": "pending"
-      },
-      "local_path": "../图示/F6-2e_两端法线与角.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2e_%E4%B8%A4%E7%AB%AF%E6%B3%95%E7%BA%BF%E4%B8%8E%E8%A7%92.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2d_%E7%AD%89%E9%9D%A2%E7%A7%AF%E7%90%83%E9%9D%A2%E7%89%87.png?v=R7-Derivation-20261210",
+      "title": "等面积球面微元到偏心质点的距离"
     },
     {
       "id": "6-2-F8",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2f_%E7%AB%8B%E4%BD%93%E8%A7%92%E4%B8%8E%E7%BC%A9%E6%94%BE.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2f_%E7%AB%8B%E4%BD%93%E8%A7%92%E4%B8%8E%E7%BC%A9%E6%94%BE.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c03"
       ],
       "status": "generated",
       "description": "F6-2f_立体角与缩放",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "28555eee10432fd596700285d3bb2dd71cd258960d1ad16a7293e4625ca4a127",
+      "sha256": "eec864ffd227198d062d0908240bcd5d1e016e736a1cb9d61589258d0442c45a",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2f_立体角与缩放.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2f_%E7%AB%8B%E4%BD%93%E8%A7%92%E4%B8%8E%E7%BC%A9%E6%94%BE.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2f_%E7%AB%8B%E4%BD%93%E8%A7%92%E4%B8%8E%E7%BC%A9%E6%94%BE.png?v=R7-Derivation-20261210",
+      "title": "相同立体角下截面面积的平方距离关系"
     },
     {
       "id": "6-2-F9",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2g_%E9%9D%A2%E7%A7%AF%E6%8A%95%E5%BD%B1.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2g_%E9%9D%A2%E7%A7%AF%E6%8A%95%E5%BD%B1.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c03"
       ],
       "status": "generated",
       "description": "F6-2g_面积投影",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "83716f5e6968fc457c23fa35aeaeb14328b2033cf94b716ab5f171f4ee791480",
+      "sha256": "b1a7eaa21a9e4e32a1ff1d9656422fc817e9dde5d3eace67923c165817a6ed0f",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2g_面积投影.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2g_%E9%9D%A2%E7%A7%AF%E6%8A%95%E5%BD%B1.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2g_%E9%9D%A2%E7%A7%AF%E6%8A%95%E5%BD%B1.png?v=R7-Derivation-20261210",
+      "title": "反向窄锥球面微元的局部投影"
     },
     {
       "id": "6-2-F10",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c07"
       ],
       "status": "generated",
       "description": "F6-2h_球面带宽度",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "a16e4061b4e2ce0083f7b0375bb5d779dadc0bf57aad9103dd6db94956f5bc2b",
+      "sha256": "a0969c87076a87a716ac18984a86fb0f4d9930524a6f7d99739e95c856f7621d",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2h_球面带宽度.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png?v=R7-Derivation-20261210",
+      "title": "窄球面带的面积与轴向宽度"
     },
     {
       "id": "6-2-F19",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2i_%E7%AA%84%E9%94%A5%E5%8F%97%E5%8A%9B%E6%80%BB%E7%BB%93.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2i_%E7%AA%84%E9%94%A5%E5%8F%97%E5%8A%9B%E6%80%BB%E7%BB%93.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c03"
       ],
       "status": "generated",
       "description": "F6-2i_窄锥受力总结",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "8c0a1b09010cba68fffdc0a1a4a1ba4b70bf6cc4c81694cd8743ce231bacef0e",
+      "sha256": "b18c78eb149149fba5cb3a025be7b50c335086c57f87d31177dda76e0e32921f",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2i_窄锥受力总结.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2i_%E7%AA%84%E9%94%A5%E5%8F%97%E5%8A%9B%E6%80%BB%E7%BB%93.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2i_%E7%AA%84%E9%94%A5%E5%8F%97%E5%8A%9B%E6%80%BB%E7%BB%93.png?v=R7-Derivation-20261210",
+      "title": "球面微元面积增长与引力衰减的补偿"
     },
     {
       "id": "6-2-F20",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c10"
       ],
       "status": "generated",
       "description": "F6-2j_内外距离",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "4ac72783134429de186b976ffb39c0b700d28643d6a24e97c18580867411e0cf",
+      "sha256": "4f1c9df37ccd472c880c8f277d5d0f834f28b54720f97ef9a41f2194c467b407",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2j_内外距离.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png?v=R7-Derivation-20261210",
+      "title": "球壳内外测量点的最近与最远距离"
     },
     {
       "id": "6-2-F21",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c15"
       ],
       "status": "generated",
       "description": "F6-2k_薄层合成",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "b22877099f608d000fa4c87a8f947c96a4a18b04f37f572a1e06e367dbc76927",
+      "sha256": "741b53b6407925d2e1c09e55b423a36a524c934f75e95e857a9d5739fe70d654",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2k_薄层合成.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png?v=R7-Derivation-20261210",
+      "title": "内外球层引力的分解与合成"
     },
     {
       "id": "6-2-F22",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c17"
       ],
       "status": "generated",
       "description": "F6-2l_球外等效",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "bf6b5680ec39b5860b466461d527d0fdb32a8a212f3c1ab6288a0eeb1775a352",
+      "sha256": "bed4d987b5d38b0b5a5c1ac300a8b3f4b88981610cc9b3c1a1264d90ba159bad",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2l_球外等效.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png?v=R7-Derivation-20261210",
+      "title": "球对称质量分布的外部引力等效"
     },
     {
       "id": "6-2-F23",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c29"
       ],
       "status": "generated",
       "description": "F6-2m_偏差来源",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "958f1b4e0f6da591849456a01303c4452d68003a850b4283c96c8b1eb9f28cb9",
+      "sha256": "6a392799be7af3cf8b2775813385e92638d58d14d22a64cfd79df837c024820c",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2m_偏差来源.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png?v=R7-Derivation-20261210",
+      "title": "引力规律与面密度对微元配对的影响"
+    },
+    {
+      "id": "6-2-F24",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2n_%E5%BE%84%E5%90%91%E5%8A%9B%E6%8E%A8%E5%AF%BC.png?v=R7-Derivation-20261210",
+      "cell_ids": [
+        "c07"
+      ],
+      "status": "generated",
+      "description": "F6-2n_径向力推导",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "77e60a6f9db378b708bb5efb64cc7c5e67a24e862e5d375354debc9a1f0e12d0",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2n_径向力推导.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2n_%E5%BE%84%E5%90%91%E5%8A%9B%E6%8E%A8%E5%AF%BC.png?v=R7-Derivation-20261210",
+      "title": "圆环微元引力的径向投影与合成"
+    },
+    {
+      "id": "6-2-F25",
+      "type": "image",
+      "storage": "github",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2o_%E5%BD%92%E4%B8%80%E5%8C%96%E5%87%A0%E4%BD%95%E9%87%8F.png?v=R7-Derivation-20261210",
+      "cell_ids": [
+        "c07"
+      ],
+      "status": "generated",
+      "description": "F6-2o_归一化几何量",
+      "evidence": "制作材料/R4_图文核验.json",
+      "sha256": "7cde4d5989deec3cf2285145b7f10fbc9682b8ef41028534309c075e18f2b8c5",
+      "verification": {
+        "content": "passed",
+        "frontend": "pending"
+      },
+      "local_path": "../图示/F6-2o_归一化几何量.png",
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/F6-2o_%E5%BD%92%E4%B8%80%E5%8C%96%E5%87%A0%E4%BD%95%E9%87%8F.png?v=R7-Derivation-20261210",
+      "title": "圆环求和中的几何量与无量纲坐标"
     },
     {
       "id": "6-2-F11",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c18"
       ],
       "status": "generated",
       "description": "做功",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "1f5778da1dfa70ca85768595f91daa84419eb6e4bddf5cdedc30199e4dd59d31",
+      "sha256": "080c396441e073411d5bcac2015d8bd69321a1eaa1b48c04ca29d3b9ac0624bf",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/做功.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png?v=R7-Derivation-20261210",
+      "title": "径向缓慢搬运中的外力与引力"
     },
     {
       "id": "6-2-F12",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c14",
         "c28"
@@ -532,109 +566,115 @@
       "status": "generated",
       "description": "反演",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "2845707b8c9626e1dc68bcc035b489b2e3ba518e17e9954ecb5b3a2eb555ac5d",
+      "sha256": "67867ab5b7929f895f20356614af65cb2ee549bf944b860eabac4e77924a6ff3",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/反演.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png?v=R7-Derivation-20261210",
+      "title": "等总质量模型的内部质量分布比较"
     },
     {
       "id": "6-2-F13",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E5%A3%B3%E9%9D%A2.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E5%A3%B3%E9%9D%A2.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c13"
       ],
       "status": "generated",
       "description": "壳面",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "3deff6ead7a833b8ca368cbfeb6ebce1f93167ce57eae06baf512853ab021569",
+      "sha256": "521364ff5ea2f3bd38ae2e756e6e68c4faaadafb0b3a1d41bbecd567aeeecc3b",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/壳面.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E5%A3%B3%E9%9D%A2.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E5%A3%B3%E9%9D%A2.png?v=R7-Derivation-20261210",
+      "title": "近壳面测量点与球壳表面的间隙"
     },
     {
       "id": "6-2-F14",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E5%BF%AB%E9%80%9F.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E5%BF%AB%E9%80%9F.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c30"
       ],
       "status": "generated",
       "description": "快速",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "406711eaad1f01ae2d116a0bc8cbb212ba95e18f849732a318ba69915801ccb7",
+      "sha256": "68ac5b85fa0a253d00efc8babc49596dc0278366cebb636c594486fef3bf3df5",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/快速.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E5%BF%AB%E9%80%9F.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E5%BF%AB%E9%80%9F.png?v=R7-Derivation-20261210",
+      "title": "双点源引力与中心质量近似的比较"
     },
     {
       "id": "6-2-F15",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E6%A3%80%E9%AA%8C.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E6%A3%80%E9%AA%8C.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c29"
       ],
       "status": "generated",
       "description": "检验",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "d9053c4b8356661209a08e634e32fd13df5043702ed34123da68b277125e1680",
+      "sha256": "058c8f17127f6b0361af3825ea02706658344dabf19ac6895998f2660685279d",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/检验.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E6%A3%80%E9%AA%8C.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E6%A3%80%E9%AA%8C.png?v=R7-Derivation-20261210",
+      "title": "扭秤测量微弱引力的原理与信号链"
     },
     {
       "id": "6-2-F16",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c14"
       ],
       "status": "generated",
       "description": "球体",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "20ea9f5cd9a08203472941d3b5d7611d47f61f51032a5f4309ad5324bd54e6f6",
+      "sha256": "fee39998b4bf6ab5a080bfe6ebcda2b905fcd9cfe4b7ed6b279b0174cc876fd2",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/球体.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png?v=R7-Derivation-20261210",
+      "title": "测量半径与内外同心薄壳的位置关系"
     },
     {
       "id": "6-2-F17",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E8%B0%B1%E7%B3%BB.png?v=R5-Reader-20261210",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E8%B0%B1%E7%B3%BB.png?v=R7-Derivation-20261210",
       "cell_ids": [
         "c31"
       ],
       "status": "generated",
       "description": "谱系",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "79a046a806a51ff64166cb0693c957c65b579b24a8311d603b2aef09060f3ace",
+      "sha256": "253068954972d433aa649c0432612f9a4d81c836de62f5e7502f1a46d4df4e4a",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "role": "genealogy",
       "local_path": "../图示/谱系.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E8%B0%B1%E7%B3%BB.png?v=R5-Reader-20261210"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/%E5%9B%BE%E7%A4%BA/%E8%B0%B1%E7%B3%BB.png?v=R7-Derivation-20261210",
+      "title": "球壳引力方法与前沿研究问题的联系"
     },
     {
       "id": "6-2-V1",
@@ -663,9 +703,9 @@
     "unit_path": "N6-2",
     "resource_mode": "github",
     "pages_base": "https://chengqian212.github.io/qidian-ai4m/N6-2/",
-    "raw_base": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/",
-    "version": "R6-Tone-20261210",
-    "asset_version": "R5-Reader-20261210",
-    "asset_commit": "9ec7226a6631a3c272977dab28cdc0cc50767e6f"
+    "raw_base": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/ef65195cfe039fa8a12b32eb92556c0c3f49f4ca/N6-2/",
+    "version": "R7-Derivation-20261210",
+    "asset_version": "R7-Derivation-20261210",
+    "asset_commit": "ef65195cfe039fa8a12b32eb92556c0c3f49f4ca"
   }
 }

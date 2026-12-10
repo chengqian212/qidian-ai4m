@@ -3,6 +3,7 @@ n = 2000
 answer = None  # 当前q下归一化的径向合力
 u, terms = ring_terms(q, n)
 fig, axes = plt.subplots(1,2,figsize=(10,3.6),constrained_layout=True)
+fig.suptitle('圆环径向贡献与累计引力')
 axes[0].plot(u,n*terms)
 axes[0].axhline(0,color='grey',lw=0.8)
 axes[0].set(xlabel=r'$u=\frac{x}{R}$',ylabel='各带单位质量的径向贡献')
