@@ -83,9 +83,24 @@ text(ax,*(p*.5+b*.5+np.array([.0,-.17])),r'$s_2$',TEAL,18)
 note(fig,'通过 O、P 和窄锥轴的截面。两端是同一空间开口截出的球面片，远片通常更大。')
 save(fig,'F6-2a_窄锥配对','process','以P为共同顶点，正反射线到同一球面的两个端点')
 
-fig,[ax]=canvas('两条半径相等，两个锐角也相等')
-p,a,b,d=cone(ax,normals=True);ax.set_xlim(-1.45,2.25);text(ax,1.03,.92,r'$OA=OB=R$',BLUE,17)
-note(fig,'红色角弧比较半径法线与射线的锐角；P 在弦 AB 内，两个角对应等腰三角形的底角。')
+fig,axs=canvas('先看等腰三角形，再分别放大两个角',3,height=5.8)
+ax=axs[0];ax.set(xlim=(-1.25,1.3),ylim=(-1.4,1.25));title(ax,'整体：只保留中心弦')
+p,a,b,d=endpoints();circ(ax,1);segment(ax,b,a,GOLD,2)
+for v,label,off in [(a,'A',(.07,.10)),(b,'B',(-.20,-.12))]:
+ segment(ax,(0,0),v,BLUE,2);dot(ax,v,label,off,BLUE)
+dot(ax,(0,0),'O',(-.20,.13));dot(ax,p,'P',(.03,-.22),RED)
+text(ax,0,-1.27,r'$OA=OB=R$',BLUE,17,ha='center')
+for ax,label,ray_label,sign in zip(axs[1:],['A','B'],['AB','BA'],[1,-1]):
+ title(ax,label+' 点：转向放大');ax.set(xlim=(-.25,1.6),ylim=(-.8,.85))
+ alpha=np.arccos(abs(a@d));origin=np.array([0.,0.])
+ segment(ax,origin,(1.3,0),BLUE,2.2)
+ tip=1.3*np.array([np.cos(alpha),sign*np.sin(alpha)]);segment(ax,origin,tip,GOLD,2.2)
+ dot(ax,origin,label,(-.18,-.18));text(ax,1.34,-.12,label+'O',BLUE,16)
+ text(ax,tip[0]+.04,tip[1]+sign*.13,ray_label,GOLD,16)
+ ar=np.linspace(0,sign*alpha,40);ax.plot(.46*np.cos(ar),.46*np.sin(ar),color=RED,lw=2)
+ mid=.46*np.array([np.cos(alpha/2),sign*np.sin(alpha/2)])
+ ax.annotate(r'$\alpha$',xy=mid,xytext=(.57,-sign*.55),fontsize=20,color=RED,ha='center',arrowprops={'arrowstyle':'-','color':RED,'lw':1})
+note(fig,'两个 α 都是半径与弦的夹角，对应等腰三角形的两个底角。局部图只转向、放大，角度不变。')
 save(fig,'F6-2e_两端法线与角','process','两端法线与窄锥轴的锐角相等')
 
 fig,[ax]=canvas('开口不变：距离放大 s 倍，面积放大 s² 倍')
@@ -122,32 +137,44 @@ note(fig,'面片放大仅为看清；等式按微元理解。箭头等大、共�
 save(fig,'F6-2i_窄锥受力总结','result','面积距离补偿对应同一个P处的等大反向力')
 
 # A projected 3D ring followed by an exact plane force decomposition.
-fig,axs=canvas('先认出整圈，再看这一对面片的分力',2)
-ax=axs[0];ax.set(xlim=(-1.25,2.05),ylim=(-1.23,1.23));title(ax,'三维概览：金色是一整圈')
+fig,axs=canvas('把圆环、几何关系和受力分开看',3,height=6.2)
+ax=axs[0];ax.set(xlim=(-1.25,2.05),ylim=(-1.5,1.45));title(ax,'① 金色是一整圈')
 n=np.array([.35,.18,1]);n/=np.linalg.norm(n);e=np.array([1.,0,-.35]);e/=np.linalg.norm(e);f=np.cross(n,e)
 proj=lambda xyz:np.array([np.dot(xyz,e),np.dot(xyz,f)])
 circ(ax,1,BLUE,lw=1.5);t=np.linspace(0,2*np.pi,160)
 for u in [-.5,0,.5]:
  rr=np.sqrt(1-u*u);z=np.array([proj([u,rr*np.cos(v),rr*np.sin(v)]) for v in t]);ax.plot(z[:,0],z[:,1],color=GRAY,lw=.9,alpha=.7)
-u=.35;rr=np.sqrt(1-u*u);z=np.array([proj([u,rr*np.cos(v),rr*np.sin(v)]) for v in t]);ax.plot(z[:,0],z[:,1],color=GOLD,lw=3)
+u=.55;rr=np.sqrt(1-u*u);z=np.array([proj([u,rr*np.cos(v),rr*np.sin(v)]) for v in t]);ax.plot(z[:,0],z[:,1],color=GOLD,lw=3)
 pp=proj([1.7,0,0]);dot(ax,proj([0,0,0]),'O',(-.13,-.14));dot(ax,pp,'P',(.05,-.14),RED)
 for xyz,label in [([u,rr,0],'Q'),([u,-rr,0],'Q′')]:
- v=proj(xyz);segment(ax,v,pp,GRAY,1,ls='--');dot(ax,v,label,(.04,.09),GOLD)
-ax=axs[1];title(ax,'截面：横向相消，轴向相加');shell(ax,1.7,limit=(-1.15,2.02,-1.24,1.26))
-q=np.array([.35,rr]);qp=np.array([.35,-rr]);p=np.array([1.7,0]);segment(ax,q,qp,GOLD,2)
-for v,label in [(q,'Q'),(qp,'Q′')]:
- dot(ax,v,label,(-.15,.07),GOLD);segment(ax,v,p,GRAY,1)
- endpoint=p+.46*(v-p);arrow(ax,p,endpoint,GOLD,2.5)
- segment(ax,endpoint,(endpoint[0],0),TEAL,1.3,ls='--');arrow(ax,p,(p[0],endpoint[1]),TEAL,1.8)
-dot(ax,(.35,0),'H',(-.04,-.17),INK);text(ax,.12,-.23,'x',INK,14);text(ax,1.04,.63,'s',GRAY,16);text(ax,1.0,-.97,'r − x',INK,14,ha='center')
-arrow(ax,p,(p[0]+2*.46*(.35-p[0]),0),BLUE,3);text(ax,1.23,-.68,'沿轴分量相加',BLUE,13,ha='center')
-note(fig,'粗箭头表示力，细线表示几何关系；所画力均从受力点 P 出发。向外为正时，球外各圈贡献为负。')
+ v=proj(xyz);segment(ax,v,pp,GRAY,1,ls='--');dot(ax,v,label,(.04,.13 if label=='Q' else -.16),GOLD)
+ax=axs[1];title(ax,'② 只看距离，不画力');ax.set(xlim=(-.3,2.1),ylim=(-1.15,1.45))
+q=np.array([u,rr]);p=np.array([1.7,0]);segment(ax,(0,0),(1.95,0),GRAY)
+segment(ax,(0,0),q,BLUE,1.7);segment(ax,q,(u,0),GOLD,2);segment(ax,q,p,GRAY,1.5)
+dot(ax,(0,0),'O',(-.15,-.20));dot(ax,(u,0),'H',(.04,-.20));dot(ax,q,'Q',(-.08,.16),GOLD);dot(ax,p,'P',(.04,-.20),RED)
+text(ax,.02,.55,'R',BLUE,15);text(ax,1.04,.64,'s',GRAY,16)
+for xx in [u,1.7]:segment(ax,(xx,-.08),(xx,-.64),GRAY,1,ls='--')
+dimension(ax,(u,-.6),(1.7,-.6),r'$r-x$',(0,-.24),INK,16)
+text(ax,u,-1.02,'H 的轴坐标是 x',size=13,ha='center')
+ax=axs[2];title(ax,'③ 只看力，不画球壳');ax.set(xlim=(-.9,1.6),ylim=(-1.55,1.5))
+origin=np.array([1.2,0.25]);component=.46*(1.7-u);vertical=.46*rr
+for sign in [1,-1]:
+ tip=origin+np.array([-component,sign*vertical]);arrow(ax,origin,tip,GOLD,2.5,scale=14)
+ segment(ax,tip,(tip[0],origin[1]),TEAL,1.2,ls='--')
+ arrow(ax,origin,origin+np.array([0,sign*vertical]),TEAL,1.8,scale=12)
+arrow(ax,origin,origin+np.array([-component,0]),BLUE,2.5,scale=14);dot(ax,origin,'P',(.08,-.04),RED)
+text(ax,.5,1.12,'横向：等大反向',TEAL,13,ha='center')
+text(ax,.1,-.47,'轴向：两个相同分量',BLUE,13,ha='center')
+start=np.array([1.2,-1.05]);arrow(ax,start,start+np.array([-2*component,0]),BLUE,3,scale=14);dot(ax,start,'P',(.08,-.04),RED)
+text(ax,.35,-1.39,'合力单独画在下方',BLUE,13,ha='center')
+note(fig,'② 的细线表示距离；③ 的箭头才表示力。下方合力的长度，是上方一个轴向分量的两倍。')
 save(fig,'F6-2b_圆环分量','process','三维圆环与平面截面对应；横向分力抵消与轴向合成')
 
 fig,axs=canvas('球面带的弧宽，与轴向宽度不同',2)
 theta=np.deg2rad(50);v=np.array([np.cos(theta),np.sin(theta)])
 ax=axs[0];ax.set(xlim=(-1.22,1.4),ylim=(-1.45,1.28));circ(ax,1);dot(ax,(0,0),'O',(-.16,-.18));title(ax,'整体：圈周长由环半径决定')
 segment(ax,(0,0),v,BLUE,2);segment(ax,(v[0],0),v,TEAL,2)
+segment(ax,(0,0),(1.25,0),GRAY,1);text(ax,1.28,-.08,'x',GRAY,14)
 tt=np.linspace(theta-.065,theta+.065,32);ax.plot(np.cos(tt),np.sin(tt),color=GOLD,lw=6)
 text(ax,v[0]+.10,.35,r'$R\sin\theta$',TEAL,16);text(ax,.23,.54,r'$R$',BLUE,17)
 tt=np.linspace(0,theta,30);ax.plot(.25*np.cos(tt),.25*np.sin(tt),color=RED);text(ax,.31,.13,r'$\theta$',RED,17)
@@ -166,20 +193,28 @@ shell(ax,1.65,limit=(-1.25,2.15,-1.25,1.4));dimension(ax,(0,-.55),(1.65,-.55),r'
 note(fig,'R 是壳半径；r 是测量点到球心的距离。球面上的各处到 P 的距离通常不同。')
 save(fig,'E6-2_球外情境','question','球外测量的R/r/M与P对象')
 
-fig,axs=canvas('最近与最远的距离，壳内外要分别看',2)
+fig,axs=canvas('从同一个 P，分别量到近端和远端',2,height=6.1)
 for ax,q,heading in zip(axs,[1.65,.45],['P 在壳外：r > R','P 在壳内：0 < r < R']):
- shell(ax,q,limit=(-1.25,2.1,-1.27,1.3));title(ax,heading)
- for v,label in [((-1,0),'远端'),((1,0),'近端')]:dot(ax,v,label,(-.1,.16),BLUE)
- dimension(ax,(-1,.72),(q,.72),'最远距离？',(0,.15),TEAL)
- dimension(ax,(min(1,q),-.65),(max(1,q),-.65),'最近？',(0,-.17),GOLD)
-note(fig,'先从图中两端的位置判断距离范围，再看正文中的表达式。题面不预先给出距离答案。')
+ shell(ax,q,limit=(-1.4,2.1,-2.25,1.35));title(ax,heading)
+ for v,label,off in [((-1,0),'远端',(-.32,.25)),((1,0),'近端',(.06,.25))]:dot(ax,v,label,off,BLUE)
+ for xx,yy in [(-1,-1.35),(q,-1.95),(1,-1.85)]:segment(ax,(xx,-.08),(xx,yy),GRAY,.9,ls='--')
+ dimension(ax,(-1,-1.35),(q,-1.35),'最远距离？',(0,-.24),TEAL,15)
+ dimension(ax,(min(1,q),-1.85),(max(1,q),-1.85),'最近距离？',(0,-.24),GOLD,15)
+note(fig,'虚线把三个端点的位置引到下方。两条尺寸线分别从 P 量到远端、近端；先写出它们的长度。')
 save(fig,'F6-2j_内外距离','question','内外两种最近端与最远端；不预泄露预测答案')
 
-fig,axs=canvas('越接近壳面，近处一小片的贡献变化越快',2)
-for ax,q,heading in zip(axs,[.55,.97],['离壳面较远','接近壳面，但仍在壳内']):
+fig,axs=canvas('接近壳面时，把很小的间隙单独放大看',3,height=5.7)
+for ax,q,heading in zip(axs[:2],[.55,.97],['① 离壳面较远','② 接近壳面，仍在壳内']):
  shell(ax,q,limit=(-1.2,1.8,-1.2,1.25));title(ax,heading);ax.plot([1,1],[-.12,.12],color=GOLD,lw=5)
- ax.annotate('间隙 '+('0.45R' if q==.55 else '0.03R'),xy=((1+q)/2,0),xytext=(.8,.75),color=GOLD,fontsize=15,arrowprops={'arrowstyle':'->','color':GOLD})
-note(fig,'同样数量的圆环，在近壳面处可能不够细；P 与壳面不是同一个位置。')
+ if q==.55:ax.annotate('间隙 0.45R',xy=((1+q)/2,0),xytext=(.8,.9),color=GOLD,fontsize=14,arrowprops={'arrowstyle':'->','color':GOLD})
+ else:ax.add_patch(Rectangle((.86,-.2),.3,.4,fill=False,edgecolor=RED,lw=1.3,ls='--'))
+ax=axs[2];title(ax,'③ 只放大②中的间隙');ax.set(xlim=(.94,1.06),ylim=(-.07,.07))
+yy=np.linspace(-.065,.065,80);ax.plot(np.sqrt(1-yy**2),yy,color=GOLD,lw=3)
+dot(ax,(.97,0),'P',(-.008,.014),RED);segment(ax,(.95,0),(1.025,0),GRAY,.8)
+for xx in [.97,1]:segment(ax,(xx,-.005),(xx,-.035),GRAY,.8,ls='--')
+dimension(ax,(.97,-.035),(1,-.035),'0.03R',(0,-.014),GOLD,15)
+text(ax,1.015,.047,'壳面',GOLD,15)
+note(fig,'③ 把②的虚线框放大，P 与壳面之间仍有间隙。越接近壳面，附近的小片需要分得越细。')
 save(fig,'壳面','process','接近壳面位置与非零间隙')
 
 fig,[ax]=canvas('先看位置关系：这一层包住 P 吗？')
@@ -189,7 +224,7 @@ dimension(ax,(0,-.60),(.55,-.60),r'$r$',(0,-.13),GOLD)
 for xx in [0,.55]:segment(ax,(xx,0),(xx,-.60),GRAY,.8,ls='--')
 ax.annotate('内侧薄壳：a < r\nP 在这一层外面',xy=(-.27,.17),xytext=(-1.28,1.07),fontsize=15,color=TEAL,arrowprops={'arrowstyle':'->','color':TEAL},ha='left')
 ax.annotate('外侧薄壳：a > r\n这一层包住 P',xy=(.63,.49),xytext=(1.05,.70),fontsize=15,color=BLUE,arrowprops={'arrowstyle':'->','color':BLUE})
-note(fig,'金色虚线是测量半径 r 的分界；蓝、青色分别表示外侧和内侧的示例球层。此图尚未给出合力。')
+note(fig,'金色虚线的半径是 r；蓝色壳包住 P，青色壳位于 P 以内。先判断点与每层的位置关系。')
 save(fig,'球体','question','同一个P下的两组层，文字引线直接对应具体球壳')
 
 fig,axs=canvas('先分别计算两组薄壳，再合成整个球体',3)
@@ -222,17 +257,17 @@ for ax,core,head in zip(axs,[1,.5],['A · 均匀填满半径 R','B · 相同质�
  dimension(ax,(0,-.50),(1.5,-.50),r'$r_1=1.5R$',(0,-.16),GOLD)
  text(ax,-.85,-1.1,'总质量 M',INK,14)
  if core<1:text(ax,.35,1.17,'核心外为空',BLUE,13,ha='center');dimension(ax,(0,.60),(.5,.60),r'$cR$',(0,.13),TEAL)
-note(fig,'内部位置均为 r = 0.25R。两个点表示两次测量的位置；题面尚未给出引力比较的答案。')
+note(fig,'红点：r = 0.25R；金点：r = 1.5R。先在两图的金点处比较，再到两图的红点处比较。')
 save(fig,'反演','question','两个模型公平比较的相同r、R和M；空核心外部明确标出')
 
 fig,[ax]=canvas('缓慢向外搬运：外力与引力等大反向')
 ax.set(xlim=(-1.15,2.8),ylim=(-1.13,1.22));circ(ax,1,BLUE,fill=True,alpha=.10);circ(ax,1,BLUE,lw=1.8);segment(ax,(0,0),(2.6,0),GRAY,.9)
 for q,label in [(1.2,'aR'),(2.,'bR')]:
  dot(ax,(q,0),label,(.02,-.19),RED);length=.65/q**2
- arrow(ax,(q,0),(q+length,0),GOLD,3.5);arrow(ax,(q,0),(q-length,0),BLUE,3)
+ arrow(ax,(q,0),(q+length,0),GOLD,3,scale=12);arrow(ax,(q,0),(q-length,0),BLUE,2.7,scale=12)
  text(ax,q,.25,r'$F_{ext}$',GOLD,15,ha='center');text(ax,q,-.42,r'$F_g$',BLUE,15,ha='center')
 dimension(ax,(1.2,.74),(2,.74),'向外位移',(0,.14),TEAL)
-note(fig,'金色外力与位移同向，外力功为正；越远，两支力箭头越短。图示采用 a=1.2、b=2。')
+note(fig,'金色 Fext 是向外的拉力，蓝色 Fg 是引力；越远，两支箭头越短。图示 a=1.2、b=2。')
 save(fig,'做功','question','在相同位置画出外力和引力，力箭头长度按1/r²比例')
 
 fig,[ax]=canvas('矩形闸门：哪种切法让一条上的压强相同？')
@@ -241,7 +276,7 @@ text(ax,2.4,.17,'水面',TEAL,16);dimension(ax,(2,-2),(2,0),'H',(.17,0),BLUE);di
 note(fig,'闸门从水面一直延伸到深度 H。先决定怎样切，再建立每一条上的压力微元。')
 save(fig,'E6-2_闸门情境','question','闸门尺寸与水面；不预画切条答案')
 
-fig,axs=canvas('水平窄条：深度相同，压强相同',2,height=5)
+fig,axs=canvas('水平条足够薄时，可用同一压强近似',2,height=5)
 ax=axs[0];ax.set(xlim=(-.3,2.9),ylim=(-2.45,.4));title(ax,'正视图：条面积为 b dh')
 ax.add_patch(Rectangle((0,-2),1.5,2,fill=False,edgecolor=BLUE,lw=2));segment(ax,(-.2,0),(2.5,0),TEAL,2)
 ax.add_patch(Rectangle((0,-1.25),1.5,.13,color=GOLD,alpha=.5))
@@ -252,17 +287,22 @@ ax=axs[1];ax.set(xlim=(-.2,2.1),ylim=(-2.45,.4));title(ax,'侧视图：力垂直
 segment(ax,(1,0),(1,-2),BLUE,4);segment(ax,(-.15,0),(1.5,0),TEAL,2)
 for h in [.3,.7,1.1,1.5,1.9]:arrow(ax,(1-h*.45,-h),(1,-h),GOLD,2)
 text(ax,.65,-2.22,'越深，压强越大',GOLD,14,ha='center')
-note(fig,'这里只计算总压力，不引入力臂或力矩。各窄条的压力沿同一法向相加。')
+note(fig,'左栏画面积，右栏画受力。各条压力方向相同；条宽和厚度相同时，越深的条受到的压力越大。')
 save(fig,'闸门','process','明确h/H/dh/b和压力方向，删除无支点的力臂说法')
 
 fig,axs=canvas('微弱引力，怎样变成可以测量的信号？',2)
-ax=axs[0];ax.set(xlim=(-1.5,1.6),ylim=(-1.3,1.25));title(ax,'扭秤原理：微小力矩引起扭转')
-segment(ax,(0,1.1),(0,.12),GRAY,2);segment(ax,(-.85,0),(.85,0),BLUE,4)
-for p in [(-.85,0),(.85,0)]:circ(ax,.11,TEAL,center=p,fill=True,alpha=.8)
+ax=axs[0];ax.set(xlim=(-1.5,1.6),ylim=(-1.3,1.25));title(ax,'俯视：引力使悬杆扭转')
+rotation=np.deg2rad(12);end=.85*np.array([np.cos(rotation),np.sin(rotation)])
+segment(ax,(-1.02,0),(1.02,0),GRAY,1.4,ls='--');segment(ax,-end,end,BLUE,4)
+for p in [-end,end]:circ(ax,.11,TEAL,center=p,fill=True,alpha=.8)
 for p in [(-1.1,-.6),(1.1,.6)]:circ(ax,.22,GOLD,center=p,fill=True,alpha=.6)
-arrow(ax,(.85,0),(.98,.312),GOLD,2);arrow(ax,(-.85,0),(-.98,-.312),GOLD,2)
-ax.add_patch(Arc((0,0),.8,.8,theta1=0,theta2=50,edgecolor=RED,lw=2));text(ax,.12,.53,'测微小转角',RED,14)
-text(ax,-1.3,.6,'悬挂探测器',BLUE,13);text(ax,-1.3,-1.02,'吸引体',GOLD,14)
+for point,target in [(end,np.array([1.1,.6])),(-end,np.array([-1.1,-.6]))]:
+ direction=(target-point)/np.linalg.norm(target-point);arrow(ax,point,point+.32*direction,GOLD,2,scale=14)
+ax.add_patch(Arc((0,0),1.05,1.05,theta1=0,theta2=12,edgecolor=RED,lw=2))
+ax.annotate('转角（放大示意）',xy=(.52,.055),xytext=(.24,.88),fontsize=13,color=RED,arrowprops={'arrowstyle':'-','color':RED,'lw':1})
+dot(ax,(0,0),'',color=INK)
+ax.annotate('悬丝垂直纸面',xy=(0,0),xytext=(-1.37,.63),fontsize=13,color=BLUE,arrowprops={'arrowstyle':'-','color':GRAY,'lw':1})
+text(ax,-1.3,-1.02,'吸引体',GOLD,14);text(ax,.35,-.4,'虚线：原方向',GRAY,12)
 ax=axs[1];ax.set(xlim=(0,1),ylim=(0,1));ax.set_aspect('auto');title(ax,'模型给出预测，观测检验预测')
 for yy,label in [(.80,'设定质量形状与作用规律'),(.49,'预测可测信号'),(.18,'与实际观测比较')]:
  ax.add_patch(Rectangle((.03,yy-.09),.94,.18,facecolor=PALE,edgecolor=BLUE,lw=1.3));text(ax,.5,yy,label,INK,15,ha='center',transform=ax.transAxes)
@@ -278,15 +318,19 @@ for ax,heading in zip(axs,['改变距离衰减规律','保持平方反比，改�
 note(fig,'两幅图保留同一球面与窄锥方向。先检查改变了哪个条件，再判断原来的补偿关系还成立吗。')
 save(fig,'F6-2m_偏差来源','question','两个不同改变条件的对照，不直接给出非零残差结论')
 
-fig,[ax]=canvas('两点源合到中心，只能在误差允许时近似')
-ax.set(xlim=(-.75,2.6),ylim=(-1,1.1));d=.4;r=1.7
+fig,axs=canvas('位置图与受力图分开，比较时用同一比例尺',2,height=5.7)
+ax=axs[0];title(ax,'位置：两个源在轴两侧');ax.set(xlim=(-.75,2.4),ylim=(-1.25,1.3));d=.4;r=1.7
 dot(ax,(0,d),r'$\frac{M}{2}$',(-.40,.12),BLUE);dot(ax,(0,-d),r'$\frac{M}{2}$',(-.40,-.12),BLUE);dot(ax,(0,0),'中心',(-.35,-.03),TEAL);dot(ax,(r,0),'P',(.06,-.16),RED)
 dimension(ax,(-.58,0),(-.58,d),'d',(-.12,0),TEAL)
 dimension(ax,(0,.85),(r,.85),'r',(0,.12),GOLD)
-factor=.5/(r*r+d*d)**1.5;force_scale=2.0
-for y in [-d,d]:segment(ax,(0,y),(r,0),GRAY,1,ls='--');arrow(ax,(r,0),(r-force_scale*r*factor,force_scale*y*factor),BLUE,2)
-arrow(ax,(r,0),(r-force_scale/r**2,0),GOLD,2);text(ax,1,-.72,'金色：中心质量近似；蓝色：两源的实际分力',size=14,ha='center')
-note(fig,'d 是一个源到中心的距离，两个源相距 2d。比较前先保留轴向投影，不能只相加力的大小。')
+factor=.5/(r*r+d*d)**1.5;force_scale=2.8
+for y in [-d,d]:segment(ax,(0,y),(r,0),GRAY,1,ls='--')
+ax=axs[1];title(ax,'受力：各行都画同一个 P');ax.set(xlim=(-.25,1.65),ylim=(-1.3,1.4))
+for y in [-d,d]:arrow(ax,(1.2,.8),(1.2-force_scale*r*factor,.8+force_scale*y*factor),BLUE,2,scale=13)
+dot(ax,(1.2,.8),'P',(.08,0),RED);text(ax,-.17,1.2,'两股实际分力',BLUE,14)
+for yy,length,col,label in [(-.05,2*r*factor,BLUE,'横向抵消后的实际合力'),(-.91,1/r**2,GOLD,'用中心质量代替的近似力')]:
+ arrow(ax,(1.2,yy),(1.2-force_scale*length,yy),col,2.8,scale=14);dot(ax,(1.2,yy),'P',(.08,0),RED);text(ax,-.17,yy+.28,label,col,13)
+note(fig,'左图的细线只连接源与 P；右图用同一比例尺，分三行画分力、实际合力和中心质量的近似力。')
 save(fig,'快速','question','源间距、中心距离与投影力明确，区分近似和实际作用')
 
 fig,axs=canvas('从球壳的方法，接到今天的三个追问',3,height=5)
@@ -303,7 +347,8 @@ p,a,b,d=endpoints();assert abs(np.linalg.norm(a)-1)<1e-12 and abs(np.linalg.norm
 assert abs(abs(a@d)-abs(b@d))<1e-12
 assert abs(np.cos(theta)**2+np.sin(theta)**2-1)<1e-12
 assert 2*r*factor < 1/r**2  # point-centre approximation overestimates the exact axial force
-assert abs((2*.46*(.35-1.7))-2*(.46*(.35-1.7)))<1e-12
+assert abs((1.7-u)**2+rr**2-(1+1.7**2-2*1.7*u))<1e-12
+assert abs(2*component-2*.46*(1.7-u))<1e-12
 (ROOT/'制作材料/R4_图示依据.json').write_text(json.dumps({'figures':records,'geometry_checks':'sphere intersections, equal normal angles, ring radius and local tangent projection constructed analytically','research_diagram':'General torsion-balance principle, not a reconstruction; Lee 2020 abstract rechecked https://arxiv.org/abs/2002.11761'},ensure_ascii=False,indent=2),encoding='utf-8')
 font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',20)
 for start in range(0,len(records),6):

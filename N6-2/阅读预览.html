@@ -7351,7 +7351,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="6-2-%E7%89%9B%E9%A1%BF%E7%9A%84%E7%90%83%E5%A3%B3">6-2 牛顿的球壳<a class="anchor-link" href="#6-2-%E7%89%9B%E9%A1%BF%E7%9A%84%E7%90%83%E5%A3%B3">¶</a></h1><p>站在地面上时，你脚下的岩石离你很近，地球另一侧的岩石离你很远。假如每一小块岩石都按距离的平方反比吸引你，为什么算地球的引力时，却常把全部质量写在球心？</p>
-<p>下面用一个密度均匀的实心球来研究这个问题。模型中的 $O$ 是球心，红色的 $P$ 是测量引力的位置。把球分成许多同心薄壳，每层只在球面上铺有质量，壳内为空；先弄清一层怎样吸引 $P$，再把各层的作用相加。</p>
+<p>下面用一个密度均匀的实心球来研究这个问题。模型中的 $O$ 是球心，红色的 $P$ 是测量引力的位置；先把它放在球内，方便同时观察包住它和位于它以内的薄层。我们每次只算其中一层：暂时拿开其他各层，足够薄的一层就可以近似成一个空心球壳。先弄清单层怎样吸引 $P$，再把各层的作用相加。</p>
 <p>先在“整体展示”中观察：拖动空白处旋转球体，用“剖面”按钮切换剖切显示，再拖动红色的 $P$ 改变位置。留意哪些球层包住 $P$，哪些位于它以内。开头只需看清这两类球层，窄锥、圆环和公式会在后文逐步解释。</p>
 <iframe allow="fullscreen" allowfullscreen="" height="820" loading="eager" src="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2b_%E5%AE%9E%E5%BF%83%E7%90%83%E5%BC%95%E5%8A%9B.html" style="display:block;width:100%;height:820px;border:0;border-radius:16px;background:#0e141c;" title="三维交互：一颗球的引力，怎样算？" width="100%"></iframe>
 <p>这节课先回答三个问题：偏离空心球壳的中心，会被拉向近处吗？站在球壳外，怎样合成整张球面的引力？薄壳的结论叠在一起，怎样变成实心球的结论？第四部分完成这条主线；第五、六部分再把“分小块、算局部、再累加”的办法用于做功和液体压力。</p>
@@ -7372,7 +7372,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'font.sans-serif'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Microsoft YaHei'</span><span class="p">,</span> <span class="s1">'SimHei'</span><span class="p">,</span> <span class="s1">'DejaVu Sans'</span><span class="p">],</span>
@@ -7443,8 +7443,8 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.-%E8%B4%A8%E7%82%B9%E5%81%8F%E7%A6%BB%E7%90%83%E5%BF%83%E4%BB%A5%E5%90%8E">1. 质点偏离球心以后<a class="anchor-link" href="#1.-%E8%B4%A8%E7%82%B9%E5%81%8F%E7%A6%BB%E7%90%83%E5%BF%83%E4%BB%A5%E5%90%8E">¶</a></h2><p>先看球心处的情况。把一小片球面绕球心移到正对面，面积和到质点的距离都不变。均匀面密度使两片质量相同，两股引力可以抵消。质点移开球心后，近片与远片的距离不同，这个配法还能用吗？</p>
-<h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E1%E3%80%80%E4%BD%A0%E4%BC%9A%E8%A2%AB%E6%8B%89%E5%90%91%E5%93%AA%E8%BE%B9">🧠 思维实验 <code>6-2-E1</code>　你会被拉向哪边<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E1%E3%80%80%E4%BD%A0%E4%BC%9A%E8%A2%AB%E6%8B%89%E5%90%91%E5%93%AA%E8%BE%B9">¶</a></h3><p><img alt="实际面积相等的两片与近远距离" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2d_%E7%AD%89%E9%9D%A2%E7%A7%AF%E7%90%83%E9%9D%A2%E7%89%87.png"/></p>
+<h2 id="1.-%E8%B4%A8%E7%82%B9%E5%81%8F%E7%A6%BB%E7%90%83%E5%BF%83%E4%BB%A5%E5%90%8E">1. 质点偏离球心以后<a class="anchor-link" href="#1.-%E8%B4%A8%E7%82%B9%E5%81%8F%E7%A6%BB%E7%90%83%E5%BF%83%E4%BB%A5%E5%90%8E">¶</a></h2><p>先把质点放在球心。在球面上取一小片，再在正对面取一片同样大的。球壳均匀，表示每单位面积的质量相同，因此两片质量相等、到质点的距离也相等，两股引力可以抵消。质点移开球心后，近片与远片的距离不同，这个配法还能用吗？</p>
+<h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E1%E3%80%80%E4%BD%A0%E4%BC%9A%E8%A2%AB%E6%8B%89%E5%90%91%E5%93%AA%E8%BE%B9">🧠 思维实验 <code>6-2-E1</code>　你会被拉向哪边<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E1%E3%80%80%E4%BD%A0%E4%BC%9A%E8%A2%AB%E6%8B%89%E5%90%91%E5%93%AA%E8%BE%B9">¶</a></h3><p><img alt="实际面积相等的两片与近远距离" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2d_%E7%AD%89%E9%9D%A2%E7%A7%AF%E7%90%83%E9%9D%A2%E7%89%87.png?v=R5-Reader-20261210"/></p>
 <p>想象你处在完整、均匀、内部空着的薄球壳里，向右离开球心一段距离。右边壳面离你近了，左边远了。你认为自己会怎样？</p>
 <ul>
 <li><strong>A</strong>　被拉向右侧近壳面</li>
@@ -7464,20 +7464,20 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="%E8%BF%91%E7%89%87%E6%9B%B4%E5%BC%BA%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%A6%81%E6%8D%A2%E4%B8%80%E7%A7%8D%E9%85%8D%E6%B3%95">近片更强，为什么还要换一种配法<a class="anchor-link" href="#%E8%BF%91%E7%89%87%E6%9B%B4%E5%BC%BA%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%A6%81%E6%8D%A2%E4%B8%80%E7%A7%8D%E9%85%8D%E6%B3%95">¶</a></h3><p>等面积小片在左右轴端附近，到 $P$ 的距离分别为 $R-r$、$R+r$，引力大小之比为 $\dfrac{(R+r)^2}{(R-r)^2}$。近片确实更强，但还有大片球面没有计算。要判断整壳的作用，还得找到一种不遗漏质量的分组。</p>
 <p>从 $P$ 发出一束很窄的射线，再把每条射线反向延长。球面上截出的两片从 $P$ 看去开口相同，远片的实际面积通常更大。这就是牛顿命题 70 可以采用的窄锥解释。[1]</p>
-<p><img alt="同一开口的反向窄锥与两块球面片" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2a_%E7%AA%84%E9%94%A5%E9%85%8D%E5%AF%B9.png"/></p>
+<p><img alt="同一开口的反向窄锥与两块球面片" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2a_%E7%AA%84%E9%94%A5%E9%85%8D%E5%AF%B9.png?v=R5-Reader-20261210"/></p>
 <p>同一开口在远处截下更多质量，可能补偿距离增加带来的引力减弱。下面的几何关系说明，平方反比规律下，这个补偿恰好使两股微元引力相等。</p>
 <details><summary>展开几何证明：法线夹角、空间开口与面积投影</summary>
-<p>设中心直线交球面于 $A,B$。球面在一点的法线沿该点半径。由于 $P$ 在弦 $AB$ 内，射线与两端法线的锐角，正好是等腰三角形 $OAB$ 的底角，因而相等，记作 $\alpha$。</p>
-<p><img alt="半径法线与两个相等的底角" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2e_%E4%B8%A4%E7%AB%AF%E6%B3%95%E7%BA%BF%E4%B8%8E%E8%A7%92.png"/></p>
+<p>窄锥的中心线穿过 $P$，与球面交于 $A,B$。球面在一点的法线沿该点半径。先只看三角形 $OAB$：$OA=OB$，所以两个底角相等。因为 $P$ 位于线段 $AB$ 内，从 $A$ 或 $B$ 朝 $P$ 看，方向都沿这条弦。于是 $AO$ 与 $AB$ 的夹角、$BO$ 与 $BA$ 的夹角相等，都记作 $\alpha$。</p>
+<p><img alt="半径法线与两个相等的底角" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2e_%E4%B8%A4%E7%AB%AF%E6%B3%95%E7%BA%BF%E4%B8%8E%E8%A7%92.png?v=R5-Reader-20261210"/></p>
 <p>怎样把“开口相同”写成面积关系？以 $P$ 为心画半径为 $1$ 的辅助球面，锥束在上面截下的面积叫立体角，记为 $\mathrm d\Omega$。同一锥束到距离 $s$ 处，各方向长度放大 $s$ 倍，垂直于射线的小截面面积便为 $s^2\mathrm d\Omega$。</p>
-<p><img alt="同一开口的截面面积按距离平方放大" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2f_%E7%AB%8B%E4%BD%93%E8%A7%92%E4%B8%8E%E7%BC%A9%E6%94%BE.png"/></p>
-<p>球壳小片相对射线倾斜。把它近似成切平面上的小矩形，沿射线投影时，一条宽度不变，另一条缩成原来的 $\cos\alpha$ 倍。小片不断缩小时，得到微元关系</p>
+<p><img alt="同一开口的截面面积按距离平方放大" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2f_%E7%AB%8B%E4%BD%93%E8%A7%92%E4%B8%8E%E7%BC%A9%E6%94%BE.png?v=R5-Reader-20261210"/></p>
+<p>球壳小片相对射线倾斜，不能直接把它的实际面积当作垂直截面面积。下图把小片近似成一个小矩形：垂直纸面的宽度 $b$ 不变，图中斜着的宽度 $\ell$ 投影后缩成 $\ell\cos\alpha$。小片不断缩小时，得到微元关系</p>
 <p>$$\mathrm dA\cos\alpha=s^2\mathrm d\Omega.$$</p>
-<p><img alt="投影中被缩短的宽度" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2g_%E9%9D%A2%E7%A7%AF%E6%8A%95%E5%BD%B1.png"/></p>
+<p><img alt="投影中被缩短的宽度" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2g_%E9%9D%A2%E7%A7%AF%E6%8A%95%E5%BD%B1.png?v=R5-Reader-20261210"/></p>
 <p>两端的 $\alpha$ 与 $\mathrm d\Omega$ 相同，所以 $\dfrac{\mathrm dA_1}{s_1^2}=\dfrac{\mathrm dA_2}{s_2^2}$。乘上共同的 $Gm\sigma$，两股力大小相等、方向相反。</p>
 </details>
-<p><img alt="近远面片的质量差与距离平方衰减互相补偿，在同一个P处产生等大反向的微元力" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2i_%E7%AA%84%E9%94%A5%E5%8F%97%E5%8A%9B%E6%80%BB%E7%BB%93.png"/></p>
-<p>两支力箭头都从受力点 $P$ 出发，沿同一条直线、方向相反。让方向遍历，每条穿过 $P$ 的无向直线只配对一次，就能覆盖完整球面。因此，均匀薄球壳内部任意位置的合力为零。图中面片为放大示意，等式描述它们不断缩小时的微元关系。</p>
+<p><img alt="近远面片的质量差与距离平方衰减互相补偿，在同一个P处产生等大反向的微元力" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2i_%E7%AA%84%E9%94%A5%E5%8F%97%E5%8A%9B%E6%80%BB%E7%BB%93.png?v=R5-Reader-20261210"/></p>
+<p>两支力箭头都从受力点 $P$ 出发，大小相同、方向相反。不断改变窄锥的方向，就能把整张球面分成这样的成对小片；每对只计一次，相加后合力为零。这个配法适用于球壳内部任意位置。图中小片被放大了，等式描述的是小片不断缩小时的微元关系。</p>
 <p>也可以回到<a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2b_%E5%AE%9E%E5%BF%83%E7%90%83%E5%BC%95%E5%8A%9B.html">开头的三维模型</a>：选“壳内·窄锥配对”，确认一层球壳，在球面上移动鼠标预览、点击确认，再拖动金色方向点。先看近远面片怎样变化，再点击“比较这一对引力”；需要时显示法线与夹角。模型用 $a$ 表示所选薄壳半径，对应本段单层模型的 $R$。</p>
 <p>改 <code>q</code> 和 <code>theta_deg</code>，比较等面积配对与等开口配对。图中每组都把近片拉力记为 $1$，观察远片能否与它配平；两组的质量分组不同，不能把两组柱子的总和当成同一个物体的合力。</p>
 </div>
@@ -7490,7 +7490,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># 再试0、0.8；0 &lt;= q &lt;= 0.9</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># 再试0、0.8；0 &lt;= q &lt;= 0.9</span>
 <span class="n">theta_deg</span> <span class="o">=</span> <span class="mi">40</span>  <span class="c1"># 射线与+x轴夹角，0到90度</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">q</span> <span class="o">&lt;=</span> <span class="mf">0.9</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">theta_deg</span> <span class="o">&lt;=</span> <span class="mi">90</span><span class="p">):</span>
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'请使用题面范围。'</span><span class="p">)</span>
@@ -7547,7 +7547,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="2.-%E7%90%83%E5%A4%96%E5%85%88%E5%90%88%E6%88%90%E4%B8%80%E5%9C%88%E4%B8%8A%E7%9A%84%E5%8A%9B">2. 球外先合成一圈上的力<a class="anchor-link" href="#2.-%E7%90%83%E5%A4%96%E5%85%88%E5%90%88%E6%88%90%E4%B8%80%E5%9C%88%E4%B8%8A%E7%9A%84%E5%8A%9B">¶</a></h2><p>把 $P$ 放到球外，壳内的反向配对就不能照用了。有些方向碰不到壳，穿过球体的射线与球面相交的两端又都在 $P$ 同一侧。牛顿在命题 71 另作几何比较。[1] 下面改用圆环，把三维求和变成沿一根轴的累加。</p>
-<h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E2%E3%80%80%E6%80%8E%E6%A0%B7%E5%88%86%E7%BB%84%E6%89%8D%E8%83%BD%E5%8F%AA%E5%89%A9%E4%B8%80%E4%B8%AA%E6%96%B9%E5%90%91">🧠 思维实验 <code>6-2-E2</code>　怎样分组才能只剩一个方向<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E2%E3%80%80%E6%80%8E%E6%A0%B7%E5%88%86%E7%BB%84%E6%89%8D%E8%83%BD%E5%8F%AA%E5%89%A9%E4%B8%80%E4%B8%AA%E6%96%B9%E5%90%91">¶</a></h3><p><img alt="球外质点P、球心O与半径R" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png"/></p>
+<h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E2%E3%80%80%E6%80%8E%E6%A0%B7%E5%88%86%E7%BB%84%E6%89%8D%E8%83%BD%E5%8F%AA%E5%89%A9%E4%B8%80%E4%B8%AA%E6%96%B9%E5%90%91">🧠 思维实验 <code>6-2-E2</code>　怎样分组才能只剩一个方向<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E2%E3%80%80%E6%80%8E%E6%A0%B7%E5%88%86%E7%BB%84%E6%89%8D%E8%83%BD%E5%8F%AA%E5%89%A9%E4%B8%80%E4%B8%AA%E6%96%B9%E5%90%91">¶</a></h3><p><img alt="球外质点P、球心O与半径R" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210"/></p>
 <p>让球心到 $P$ 的连线作为轴。你可以沿这根轴切成许多圆环，也可以先在球面上任意选一堆等面积小片。试着构造一对小片，使它们对 $P$ 的横向分力抵消、沿轴分力相加。</p>
 <p>先在纸上画出这两个力，再想怎样把这个配对扩展到一整圈。</p>
 <p>✍️ 先画出你的配法，再往下阅读。</p>
@@ -7561,19 +7561,19 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>以球心为原点、$OP$ 为 $x$ 轴，质点为 $P=(r,0,0)$。同一轴坐标 $x$ 上的球面点组成圆环。环上相对两点到 $P$ 距离相同，横向分力相反，轴向分力相同，因此每圈合力只沿轴。</p>
-<p><img alt="圆环上的相对两点、距离s与轴向投影" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png"/></p>
-<p>左图标出整个圆环；右图只截取经过 $O,P,Q$ 的平面。几何连线表示距离，带箭头的粗线才表示作用于 $P$ 的力。上下两股力的竖直分量抵消，水平方向的分量相加。</p>
+<p><img alt="圆环上的相对两点、距离s与轴向投影" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png?v=R5-Reader-20261210"/></p>
+<p>按图中的①②③看：①的金色椭圆表示同一个圆环，$Q,Q'$ 是环上相对的两点；②只画几何关系，$QH$ 是环半径，$QP=s$，$HP=r-x$；③再单独画这两点对 $P$ 的引力。上下两个横向分量抵消，朝左的两个轴向分量相加。最下方把合力单独画出，避免它与原来的分力箭头重叠。</p>
 <p>还需知道窄球面带有多少质量。若半径与轴的夹角为 $\theta$，圈周长是 $2\pi R\sin\theta$，经线弧宽是 $R|\mathrm d\theta|$。切线垂直于半径，弧宽在轴上的投影为 $|\mathrm dx|=R\sin\theta|\mathrm d\theta|$，于是</p>
 <p>$$\mathrm dA=2\pi R\sin\theta\,R|\mathrm d\theta|=2\pi R|\mathrm dx|.$$</p>
-<p><img alt="球面带的弧宽与轴向宽度" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png"/></p>
-<p>右图放大金色短弧附近：斜着的弧宽与水平轴宽不同。圆环越靠近轴端，周长越小，同样轴宽对应的弧宽却越大；两个因素相抵，得到等轴宽的球面带等面积。</p>
+<p><img alt="球面带的弧宽与轴向宽度" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png?v=R5-Reader-20261210"/></p>
+<p>右图放大左图的金色短弧，用切线段近似这段弧。半径垂直于切线，水平轴垂直于竖线，所以右图标出的角也等于 $\theta$；水平轴宽正好是斜边乘 $\sin\theta$。圆环越靠近轴端，周长越小，同样轴宽对应的弧宽却越大，两个因素恰好相抵。</p>
 <p>等轴向宽度的球面带等面积。沿 $x$ 从 $-R$ 累加到 $R$，取 $\mathrm dx&gt;0$，便有 $\mathrm dm=2\pi R\sigma\,\mathrm dx$。只用“纬圈周长乘轴宽”会漏掉弧宽的倾斜。</p>
 <p>环半径为 $\sqrt{R^2-x^2}$，由勾股定理，环上一点到 $P$ 的距离满足</p>
 <p>$$s^2=(r-x)^2+R^2-x^2=R^2+r^2-2rx.$$</p>
 <p>向内的投影因子是 $\dfrac{r-x}{s}$。用向外为正的约定，整环贡献为</p>
 <p>$$\mathrm dF_r=2\pi Gm\sigma R\dfrac{x-r}{(R^2+r^2-2rx)^{\frac{3}{2}}}\,\mathrm dx.$$</p>
 <p>图中的箭头指向球内；写成向外为正的径向分量时，它们取负号。这里不能只把力的大小相加。</p>
-<h3 id="%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y1%E3%80%80%E7%90%83%E5%A3%B3%E4%B8%8E%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E4%BC%9A%E7%9B%B8%E5%B7%AE%E5%A4%9A%E5%B0%91">预测题 <code>6-2-Y1</code>　球壳与中心质量会相差多少<a class="anchor-link" href="#%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y1%E3%80%80%E7%90%83%E5%A3%B3%E4%B8%8E%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E4%BC%9A%E7%9B%B8%E5%B7%AE%E5%A4%9A%E5%B0%91">¶</a></h3><p><img alt="在球外比较整壳和中心质量的作用" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png"/></p>
+<h3 id="%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y1%E3%80%80%E7%90%83%E5%A3%B3%E4%B8%8E%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E4%BC%9A%E7%9B%B8%E5%B7%AE%E5%A4%9A%E5%B0%91">预测题 <code>6-2-Y1</code>　球壳与中心质量会相差多少<a class="anchor-link" href="#%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y1%E3%80%80%E7%90%83%E5%A3%B3%E4%B8%8E%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E4%BC%9A%E7%9B%B8%E5%B7%AE%E5%A4%9A%E5%B0%91">¶</a></h3><p><img alt="在球外比较整壳和中心质量的作用" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210"/></p>
 <p>把 $P$ 放在 $r=1.5R$。比较整壳的向内合力与球心处质量为 $M$ 的质点所产生的引力，作出选择。</p>
 <ul>
 <li><strong>A</strong>　球壳更大</li>
@@ -7583,9 +7583,9 @@ a.anchor-link {
 <p><strong>先不要打开实验！</strong> 写下选择，再到交互页提交预测、显示计算。</p>
 <p><a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2a_%E7%90%83%E5%A3%B3%E5%9C%86%E7%8E%AF.html">打开球壳圆环交互页</a></p>
 <p>旋转模型，辨认圆环所在平面、$QH$ 和 $QP$；再移动圆环，看投影怎样改变。页面给出当前位置的数值比较，下一部分会证明一般结论。</p>
-<h3 id="%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C1%E3%80%80%E6%8A%8A%E5%90%84%E5%9C%88%E7%9A%84%E5%88%86%E9%87%8F%E7%9B%B8%E5%8A%A0">核心计算 <code>6-2-C1</code>　把各圈的分量相加<a class="anchor-link" href="#%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C1%E3%80%80%E6%8A%8A%E5%90%84%E5%9C%88%E7%9A%84%E5%88%86%E9%87%8F%E7%9B%B8%E5%8A%A0">¶</a></h3><p>用 $q=\dfrac{r}{R},u=\dfrac{x}{R}$ 归一化，径向力为</p>
+<h3 id="%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C1%E3%80%80%E6%8A%8A%E5%90%84%E5%9C%88%E7%9A%84%E5%88%86%E9%87%8F%E7%9B%B8%E5%8A%A0">核心计算 <code>6-2-C1</code>　把各圈的分量相加<a class="anchor-link" href="#%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C1%E3%80%80%E6%8A%8A%E5%90%84%E5%9C%88%E7%9A%84%E5%88%86%E9%87%8F%E7%9B%B8%E5%8A%A0">¶</a></h3><p>计算时用 $R$ 作长度单位，令 $q=\dfrac{r}{R}$、$u=\dfrac{x}{R}$；例如 $q=1.5$ 就是 $r=1.5R$。再用 $\dfrac{GMm}{R^2}$ 作力的单位，把径向力写成无量纲的数 $f(q)=\dfrac{F_rR^2}{GMm}$。这样，积分变为</p>
 <p>$$f(q)=\dfrac12\int_{-1}^{1}\dfrac{u-q}{(1+q^2-2qu)^{\frac{3}{2}}}\,\mathrm du.$$</p>
-<p>可以先把区间分成许多窄带，用中点值乘带宽，再相加。窄带不断变细时，这些和趋向的值就是这里的积分。每条等轴宽带的质量占 $\dfrac{1}{n}$，所以代码可以直接累加。先取 <code>q=1.5</code>，再改为 <code>0.5</code>；看正负贡献怎样形成最终合力。把你判断的合力填入 <code>answer</code>，绝对容差为 $10^{-4}$。</p>
+<p>代码把 $u$ 从 $-1$ 到 $1$ 等分成 <code>n</code> 条窄带，每条带用中点位置代表。因为等轴宽的球面带等面积，每条带的质量都占总质量的 $\dfrac{1}{n}$。把每条带的有符号贡献相加，就得到积分的近似值；把窄带不断分细，这个和所趋近的值就是上面的积分。先取 <code>q=1.5</code>，再改为 <code>0.5</code>；看正负贡献怎样形成最终合力。将你算出的 $f(q)$ 填入 <code>answer</code>，绝对容差为 $10^{-4}$。</p>
 <details><summary>提示 1 · 方向</summary>
 <p>向外为正。环在质点右侧时贡献为正；壳外质点右边没有球壳质量。</p>
 </details>
@@ -7605,7 +7605,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="mf">1.5</span>  <span class="c1"># 本题比较1.5与0.5</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="mf">1.5</span>  <span class="c1"># 本题比较1.5与0.5</span>
 <span class="n">n</span> <span class="o">=</span> <span class="mi">2000</span>
 <span class="n">answer</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># 当前q下归一化的径向合力</span>
 <span class="n">u</span><span class="p">,</span> <span class="n">terms</span> <span class="o">=</span> <span class="n">ring_terms</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
@@ -7652,7 +7652,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>壳外各圈都向内拉，所以轴向贡献同号。壳内有些圈向左拉，有些向右拉，累加曲线可以先离开零，最后又回到零。因此，仅凭两块等面积片的近远差别，还无法判断整壳的合力。</p>
+<p>左图画每条带的径向贡献，右图从球壳左端开始，一圈一圈累加。$P$ 在壳外时，各圈都朝球心拉，贡献都是负的。$P$ 在壳内时，有些圈向左拉，有些向右拉，右图的累加值会先偏离零，最后又回到零。这也说明，不能只比较最近和最远的两片，就判断整壳的合力。</p>
 <p>把所有力的大小相加，会丢掉横向抵消和轴向投影。现在已经知道该加哪些分量。接下来把积分算出来，看中心质量的替代在哪些位置精确成立。</p>
 </div>
 </div>
@@ -7664,7 +7664,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3.-%E7%A7%AF%E5%88%86%E6%80%8E%E6%A0%B7%E7%BB%99%E5%87%BA%E7%B2%BE%E7%A1%AE%E7%BB%93%E6%9E%9C">3. 积分怎样给出精确结果<a class="anchor-link" href="#3.-%E7%A7%AF%E5%88%86%E6%80%8E%E6%A0%B7%E7%BB%99%E5%87%BA%E7%B2%BE%E7%A1%AE%E7%BB%93%E6%9E%9C">¶</a></h2><p>圆环和提供了一个可计算的办法。牛顿的球外结论适用于任意球外位置，无须离球壳很远。有限次计算不能覆盖所有位置，还需要用积分说明。</p>
-<h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E3%E3%80%80%E6%94%B9%E7%94%A8%E8%B7%9D%E7%A6%BB%E6%A0%87%E8%AE%B0%E5%9C%86%E7%8E%AF">🧠 思维实验 <code>6-2-E3</code>　改用距离标记圆环<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E3%E3%80%80%E6%94%B9%E7%94%A8%E8%B7%9D%E7%A6%BB%E6%A0%87%E8%AE%B0%E5%9C%86%E7%8E%AF">¶</a></h3><p><img alt="分别在壳外和壳内辨认测量点与球面最近端、最远端的关系" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png"/></p>
+<h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E3%E3%80%80%E6%94%B9%E7%94%A8%E8%B7%9D%E7%A6%BB%E6%A0%87%E8%AE%B0%E5%9C%86%E7%8E%AF">🧠 思维实验 <code>6-2-E3</code>　改用距离标记圆环<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E3%E3%80%80%E6%94%B9%E7%94%A8%E8%B7%9D%E7%A6%BB%E6%A0%87%E8%AE%B0%E5%9C%86%E7%8E%AF">¶</a></h3><p><img alt="分别在壳外和壳内辨认测量点与球面最近端、最远端的关系" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png?v=R5-Reader-20261210"/></p>
 <p>设 $P$ 到球心的距离为 $r$。圆环从球的最远端移到最近端时，它到 $P$ 的距离 $s$ 怎样变？先分别为 $r&gt;R$ 与 $0&lt;r&lt;R$ 写出最大、最小距离。</p>
 <p>特别检查“最小距离总是 $r-R$”这句话，能否同时用于内部与外部。</p>
 <p>✍️ 先写出两种情况的距离范围，再往下核对。</p>
@@ -7703,7 +7703,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">q_values</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">]</span>  <span class="c1"># 再试[0.99,1.01]，不含1</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">q_values</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">]</span>  <span class="c1"># 再试[0.99,1.01]，不含1</span>
 <span class="n">ns</span> <span class="o">=</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span><span class="mi">160</span><span class="p">,</span><span class="mi">640</span><span class="p">,</span><span class="mi">2560</span><span class="p">,</span><span class="mi">10240</span><span class="p">]</span>
 <span class="n">fig</span><span class="p">,</span><span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'位置q    圆环数    绝对误差'</span><span class="p">)</span>
@@ -7753,8 +7753,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>靠近壳面时，最近距离 $|r-R|$ 很小，一小片近处质量的贡献变化很快，粗分割容易漏算。加密后误差减小，是对数值方法的核对；所有壳外位置都精确等效于中心质量，依据仍是上面的积分。</p>
-<p><img alt="接近壳面时最近距离很小" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%A3%B3%E9%9D%A2.png"/></p>
-<p>壳面上的点还要单独处理。零厚度壳面 $r=R$ 涉及奇异性，本节不指定该点的自身引力。内侧极限为 $0$，外侧为 $-\dfrac{GMm}{R^2}$，不能把两边接成同一个值。真实有厚度的物体要按体密度处理。</p>
+<p><img alt="接近壳面时最近距离很小" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%A3%B3%E9%9D%A2.png?v=R5-Reader-20261210"/></p>
+<p>图③只放大图②中 $P$ 附近的虚线框：虽然整体图里两者看起来几乎重合，$P$ 与壳面仍隔着 $0.03R$。壳面上的点 $r=R$ 则要单独处理。理想零厚度球壳在这里有奇异性，本节不为这一点指定引力值。内侧极限为 $0$，外侧为 $-\dfrac{GMm}{R^2}$，不能把两边接成同一个值。真实有厚度的物体要按体密度处理。</p>
 <h3 id="%E7%94%A8%E4%B8%80%E4%B8%AA%E8%A7%86%E9%A2%91%E5%9B%9E%E7%9C%8B%E5%9C%86%E7%8E%AF%E7%9A%84%E5%87%A0%E4%BD%95%E5%85%B3%E7%B3%BB">用一个视频回看圆环的几何关系<a class="anchor-link" href="#%E7%94%A8%E4%B8%80%E4%B8%AA%E8%A7%86%E9%A2%91%E5%9B%9E%E7%9C%8B%E5%9C%86%E7%8E%AF%E7%9A%84%E5%87%A0%E4%BD%95%E5%85%B3%E7%B3%BB">¶</a></h3><p><a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E8%A7%86%E9%A2%91/V6-2a_%E7%90%83%E5%A3%B3%E4%B8%8E%E5%9C%86%E7%8E%AF.mp4">观看 48 秒圆环扫描</a></p>
 <p>金色圆环沿轴移动，$QH$ 是环半径，$QP=s$，有符号投影为 $\dfrac{r-x}{s}$。24 秒前看球外各环的方向，随后观察壳内圆环越过 $P$ 时投影的变化。对照图中的三角形，确认代码和积分中累加的是哪个分量。</p>
 </div>
@@ -7767,12 +7767,12 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="4.-%E4%BB%8E%E8%96%84%E7%90%83%E5%A3%B3%E5%8F%A0%E5%9B%9E%E4%B8%80%E9%A2%97%E7%90%83">4. 从薄球壳叠回一颗球<a class="anchor-link" href="#4.-%E4%BB%8E%E8%96%84%E7%90%83%E5%A3%B3%E5%8F%A0%E5%9B%9E%E4%B8%80%E9%A2%97%E7%90%83">¶</a></h2><p>地球有内部岩层。只算最外面的一张薄壳，尚未回答开头的问题。把球体分成同心薄层后，每一层都能使用刚证明的球壳结果，但要先辨认测量点在这一层的里面还是外面。</p>
-<h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E4%E3%80%80%E7%A9%BA%E5%BF%83%E4%B8%8E%E5%AE%9E%E5%BF%83%E4%BC%9A%E4%B8%80%E6%A0%B7%E5%90%97">🧠 思维实验 <code>6-2-E4</code>　空心与实心会一样吗<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E4%E3%80%80%E7%A9%BA%E5%BF%83%E4%B8%8E%E5%AE%9E%E5%BF%83%E4%BC%9A%E4%B8%80%E6%A0%B7%E5%90%97">¶</a></h3><p><img alt="同心薄层与测量半径r" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png"/></p>
-<p>两颗半径和总质量相同的球，一颗的质量全在薄球面上，另一颗均匀填满内部。把测试质点放在距中心 $\dfrac{R}{2}$ 的位置。你认为两者都平衡，还是其中一个仍有向心合力？</p>
+<h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E4%E3%80%80%E7%A9%BA%E5%BF%83%E4%B8%8E%E5%AE%9E%E5%BF%83%E4%BC%9A%E4%B8%80%E6%A0%B7%E5%90%97">🧠 思维实验 <code>6-2-E4</code>　空心与实心会一样吗<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E4%E3%80%80%E7%A9%BA%E5%BF%83%E4%B8%8E%E5%AE%9E%E5%BF%83%E4%BC%9A%E4%B8%80%E6%A0%B7%E5%90%97">¶</a></h3><p><img alt="同心薄层与测量半径r" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png?v=R5-Reader-20261210"/></p>
+<p>上图只画了实心球的分层。现在拿它与一个空心薄球壳比较：两者半径和总质量相同，前者均匀填满内部，后者的质量全在薄球面上。把测试质点放在距中心 $\dfrac{R}{2}$ 的位置。你认为两者都平衡，还是其中一个仍有向心合力？</p>
 <p>试着把实心球画成几层，指出哪些层包住质点，哪些层位于质点半径以内。</p>
 <p>✍️ 先写下判断和理由，再继续比较下面的两个模型。</p>
-<h3 id="%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y2%E3%80%80%E8%B4%A8%E9%87%8F%E5%90%91%E6%A0%B8%E5%BF%83%E9%9B%86%E4%B8%AD%EF%BC%8C%E5%A4%96%E9%83%A8%E8%83%BD%E7%9C%8B%E5%87%BA%E6%9D%A5%E5%90%97">预测题 <code>6-2-Y2</code>　质量向核心集中，外部能看出来吗<a class="anchor-link" href="#%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y2%E3%80%80%E8%B4%A8%E9%87%8F%E5%90%91%E6%A0%B8%E5%BF%83%E9%9B%86%E4%B8%AD%EF%BC%8C%E5%A4%96%E9%83%A8%E8%83%BD%E7%9C%8B%E5%87%BA%E6%9D%A5%E5%90%97">¶</a></h3><p><img alt="总质量相同、内部质量分布不同的两个模型" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png"/></p>
-<p>再比较均匀实心球 A，与把相同质量均匀放进半径 $\dfrac{R}{2}$ 核心的 B。先在 $r=1.5R$ 判断谁的引力更强，写好后再考虑 $r=0.25R$。</p>
+<h3 id="%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y2%E3%80%80%E8%B4%A8%E9%87%8F%E5%90%91%E6%A0%B8%E5%BF%83%E9%9B%86%E4%B8%AD%EF%BC%8C%E5%A4%96%E9%83%A8%E8%83%BD%E7%9C%8B%E5%87%BA%E6%9D%A5%E5%90%97">预测题 <code>6-2-Y2</code>　质量向核心集中，外部能看出来吗<a class="anchor-link" href="#%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y2%E3%80%80%E8%B4%A8%E9%87%8F%E5%90%91%E6%A0%B8%E5%BF%83%E9%9B%86%E4%B8%AD%EF%BC%8C%E5%A4%96%E9%83%A8%E8%83%BD%E7%9C%8B%E5%87%BA%E6%9D%A5%E5%90%97">¶</a></h3><p><img alt="总质量相同、内部质量分布不同的两个模型" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png?v=R5-Reader-20261210"/></p>
+<p>再比较两个总质量相同的模型：A 均匀填满半径 $R$；B 把全部质量均匀放进半径 $\dfrac{R}{2}$ 的核心，核心外为空。两图中的红点、金点分别标出同样的内部和外部测量位置。先在外部的 $r=1.5R$ 判断谁的引力更强，写好后再考虑内部的 $r=0.25R$。</p>
 <p><strong>先不要打开实验！</strong> 先作出预测，再到交互页显示测量；改变位置后重新预测。</p>
 <p><a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2c_%E5%86%85%E9%83%A8%E5%8F%8D%E6%BC%94.html">打开同心层与内部测量交互页</a></p>
 <p>在页面中切换 A、B，并移动测量点。下面用薄层的结果解释两种模型的读数。</p>
@@ -7785,13 +7785,13 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>设体密度只依赖到球心的距离 $a$，记为 $\rho(a)$，这叫球对称。它允许内密外疏，要求同一半径上密度相同。取 $\rho$ 非负、有界且分段连续，保证质量积分存在。厚度为 $\mathrm da$ 的层，其体积元素为球面面积乘厚度，因而</p>
+<p>用 $a$ 表示某一薄层到球心的距离。若密度只随 $a$ 变化，记为 $\rho(a)$，就称质量分布具有球对称性：内层可以比外层密，但同一层各处密度相同。本节只讨论密度非负、有限且分段连续的情况，允许密度在分层边界处跳变。半径为 $a$、厚度为 $\mathrm da$ 的薄层，体积近似为球面面积乘厚度；取微元后，其质量为</p>
 <p>$$\mathrm dM=4\pi\rho(a)a^2\,\mathrm da.$$</p>
 <p>若质点在整颗球外 $r&gt;R$，它在每层之外。各层等效到同一个球心，质量相加就有 $F_r=-\dfrac{GMm}{r^2}$。</p>
 <p>若 $0&lt;r&lt;R$，半径 $a&gt;r$ 的层包住质点，贡献为零；只有 $a&lt;r$ 的层参与合力。记半径 $r$ 内的质量为 $M(r)$，便有</p>
 <p>$$M(r)=\int_0^r4\pi\rho(a)a^2\,\mathrm da,\qquad F_r=-\dfrac{GmM(r)}{r^2}.$$</p>
-<p><img alt="测量半径以外的薄壳包住P，内部各层则相当于球心处的质量，两组相加得到球体引力" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png"/></p>
-<p>注意两种“内外”参照不同：“外侧球层”指球壳半径 $a&gt;r$，此时 $P$ 反而在这层壳内。先判断点与单层球壳的关系，才能选用正确结论。可在<a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2b_%E5%AE%9E%E5%BF%83%E7%90%83%E5%BC%95%E5%8A%9B.html">同一个三维入口模型</a>中保持 $P$ 不动，分别走完外层窄锥和内层圆环两条路径。</p>
+<p><img alt="测量半径以外的薄壳包住P，内部各层则相当于球心处的质量，两组相加得到球体引力" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png?v=R5-Reader-20261210"/></p>
+<p>这里的“外侧球层”是指它的半径 $a$ 大于测量距离 $r$，所以这层壳反而包住 $P$。对照图中的前两栏：先问“这一层包住 $P$ 吗”，再选用壳内或壳外的结论。也可在<a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2b_%E5%AE%9E%E5%BF%83%E7%90%83%E5%BC%95%E5%8A%9B.html">同一个三维入口模型</a>中保持 $P$ 不动，分别查看外层窄锥和内层圆环。</p>
 <p>修改核心半径 <code>c</code>，看内部质量和引力如何随位置变化。先用 <code>c=0.5</code> 对照页面，再改为 <code>0.25</code> 或 <code>0.8</code>。说明哪些半径的曲线变了，哪些没有变。</p>
 </div>
 </div>
@@ -7803,7 +7803,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># 核心半径与R之比；再试0.25、0.8</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># 核心半径与R之比；再试0.25、0.8</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.2</span> <span class="o">&lt;=</span> <span class="n">c</span> <span class="o">&lt;=</span> <span class="mf">0.9</span><span class="p">:</span>
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'c须在[0.2,0.9]内。'</span><span class="p">)</span>
 <span class="n">qs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">500</span><span class="p">),</span><span class="n">c</span><span class="p">])</span>
@@ -7842,8 +7842,8 @@ a.anchor-link {
 <p>均匀球中，半径 $r$ 内的质量占总质量的比例，等于体积比 $\dfrac{r^3}{R^3}$，所以</p>
 <p>$$F_r=-\dfrac{GMmr}{R^3}\qquad(0\le r&lt;R).$$</p>
 <p>它在内部随 $r$ 线性变化，只有球心为零。薄球壳内部却处处为零，两颗球在内部的区别，正是由这些薄层的质量分布造成的。</p>
-<p>把质量集中到半径 $cR$ 的核心后，在核心内 $\dfrac{M(r)}{M}=\left(\dfrac{r}{cR}\right)^3$，内部力也线性变化，只是斜率更大；走出核心后便按平方反比减弱。因此 B 的最大引力出现在核心边界。两模型在 $r&gt;R$ 处完全相同，依据是球对称与总质量相同。仅有外部引力，无法分辨这两个内部模型，前沿卡 P1 会接着讨论这个限制。</p>
-<h3 id="%E5%9B%9E%E5%88%B0%E5%BC%80%E5%A4%B4%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E8%83%BD%E6%8A%8A%E5%9C%B0%E7%90%83%E8%B4%A8%E9%87%8F%E5%86%99%E5%9C%A8%E7%90%83%E5%BF%83">回到开头：为什么能把地球质量写在球心<a class="anchor-link" href="#%E5%9B%9E%E5%88%B0%E5%BC%80%E5%A4%B4%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E8%83%BD%E6%8A%8A%E5%9C%B0%E7%90%83%E8%B4%A8%E9%87%8F%E5%86%99%E5%9C%A8%E7%90%83%E5%BF%83">¶</a></h3><p><img alt="测量点位于整颗球外时，也位于每一层薄壳外，各层等效质量落在同一个球心" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png"/></p>
+<p>把质量集中到半径 $cR$ 的核心后，在核心内仍有 $\dfrac{M(r)}{M}=\left(\dfrac{r}{cR}\right)^3$，引力大小也随 $r$ 线性增加，只是增大得更快；走出核心后便按平方反比减弱。因此 B 的引力大小在核心边界达到最大。两模型的总质量相同，又都具有球对称性，所以在 $r&gt;R$ 处给出完全相同的引力。仅测外部引力，无法分辨它们的内部差别，前沿卡 P1 会继续讨论这个限制。</p>
+<h3 id="%E5%9B%9E%E5%88%B0%E5%BC%80%E5%A4%B4%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E8%83%BD%E6%8A%8A%E5%9C%B0%E7%90%83%E8%B4%A8%E9%87%8F%E5%86%99%E5%9C%A8%E7%90%83%E5%BF%83">回到开头：为什么能把地球质量写在球心<a class="anchor-link" href="#%E5%9B%9E%E5%88%B0%E5%BC%80%E5%A4%B4%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E8%83%BD%E6%8A%8A%E5%9C%B0%E7%90%83%E8%B4%A8%E9%87%8F%E5%86%99%E5%9C%A8%E7%90%83%E5%BF%83">¶</a></h3><p><img alt="测量点位于整颗球外时，也位于每一层薄壳外，各层等效质量落在同一个球心" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png?v=R5-Reader-20261210"/></p>
 <p>站在球对称天体外，每一层的作用都等效于放在同一球心的质量，所有质量相加就是 $M$，所以引力大小为 $\dfrac{GMm}{r^2}$。这里不要求内部密度处处相同，只要求同一半径上的密度相同。均匀球的表面值可由内外两侧连续取极限得到；它与零厚度薄壳的壳面问题不同。</p>
 <p>开头的问题到这里已有答案：远近不同的局部引力，经过方向合成和逐层累加，得到球外的中心质量等效。地形、形变和横向密度差异会偏离这个模型。接下来两部分保留这套累加方法，换一个需要计算的量。</p>
 </div>
@@ -7855,8 +7855,8 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-%E6%8A%8A%E8%B4%A8%E7%82%B9%E4%B8%BE%E9%AB%98%EF%BC%8C%E6%80%8E%E6%A0%B7%E8%AE%A1%E7%AE%97%E5%8F%98%E5%8A%9B%E7%9A%84%E5%8A%9F">5. 把质点举高，怎样计算变力的功<a class="anchor-link" href="#5.-%E6%8A%8A%E8%B4%A8%E7%82%B9%E4%B8%BE%E9%AB%98%EF%BC%8C%E6%80%8E%E6%A0%B7%E8%AE%A1%E7%AE%97%E5%8F%98%E5%8A%9B%E7%9A%84%E5%8A%9F">¶</a></h2><p>前面固定 $P$，累加各处质量产生的力。现在让物体移动，改为累加沿途每一小段的功：缓慢地把质点从 $aR$ 搬到 $bR$，取 $1&lt;a&lt;b$，忽略其他力及动能变化。所需向外外力的大小等于当地引力，但越搬越远，它会越来越小。</p>
-<h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E5%E3%80%80%E7%94%A8%E5%93%AA%E4%B8%80%E5%A4%84%E7%9A%84%E5%8A%9B%E4%B9%98%E5%85%A8%E7%A8%8B">🧠 思维实验 <code>6-2-E5</code>　用哪一处的力乘全程<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E5%E3%80%80%E7%94%A8%E5%93%AA%E4%B8%80%E5%A4%84%E7%9A%84%E5%8A%9B%E4%B9%98%E5%85%A8%E7%A8%8B">¶</a></h3><p><img alt="沿径向搬运质点，沿途的力随位置变化" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png"/></p>
+<h2 id="5.-%E6%8A%8A%E8%B4%A8%E7%82%B9%E4%B8%BE%E9%AB%98%EF%BC%8C%E6%80%8E%E6%A0%B7%E8%AE%A1%E7%AE%97%E5%8F%98%E5%8A%9B%E7%9A%84%E5%8A%9F">5. 把质点举高，怎样计算变力的功<a class="anchor-link" href="#5.-%E6%8A%8A%E8%B4%A8%E7%82%B9%E4%B8%BE%E9%AB%98%EF%BC%8C%E6%80%8E%E6%A0%B7%E8%AE%A1%E7%AE%97%E5%8F%98%E5%8A%9B%E7%9A%84%E5%8A%9F">¶</a></h2><p>前面固定 $P$，累加各处质量产生的力。现在让物体沿径向向外移动，改为累加沿途每一小段的功。把起点、终点到球心的距离分别写成 $aR$、$bR$，其中 $1&lt;a&lt;b$；这里 $a,b$ 表示距离是球半径的多少倍。缓慢搬运，忽略动能变化及其他作用，所需向外的拉力就与当地引力等大反向。越搬越远，这个拉力会越来越小。</p>
+<h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E5%E3%80%80%E7%94%A8%E5%93%AA%E4%B8%80%E5%A4%84%E7%9A%84%E5%8A%9B%E4%B9%98%E5%85%A8%E7%A8%8B">🧠 思维实验 <code>6-2-E5</code>　用哪一处的力乘全程<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E5%E3%80%80%E7%94%A8%E5%93%AA%E4%B8%80%E5%A4%84%E7%9A%84%E5%8A%9B%E4%B9%98%E5%85%A8%E7%A8%8B">¶</a></h3><p><img alt="沿径向搬运质点，沿途的力随位置变化" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png?v=R5-Reader-20261210"/></p>
 <p>一位同学用起点的力乘全程，另一位用终点的力乘全程。先判断两人谁会高估、谁会低估，并构造一种让估计更接近真实功的分段办法。</p>
 <p>✍️ 先写下估计和分段办法，再用代码检验。</p>
 </div>
@@ -7869,7 +7869,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C2%E3%80%80%E6%8A%8A%E4%B8%8A%E4%B8%8B%E7%95%8C%E7%AE%97%E5%87%BA%E6%9D%A5">核心计算 <code>6-2-C2</code>　把上下界算出来<a class="anchor-link" href="#%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C2%E3%80%80%E6%8A%8A%E4%B8%8A%E4%B8%8B%E7%95%8C%E7%AE%97%E5%87%BA%E6%9D%A5">¶</a></h3><p>每小段上的力都夹在该段起点力与终点力之间。把“力乘小段位移”累加后，就得到整个功的上下界。功以 $\dfrac{GMm}{R}$ 为单位。</p>
-<p>取 <code>a=1.2,b=2,n=8</code>，先看三个矩形和；再将 <code>n</code> 改为 <code>32</code>，观察上下界怎样靠近。把 <code>b</code> 改为 <code>5</code>，检查起点常力近似为什么偏得更多。将你计算的外力功填入 <code>answer</code>，绝对容差为 $10^{-4}$。</p>
+<p>取 <code>a=1.2,b=2,n=8</code>。图上画的是中点矩形，输出会同时列出用每段起点、中点、终点计算的三个和。再将 <code>n</code> 改为 <code>32</code>，观察上界与下界怎样靠近。把 <code>b</code> 改为 <code>5</code>，比较“起点力乘全程”与精确值的差别。将你计算的外力功填入 <code>answer</code>，绝对容差为 $10^{-4}$。</p>
 <details><summary>提示 1 · 方向</summary>
 <p>缓慢向外移动，外力与位移同向，外力功为正。引力功为负。</p>
 </details>
@@ -7889,7 +7889,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.2</span><span class="p">,</span><span class="mf">2.0</span>  <span class="c1"># 1 &lt; a &lt; b &lt;= 20；再试b=5</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.2</span><span class="p">,</span><span class="mf">2.0</span>  <span class="c1"># 1 &lt; a &lt; b &lt;= 20；再试b=5</span>
 <span class="n">n</span> <span class="o">=</span> <span class="mi">8</span>  <span class="c1"># 再试32；正整数</span>
 <span class="n">answer</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">1</span><span class="o">&lt;</span><span class="n">a</span><span class="o">&lt;</span><span class="n">b</span><span class="o">&lt;=</span><span class="mi">20</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="mi">1</span><span class="o">&lt;=</span><span class="n">n</span><span class="o">&lt;=</span><span class="mi">10000</span><span class="p">):</span>
@@ -7958,7 +7958,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="6.-%E6%8D%A2%E6%88%90%E6%B6%B2%E4%BD%93%E5%8E%8B%E5%8A%9B%EF%BC%8C%E6%80%8E%E6%A0%B7%E9%80%89%E6%8B%A9%E5%BE%AE%E5%85%83">6. 换成液体压力，怎样选择微元<a class="anchor-link" href="#6.-%E6%8D%A2%E6%88%90%E6%B6%B2%E4%BD%93%E5%8E%8B%E5%8A%9B%EF%BC%8C%E6%80%8E%E6%A0%B7%E9%80%89%E6%8B%A9%E5%BE%AE%E5%85%83">¶</a></h2><p>计算闸门压力时，也可以先分小块，再把各块的作用相加。设水密度 $\rho_{\rm 水}$、重力加速度 $g$ 为常量。深度 $h$ 处相对液面气压增加的压强为 $p=\rho_{\rm 水}gh$，可由上方水柱重量除以底面积得到。</p>
-<h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E6%E3%80%80%E6%B0%B4%E5%B9%B3%E5%88%87%E8%BF%98%E6%98%AF%E7%AB%96%E7%9B%B4%E5%88%87">🧠 思维实验 <code>6-2-E6</code>　水平切还是竖直切<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E6%E3%80%80%E6%B0%B4%E5%B9%B3%E5%88%87%E8%BF%98%E6%98%AF%E7%AB%96%E7%9B%B4%E5%88%87">¶</a></h3><p><img alt="矩形闸门的宽度b、水深H与水面" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E9%97%B8%E9%97%A8%E6%83%85%E5%A2%83.png"/></p>
+<h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E6%E3%80%80%E6%B0%B4%E5%B9%B3%E5%88%87%E8%BF%98%E6%98%AF%E7%AB%96%E7%9B%B4%E5%88%87">🧠 思维实验 <code>6-2-E6</code>　水平切还是竖直切<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E6%E3%80%80%E6%B0%B4%E5%B9%B3%E5%88%87%E8%BF%98%E6%98%AF%E7%AB%96%E7%9B%B4%E5%88%87">¶</a></h3><p><img alt="矩形闸门的宽度b、水深H与水面" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E9%97%B8%E9%97%A8%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210"/></p>
 <p>一块宽 $b$、从水面延伸到深度 $H$ 的铅直矩形闸门，需要计算一侧水的总压力。先决定沿水平方向切窄条，还是沿竖直方向切窄条。哪种切法能让一条上的压强相同？</p>
 <p>再判断用最底部的压强乘整块面积，会高估还是低估。</p>
 <p>✍️ 先画图并写下判断，再往下检验。</p>
@@ -7971,8 +7971,8 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E8%AE%A1%E7%AE%97%E8%A7%82%E5%AF%9F-6-2-J1%E3%80%80%E5%8F%96%E5%80%BC%E4%BD%8D%E7%BD%AE%E6%80%8E%E6%A0%B7%E5%BD%B1%E5%93%8D%E6%80%BB%E5%8E%8B%E5%8A%9B">计算观察 <code>6-2-J1</code>　取值位置怎样影响总压力<a class="anchor-link" href="#%E8%AE%A1%E7%AE%97%E8%A7%82%E5%AF%9F-6-2-J1%E3%80%80%E5%8F%96%E5%80%BC%E4%BD%8D%E7%BD%AE%E6%80%8E%E6%A0%B7%E5%BD%B1%E5%93%8D%E6%80%BB%E5%8E%8B%E5%8A%9B">¶</a></h3><p>水平窄条上深度相同。取宽为 $b$、竖直厚度为 $\mathrm dh$ 的一条，面积是 $b\,\mathrm dh$，压力元素便为 $\rho_{\rm 水}ghb\,\mathrm dh$。这些力都垂直于同一平面，可以沿同一法向相加。</p>
-<p><img alt="选定水平窄条后，条内压强相同" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E9%97%B8%E9%97%A8.png"/></p>
+<h3 id="%E8%AE%A1%E7%AE%97%E8%A7%82%E5%AF%9F-6-2-J1%E3%80%80%E5%8F%96%E5%80%BC%E4%BD%8D%E7%BD%AE%E6%80%8E%E6%A0%B7%E5%BD%B1%E5%93%8D%E6%80%BB%E5%8E%8B%E5%8A%9B">计算观察 <code>6-2-J1</code>　取值位置怎样影响总压力<a class="anchor-link" href="#%E8%AE%A1%E7%AE%97%E8%A7%82%E5%AF%9F-6-2-J1%E3%80%80%E5%8F%96%E5%80%BC%E4%BD%8D%E7%BD%AE%E6%80%8E%E6%A0%B7%E5%BD%B1%E5%93%8D%E6%80%BB%E5%8E%8B%E5%8A%9B">¶</a></h3><p>同一水平线上的水深相同，压强也相同。把附近的水平条取得足够薄，就可以用深度 $h$ 处的压强代表整条。压强是单位面积上的力，还要乘面积才得到这一条受到的压力。取条宽为 $b$、竖直厚度为 $\mathrm dh$，面积微元就是 $b\,\mathrm dh$，压力微元为 $\rho_{\rm 水}ghb\,\mathrm dh$。图的左栏看条的面积，右栏看力的方向：各条压力都垂直于闸门、方向相同，因此可以直接相加大小。</p>
+<p><img alt="选定水平窄条后，条内压强相同" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E9%97%B8%E9%97%A8.png?v=R5-Reader-20261210"/></p>
 <p>下面比较在每条上端、中点和下端取压强，算出的总压力有何不同。先取 <code>H=2,n=4</code>，再把 <code>n</code> 改为 <code>16</code>。观察中点和是否也像上下两种和那样变化。随后把水深加倍，先预测总压力会变成几倍，再改 <code>H</code> 核对。</p>
 </div>
 </div>
@@ -7984,7 +7984,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">H</span> <span class="o">=</span> <span class="mf">2.0</span>  <span class="c1"># 米；再试4</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">H</span> <span class="o">=</span> <span class="mf">2.0</span>  <span class="c1"># 米；再试4</span>
 <span class="n">b_width</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># 米</span>
 <span class="n">n</span> <span class="o">=</span> <span class="mi">4</span>  <span class="c1"># 再试16</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span><span class="o">&lt;</span><span class="n">H</span><span class="o">&lt;=</span><span class="mi">10</span> <span class="ow">and</span> <span class="n">b_width</span><span class="o">&gt;</span><span class="mi">0</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="mi">1</span><span class="o">&lt;=</span><span class="n">n</span><span class="o">&lt;=</span><span class="mi">1000</span><span class="p">):</span>
@@ -8035,8 +8035,7 @@ a.anchor-link {
 <p>压强随深度线性增加，每条的平均压强恰好等于中点压强，因此中点和在这块矩形闸门上能直接算准。上下端取值仍分别给出偏小、偏大的估计。精确计算为</p>
 <p>$$F=\int_0^H\rho_{\rm 水}gbh\,\mathrm dh=\dfrac12\rho_{\rm 水}gbH^2.$$</p>
 <p>水深加倍时，总压力变成四倍。深度增加不仅扩大了受压面积，也提高了各处的压强。换成不同宽度的闸门或随深度变化的密度，就要重新建立压力元素，不能继续照搬中点恰好准确的结论。</p>
-<p>球壳选圆环，是为了让同一圈的距离和轴向投影相同；闸门选水平条，是为了让同一条的压强相同。选择微元的目的，都是先在小块上说清作用，再正确相加。</p>
-<h3 id="%E4%BB%8E%E5%B1%80%E9%83%A8%E4%BD%9C%E7%94%A8%E8%B5%B0%E5%90%91%E6%95%B4%E4%BD%93%E8%AE%A1%E7%AE%97">从局部作用走向整体计算<a class="anchor-link" href="#%E4%BB%8E%E5%B1%80%E9%83%A8%E4%BD%9C%E7%94%A8%E8%B5%B0%E5%90%91%E6%95%B4%E4%BD%93%E8%AE%A1%E7%AE%97">¶</a></h3><p>球壳上累加的是各处质量对同一个点的分力，搬运时累加的是沿途各段的功，闸门上累加的是各水平条受到的压力。对象变了，仍要先确定小块上的物理量、方向和大小，再写出可以相加的微元。</p>
+<h3 id="%E4%BB%8E%E5%B1%80%E9%83%A8%E4%BD%9C%E7%94%A8%E8%B5%B0%E5%90%91%E6%95%B4%E4%BD%93%E8%AE%A1%E7%AE%97">从局部作用走向整体计算<a class="anchor-link" href="#%E4%BB%8E%E5%B1%80%E9%83%A8%E4%BD%9C%E7%94%A8%E8%B5%B0%E5%90%91%E6%95%B4%E4%BD%93%E8%AE%A1%E7%AE%97">¶</a></h3><p>回看三次分割：球壳选圆环，是因为同一圈到 $P$ 的距离和轴向投影相同；搬运过程分成短路段，是为了在每段上近似使用一个力值；闸门选水平条，是因为同一条的压强相同。写积分以前，先说清楚每一小块算的是什么、为什么能相加，再决定怎样分割。</p>
 <p>附近有其他天体时，还要把它们的引力按向量相加；质点运动时，距离和方向也会变。把这个合力代入“合力等于质量乘加速度”，就能继续研究运动。</p>
 <h3 id="%E5%AE%8C%E6%88%90%E6%83%85%E5%86%B5">完成情况<a class="anchor-link" href="#%E5%AE%8C%E6%88%90%E6%83%85%E5%86%B5">¶</a></h3><p>下格只汇总 C1、C2 的数值作答。改参后重新运行对应题目，再运行汇总；六道思维实验和前沿探索请对照正文自行检查理由。</p>
 </div>
@@ -8049,7 +8048,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'6-2-C1'</span><span class="p">,</span> <span class="s1">'6-2-C2'</span><span class="p">]:</span>
+<div class="highlight hl-python"><pre><span></span><span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'6-2-C1'</span><span class="p">,</span> <span class="s1">'6-2-C2'</span><span class="p">]:</span>
     <span class="n">item</span> <span class="o">=</span> <span class="n">checks</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="p">{</span><span class="s1">'状态'</span><span class="p">:</span><span class="s1">'尚未运行本题'</span><span class="p">,</span> <span class="s1">'参数'</span><span class="p">:</span><span class="kc">None</span><span class="p">})</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">item</span><span class="p">[</span><span class="s1">'状态'</span><span class="p">],</span> <span class="s1">'所核参数'</span><span class="p">,</span> <span class="n">item</span><span class="p">[</span><span class="s1">'参数'</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'数值已通过'</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s1">'状态'</span><span class="p">]</span><span class="o">==</span><span class="s1">'已通过'</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">checks</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="s1">'题（共2题）'</span><span class="p">)</span>
@@ -8091,13 +8090,12 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P1%E3%80%80%E5%A4%96%E9%83%A8%E5%BC%95%E5%8A%9B%E8%83%BD%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E5%A4%9A%E5%B0%91%E5%86%85%E9%83%A8%E7%BB%93%E6%9E%84">前沿问题卡 P1　外部引力能告诉我们多少内部结构<a class="anchor-link" href="#%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P1%E3%80%80%E5%A4%96%E9%83%A8%E5%BC%95%E5%8A%9B%E8%83%BD%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E5%A4%9A%E5%B0%91%E5%86%85%E9%83%A8%E7%BB%93%E6%9E%84">¶</a></h3><p><img alt="总质量相同而内部不同的两个球模型" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png"/></p>
+<h3 id="%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P1%E3%80%80%E5%A4%96%E9%83%A8%E5%BC%95%E5%8A%9B%E8%83%BD%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E5%A4%9A%E5%B0%91%E5%86%85%E9%83%A8%E7%BB%93%E6%9E%84">前沿问题卡 P1　外部引力能告诉我们多少内部结构<a class="anchor-link" href="#%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P1%E3%80%80%E5%A4%96%E9%83%A8%E5%BC%95%E5%8A%9B%E8%83%BD%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E5%A4%9A%E5%B0%91%E5%86%85%E9%83%A8%E7%BB%93%E6%9E%84">¶</a></h3><p><img alt="总质量相同而内部不同的两个球模型" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png?v=R5-Reader-20261210"/></p>
 <p><strong>6-2-P1</strong>　第四部分的两个模型内部不同，外部引力却相同。由内部质量求引力叫正问题；反过来由轨迹或引力推断内部质量分布，叫反问题。两个不同模型产生完全相同的观测时，再精确的这一类观测也不能区分它们。</p>
-<p>真实小天体形状不规则，偏离球对称的引力能提供额外信息。Scheeres 等人在 2020 年联合航天器和自然抛出颗粒的轨迹，估计 Bennu 的引力场；与均匀密度形状模型比较后，得到质量分布不均匀的证据。[2，摘要及密度不均匀分析小节] 这种推断依赖形状、内部模型和观测精度。研究者还要判断哪些内部特征有数据支持，哪些仍依赖模型假设。</p>
-<h4 id="%E4%BB%8E%E5%A4%96%E9%83%A8%E6%AF%94%E8%BE%83%E8%B5%B0%E5%88%B0%E5%86%85%E9%83%A8%E6%AF%94%E8%BE%83">从外部比较走到内部比较<a class="anchor-link" href="#%E4%BB%8E%E5%A4%96%E9%83%A8%E6%AF%94%E8%BE%83%E8%B5%B0%E5%88%B0%E5%86%85%E9%83%A8%E6%AF%94%E8%BE%83">¶</a></h4><p><img alt="测量点在球外或进入内部时，所包含的质量不同" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png"/></p>
-<p>复用第四部分的交互页和代码。先用 <code>c=0.5</code> 比较 $q=1.5$，说明即使增加外部测量点也无法分辨这两个模型；再比较 $q=0.25$，指出是什么量发生了变化。最后读原论文上述小节，记下作者加入的一项形状或分区模型假设。把数学理由和论文推断所依赖的条件写清楚即可。</p>
+<p>真实小天体的形状通常不规则，外部引力也会偏离球对称的结果，这些差异能提供额外信息。Scheeres 等人在 2020 年结合航天器和小行星表面抛出颗粒的轨迹，估计 Bennu 的引力场；再与“按实际形状、内部密度均匀”算出的引力比较，得到质量分布不均匀的证据。[2，摘要及密度不均匀分析小节] 要从这些差异推断内部结构，还需要采用形状和内部质量分区等假设。</p>
+<h4 id="%E4%BB%8E%E5%A4%96%E9%83%A8%E6%AF%94%E8%BE%83%E8%B5%B0%E5%88%B0%E5%86%85%E9%83%A8%E6%AF%94%E8%BE%83">从外部比较走到内部比较<a class="anchor-link" href="#%E4%BB%8E%E5%A4%96%E9%83%A8%E6%AF%94%E8%BE%83%E8%B5%B0%E5%88%B0%E5%86%85%E9%83%A8%E6%AF%94%E8%BE%83">¶</a></h4><p>回到第四部分的交互页和代码，对照上图的两个测量位置。固定 <code>c=0.5</code>，先在外部的 $q=1.5$ 比较，再改到内部的 $q=0.25$。用测量半径内的质量 $M(r)$ 解释：为什么第一次读数相同，第二次不同？如果只在外部增加测量点，能改变结论吗？最后读原论文上述小节，记下一项作者采用的形状或分区模型假设，并说明去掉它后，哪一步推断会缺少依据。</p>
 <details><summary>参考解释</summary>
-<p>球对称、总质量相同，保证所有外部点都给出 $-\dfrac{GMm}{r^2}$。$q=0.25$ 时 A 为 $-0.25$，B 为 $-2$，内部的 $M(r)$ 不同。实际航天器通常只能在外部飞行；论文引入形状和分区模型来约束密度差异。能把模型推断与唯一恢复分开，就抓住了本卡的限制。</p>
+<p>球对称、总质量相同，保证所有外部点都给出 $-\dfrac{GMm}{r^2}$。$q=0.25$ 时，A、B 在测量半径内包含的质量 $M(r)$ 不同，归一化径向力分别为 $-0.25$、$-2$。外部增加再多测量点，也无法区分这两个理想模型。Bennu 的形状不规则，研究者才能利用额外的引力差异；但要进一步解释内部怎样分布，仍需形状和分区模型，不能仅凭一次拟合就认为内部结构已被唯一确定。</p>
 </details>
 </div>
 </div>
@@ -8108,14 +8106,14 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P2%E3%80%80%E5%B9%B3%E6%96%B9%E5%8F%8D%E6%AF%94%E6%80%8E%E6%A0%B7%E6%8E%A5%E5%8F%97%E6%9B%B4%E7%BB%86%E7%9A%84%E6%A3%80%E9%AA%8C">前沿问题卡 P2　平方反比怎样接受更细的检验<a class="anchor-link" href="#%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P2%E3%80%80%E5%B9%B3%E6%96%B9%E5%8F%8D%E6%AF%94%E6%80%8E%E6%A0%B7%E6%8E%A5%E5%8F%97%E6%9B%B4%E7%BB%86%E7%9A%84%E6%A3%80%E9%AA%8C">¶</a></h3><p><img alt="选定作用规律、计算装置信号，再与观测比较" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E6%A3%80%E9%AA%8C.png"/></p>
+<h3 id="%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P2%E3%80%80%E5%B9%B3%E6%96%B9%E5%8F%8D%E6%AF%94%E6%80%8E%E6%A0%B7%E6%8E%A5%E5%8F%97%E6%9B%B4%E7%BB%86%E7%9A%84%E6%A3%80%E9%AA%8C">前沿问题卡 P2　平方反比怎样接受更细的检验<a class="anchor-link" href="#%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P2%E3%80%80%E5%B9%B3%E6%96%B9%E5%8F%8D%E6%AF%94%E6%80%8E%E6%A0%B7%E6%8E%A5%E5%8F%97%E6%9B%B4%E7%BB%86%E7%9A%84%E6%A3%80%E9%AA%8C">¶</a></h3><p><img alt="选定作用规律、计算装置信号，再与观测比较" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E6%A3%80%E9%AA%8C.png?v=R5-Reader-20261210"/></p>
 <p><strong>6-2-P2</strong>　第一部分的面积按距离平方增长，恰好补偿平方反比衰减。但在真实仪器里发现小偏差，还要辨别它来自作用规律，还是来自质量分布、装置间距或其他作用。</p>
-<p>扭秤把微弱引力转成可测的微小转角：悬挂的杆或探测器受到引力产生的力矩，发生扭转。图只说明这种测量思路，不是下面论文装置的复原；实际装置还要精确控制吸引体形状、间距和其他干扰。</p>
-<p>Lee 等人在 2020 年用扭秤和旋转吸引体，在 $52\,\mu\mathrm m$ 至 $3.0\,\mathrm{mm}$ 的间距内检验牛顿模型，数据与模型良好符合。[3，摘要] 对引力强度的 Yukawa 型附加作用，作者报告的 $95\%$ 置信约束把作用范围限制在 $38.6\,\mu\mathrm m$ 以下。这种附加作用带有强度和衰减距离两个参数；约束适用于指定模型及实验条件，仍允许更弱或更短程的偏差。这里引用该项已发表成果，不把它当作最新纪录。</p>
-<h4 id="%E5%85%88%E6%89%BE%E8%83%BD%E9%80%A0%E6%88%90%E5%81%8F%E5%B7%AE%E7%9A%84%E6%9D%A1%E4%BB%B6%EF%BC%8C%E5%86%8D%E8%AF%BB%E5%AE%9E%E9%AA%8C%E8%8C%83%E5%9B%B4">先找能造成偏差的条件，再读实验范围<a class="anchor-link" href="#%E5%85%88%E6%89%BE%E8%83%BD%E9%80%A0%E6%88%90%E5%81%8F%E5%B7%AE%E7%9A%84%E6%9D%A1%E4%BB%B6%EF%BC%8C%E5%86%8D%E8%AF%BB%E5%AE%9E%E9%AA%8C%E8%8C%83%E5%9B%B4">¶</a></h4><p><img alt="质量模型误差与作用规律偏差需要分别辨认" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png"/></p>
+<p>扭秤把微弱引力转成可测的微小转角。左图是俯视图：悬丝垂直纸面，蓝色悬杆受到两侧吸引体的引力，绕中点转动；灰色虚线标出原方向，红色角弧标出转角，角度已放大示意。图只说明测量思路，不是下面论文装置的复原；真实装置还要精确控制吸引体形状、间距和其他干扰。</p>
+<p>Lee 等人在 2020 年用扭秤和旋转吸引体，在 $52\,\mu\mathrm m$ 至 $3.0\,\mathrm{mm}$ 的间距内检验牛顿模型，测量结果与模型相符。[3，摘要] 论文还考察一种随距离增大而迅速减弱的额外作用，称为 Yukawa 型附加作用。当模型把额外作用的强度系数设成与牛顿引力相同时，数据给出的 $95\%$ 置信约束是：作用范围小于 $38.6\,\mu\mathrm m$。这限制的是该附加模型的参数，并不意味着所有强度、所有距离上的偏差都已排除。</p>
+<h4 id="%E5%85%88%E6%89%BE%E8%83%BD%E9%80%A0%E6%88%90%E5%81%8F%E5%B7%AE%E7%9A%84%E6%9D%A1%E4%BB%B6%EF%BC%8C%E5%86%8D%E8%AF%BB%E5%AE%9E%E9%AA%8C%E8%8C%83%E5%9B%B4">先找能造成偏差的条件，再读实验范围<a class="anchor-link" href="#%E5%85%88%E6%89%BE%E8%83%BD%E9%80%A0%E6%88%90%E5%81%8F%E5%B7%AE%E7%9A%84%E6%9D%A1%E4%BB%B6%EF%BC%8C%E5%86%8D%E8%AF%BB%E5%AE%9E%E9%AA%8C%E8%8C%83%E5%9B%B4">¶</a></h4><p><img alt="质量模型误差与作用规律偏差需要分别辨认" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png?v=R5-Reader-20261210"/></p>
 <p>先在第一部分的窄锥式中，把力改成与 $\dfrac{\mathrm dA}{s^{1.8}}$ 成正比，指出哪一步不能继续配平；再保持平方反比，设两端面密度不同，构造另一种非平衡情形。最后读原论文摘要，分别记下最小测试间距和附加作用的范围约束，说明两者为何不同。</p>
 <details><summary>参考解释</summary>
-<p>改指数后留下 $s^{0.2}$，距离不能消去；密度不同时，共同的面积距离比还要乘不同权重。因此一个非零残差不足以唯一指认新规律。$52\,\mu\mathrm m$ 是实际装置最小间距，$38.6\,\mu\mathrm m$ 是指定附加作用模型的统计参数界，后者还带置信条件。两者都不能读成所有尺度上的严格证明。</p>
+<p>面积仍按 $s^2$ 增长，力却只按 $s^{1.8}$ 衰减，两者相除后还留下 $s^{0.2}$，近片与远片便不能配平。即使保持平方反比，两端面密度不同也会造成不平衡。因此，发现合力不为零，还不足以断定引力规律变了。$52\,\mu\mathrm m$ 是实际装置测到的最小间距；$38.6\,\mu\mathrm m$ 则是对某种附加作用范围的统计约束，两者回答的是不同问题。</p>
 </details>
 </div>
 </div>
@@ -8126,11 +8124,10 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P3%E3%80%80%E8%AE%B8%E5%A4%9A%E5%A4%A9%E4%BD%93%E9%83%BD%E8%83%BD%E5%90%88%E6%88%90%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E5%90%97">前沿问题卡 P3　许多天体都能合成中心质量吗<a class="anchor-link" href="#%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P3%E3%80%80%E8%AE%B8%E5%A4%9A%E5%A4%A9%E4%BD%93%E9%83%BD%E8%83%BD%E5%90%88%E6%88%90%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E5%90%97">¶</a></h3><p><img alt="远处质量团的尺寸与测量距离" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%BF%AB%E9%80%9F.png"/></p>
+<h3 id="%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P3%E3%80%80%E8%AE%B8%E5%A4%9A%E5%A4%A9%E4%BD%93%E9%83%BD%E8%83%BD%E5%90%88%E6%88%90%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E5%90%97">前沿问题卡 P3　许多天体都能合成中心质量吗<a class="anchor-link" href="#%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P3%E3%80%80%E8%AE%B8%E5%A4%9A%E5%A4%A9%E4%BD%93%E9%83%BD%E8%83%BD%E5%90%88%E6%88%90%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E5%90%97">¶</a></h3><p><img alt="远处质量团的尺寸与测量距离" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%BF%AB%E9%80%9F.png?v=R5-Reader-20261210"/></p>
 <p><strong>6-2-P3</strong>　球壳的外部替代精确成立，星团通常没有完整球对称。若有 $N$ 个相互吸引的质点，逐一计算大约需要 $N(N-1)$ 次有向作用求和。能否把足够远的一团先合起来，近处再保留细节？</p>
-<p>Barnes 与 Hut 在 1986 年提出分层树方法，通过逐层划分空间来减少计算。[4，摘要] Dehnen 在 2002 年进一步采用对称的组间作用和改进的近似接受准则，兼顾动量守恒、精度和成本。[5，摘要] 分层计算已有成熟方法，具体应用中还要处理质量分布不均匀、合力抵消等问题，长期轨道的误差也需要另外控制。本节不把一个小模型当作完整算法的速度或精度检验。</p>
-<h4 id="%E7%94%A8%E4%B8%A4%E4%B8%AA%E6%BA%90%E8%AF%95%E5%87%BA%E5%90%88%E5%B9%B6%E7%9A%84%E4%BB%A3%E4%BB%B7">用两个源试出合并的代价<a class="anchor-link" href="#%E7%94%A8%E4%B8%A4%E4%B8%AA%E6%BA%90%E8%AF%95%E5%87%BA%E5%90%88%E5%B9%B6%E7%9A%84%E4%BB%A3%E4%BB%B7">¶</a></h4><p><img alt="两点源位于轴两侧，测量点距中心r" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%BF%AB%E9%80%9F.png"/></p>
-<p>把各为 $\dfrac{M}{2}$ 的两个源放在 $(0,d,0)$、$(0,-d,0)$，测量点放在 $(r,0,0)$。先用投影算出轴向力；再与中心质量比较。以 $G=M=m=1$、$d=0.4$ 为例，用计算器核对 $r=1,4,10$，哪些位置的相对误差不超过 $1\%$？最后解释，若许多团的力互相抵消，每团误差小能否自动保证总合力相对误差也小。</p>
+<p>Barnes 与 Hut 在 1986 年提出分层树方法，把空间逐层分成小区域，远处的一组质点先合起来近似计算，从而减少逐对求力的次数。[4，摘要] Dehnen 在 2002 年进一步采用对称的组间作用，并改进判断“哪些组可以近似合并”的条件，兼顾动量守恒、精度和计算量。[5，摘要] 下面先用两个质点检查近似误差从哪里来。完整算法还要应对不均匀的质量分布、不同方向的力互相抵消，以及误差随运动时间积累等问题。</p>
+<h4 id="%E7%94%A8%E4%B8%A4%E4%B8%AA%E6%BA%90%E8%AF%95%E5%87%BA%E5%90%88%E5%B9%B6%E7%9A%84%E4%BB%A3%E4%BB%B7">用两个源试出合并的代价<a class="anchor-link" href="#%E7%94%A8%E4%B8%A4%E4%B8%AA%E6%BA%90%E8%AF%95%E5%87%BA%E5%90%88%E5%B9%B6%E7%9A%84%E4%BB%A3%E4%BB%B7">¶</a></h4><p>对照上图左栏，把各为 $\dfrac{M}{2}$ 的两个源放在 $(0,d,0)$、$(0,-d,0)$，测量点放在 $(r,0,0)$。右栏把分力、实际合力和中心质量的近似力分开画：先抵消横向分量，算出实际轴向力，再与中心质量的结果比较。以 $G=M=m=1$、$d=0.4$ 为例，用计算器核对 $r=1,4,10$，哪些位置的相对误差不超过 $1\%$？最后考虑：若几团引力互相抵消，总合力已很小，每团近似造成的一点误差，会占总合力的多大比例？</p>
 <details><summary>参考解释</summary>
 <p>直接力为 $-\dfrac{r}{(r^2+d^2)^{\frac{3}{2}}}$，中心近似为 $-\dfrac{1}{r^2}$。相对直接力的误差为 $(1+\dfrac{d^2}{r^2})^{\frac{3}{2}}-1$，三处约为 $24.94\%$、$1.50\%$、$0.24\%$，只有 $r=10$ 达到要求。这说明缺少球对称时，中心替代需要距离及误差条件。总力可能因抵消而很小，还须累计绝对误差或选择适当的整体尺度，逐团相对误差不能直接照搬。求长期轨道还要另外控制时间推进误差。</p>
 </details>
@@ -8151,8 +8148,8 @@ a.anchor-link {
 <li>W. Dehnen，2002，<em>A Hierarchical O(N) Force Calculation Algorithm</em>，Journal of Computational Physics 179，27 至 42。依据为作者摘要中的对称组间作用、动量守恒和精度取舍。<a href="https://arxiv.org/abs/astro-ph/0202512">作者原文入口</a>。</li>
 </ol>
 <p>本节来源核查于 2026 年 12 月 7 日。前沿卡借助已发表研究理解问题与方法，不把列出的年份当作各领域最新进展。数学示意图由本节参数绘制，不表示真实天体形状。</p>
-<p><img alt="从内部配对到外部积分，再到反演、定律检验和快速计算的谱系" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E8%B0%B1%E7%B3%BB.png"/></p>
-<p>谱系中的横向安排表示本节的问题联系。它不声称这些研究都由球壳定理直接引发。</p>
+<p><img alt="从内部配对到外部积分，再到反演、定律检验和快速计算的谱系" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E8%B0%B1%E7%B3%BB.png?v=R5-Reader-20261210"/></p>
+<p>图中每一列把本节用过的方法连到一个前沿追问；箭头表示课堂上的问题联系，不表示历史上的先后传承。</p>
 </div>
 </div>
 </div>

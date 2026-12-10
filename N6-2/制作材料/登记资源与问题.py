@@ -7,7 +7,7 @@ publication=json.loads((ROOT/'制作材料/GitHub发布配置.json').read_text(e
 github=json.loads((ROOT/'制作材料/资源引用配置.json').read_text(encoding='utf-8'))['resource_mode']=='github'
 def local_path(path):
  for base in (publication['raw_base'],publication['pages_base']):
-  if path.startswith(base):return '../'+unquote(path[len(base):])
+  if path.startswith(base):return '../'+unquote(path[len(base):].split('?',1)[0])
  return path
 NB='notebook/N6-2_牛顿的球壳.ipynb'
 nb=json.loads((ROOT/NB).read_text(encoding='utf-8'))
@@ -45,6 +45,8 @@ for path,cids in sorted(uses.items()):
   r['local_path']=path
   r['path']=(publication['raw_base'] if kind=='image' else publication['pages_base'])+quote(path[3:],safe='/')
   r['url']=r['path'];r['storage']='github'
+  if kind=='image' and publication.get('asset_version'):
+   r['path']+='?v='+quote(publication['asset_version'],safe='');r['url']=r['path']
  resources.append(r)
 old['version']='R4-20261210';old['requirements']['html_count']=3;old['resources']=resources
 old.pop('publication',None);old['reference_mode']='local'
@@ -60,7 +62,7 @@ if github:
   p['local_resource']=local
   p['资源']='https://github.com/'+publication['repository']+'/blob/'+publication['branch']+'/'+publication['unit_path']+'/'+quote(local,safe='/#')
 problem_path.write_text(json.dumps(problems,ensure_ascii=False,indent=2),encoding='utf-8')
-report={'version':'R4','parts':6,'thought_experiments':6,'body_code_experiments':6,'html_pages':sum(r['type']=='interactive' for r in resources),'video_count':sum(r['type']=='video' for r in resources),'frontier_cards':3,'images':sum(r['type']=='image' for r in resources),'local_missing':[],'frontend':'pending'}
+report={'version':publication['version'] if github else 'local','parts':6,'thought_experiments':6,'body_code_experiments':6,'html_pages':sum(r['type']=='interactive' for r in resources),'video_count':sum(r['type']=='video' for r in resources),'frontier_cards':3,'images':sum(r['type']=='image' for r in resources),'local_missing':[],'frontend':'pending'}
 assert report['html_pages']==3 and report['images']==22 and report['video_count']==1
 (ROOT/'制作材料/结构核验.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(report,ensure_ascii=False,indent=2))

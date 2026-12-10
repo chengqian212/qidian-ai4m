@@ -1,6 +1,6 @@
 {
   "unit": "N6-2_牛顿的球壳",
-  "version": "R4-GitHub-20261210",
+  "version": "R5-Reader-20261210",
   "requirements": {
     "body_experiments": 6,
     "html_count": 3,
@@ -284,7 +284,7 @@
       "id": "6-2-F1",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c06",
         "c07"
@@ -298,13 +298,13 @@
         "frontend": "pending"
       },
       "local_path": "../图示/E6-2_球外情境.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F2",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E9%97%B8%E9%97%A8%E6%83%85%E5%A2%83.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E9%97%B8%E9%97%A8%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c22"
       ],
@@ -317,13 +317,13 @@
         "frontend": "pending"
       },
       "local_path": "../图示/E6-2_闸门情境.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E9%97%B8%E9%97%A8%E6%83%85%E5%A2%83.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E9%97%B8%E9%97%A8%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F3",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2a_%E7%AA%84%E9%94%A5%E9%85%8D%E5%AF%B9.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2a_%E7%AA%84%E9%94%A5%E9%85%8D%E5%AF%B9.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c03"
       ],
@@ -336,32 +336,32 @@
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2a_窄锥配对.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2a_%E7%AA%84%E9%94%A5%E9%85%8D%E5%AF%B9.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2a_%E7%AA%84%E9%94%A5%E9%85%8D%E5%AF%B9.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F4",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c07"
       ],
       "status": "generated",
       "description": "F6-2b_圆环分量",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "fc28018d2e51444814194fb7c7caea05b8232ce50a69e417b8901327f5c2ea2f",
+      "sha256": "44ca880a04ac15122869e00be02590921efdfa9697835b3a9f635da111042857",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2b_圆环分量.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F6",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2d_%E7%AD%89%E9%9D%A2%E7%A7%AF%E7%90%83%E9%9D%A2%E7%89%87.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2d_%E7%AD%89%E9%9D%A2%E7%A7%AF%E7%90%83%E9%9D%A2%E7%89%87.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c02"
       ],
@@ -374,32 +374,32 @@
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2d_等面积球面片.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2d_%E7%AD%89%E9%9D%A2%E7%A7%AF%E7%90%83%E9%9D%A2%E7%89%87.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2d_%E7%AD%89%E9%9D%A2%E7%A7%AF%E7%90%83%E9%9D%A2%E7%89%87.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F7",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2e_%E4%B8%A4%E7%AB%AF%E6%B3%95%E7%BA%BF%E4%B8%8E%E8%A7%92.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2e_%E4%B8%A4%E7%AB%AF%E6%B3%95%E7%BA%BF%E4%B8%8E%E8%A7%92.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c03"
       ],
       "status": "generated",
       "description": "F6-2e_两端法线与角",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "9a3542ef60cb4d21e1eea70b579523c25be35780d3f2e9088224f713b8c4f05b",
+      "sha256": "0cecd1e24dc20ff8c26fa76b1ea04785ef4394effc9df3463ff0fa6634efd56d",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2e_两端法线与角.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2e_%E4%B8%A4%E7%AB%AF%E6%B3%95%E7%BA%BF%E4%B8%8E%E8%A7%92.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2e_%E4%B8%A4%E7%AB%AF%E6%B3%95%E7%BA%BF%E4%B8%8E%E8%A7%92.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F8",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2f_%E7%AB%8B%E4%BD%93%E8%A7%92%E4%B8%8E%E7%BC%A9%E6%94%BE.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2f_%E7%AB%8B%E4%BD%93%E8%A7%92%E4%B8%8E%E7%BC%A9%E6%94%BE.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c03"
       ],
@@ -412,13 +412,13 @@
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2f_立体角与缩放.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2f_%E7%AB%8B%E4%BD%93%E8%A7%92%E4%B8%8E%E7%BC%A9%E6%94%BE.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2f_%E7%AB%8B%E4%BD%93%E8%A7%92%E4%B8%8E%E7%BC%A9%E6%94%BE.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F9",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2g_%E9%9D%A2%E7%A7%AF%E6%8A%95%E5%BD%B1.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2g_%E9%9D%A2%E7%A7%AF%E6%8A%95%E5%BD%B1.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c03"
       ],
@@ -431,32 +431,32 @@
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2g_面积投影.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2g_%E9%9D%A2%E7%A7%AF%E6%8A%95%E5%BD%B1.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2g_%E9%9D%A2%E7%A7%AF%E6%8A%95%E5%BD%B1.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F10",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c07"
       ],
       "status": "generated",
       "description": "F6-2h_球面带宽度",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "7355de9f2ab221bfdbb12a2b05af3f6c4e3ee891495fab83d88309355a201a8d",
+      "sha256": "a16e4061b4e2ce0083f7b0375bb5d779dadc0bf57aad9103dd6db94956f5bc2b",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2h_球面带宽度.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F19",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2i_%E7%AA%84%E9%94%A5%E5%8F%97%E5%8A%9B%E6%80%BB%E7%BB%93.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2i_%E7%AA%84%E9%94%A5%E5%8F%97%E5%8A%9B%E6%80%BB%E7%BB%93.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c03"
       ],
@@ -469,32 +469,32 @@
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2i_窄锥受力总结.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2i_%E7%AA%84%E9%94%A5%E5%8F%97%E5%8A%9B%E6%80%BB%E7%BB%93.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2i_%E7%AA%84%E9%94%A5%E5%8F%97%E5%8A%9B%E6%80%BB%E7%BB%93.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F20",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c10"
       ],
       "status": "generated",
       "description": "F6-2j_内外距离",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "e1ca80480be23c417f97645f9e1e27dbb3bffdbf1057e2f9e55761099a0b2cae",
+      "sha256": "4ac72783134429de186b976ffb39c0b700d28643d6a24e97c18580867411e0cf",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2j_内外距离.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F21",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c15"
       ],
@@ -507,13 +507,13 @@
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2k_薄层合成.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F22",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c17"
       ],
@@ -526,13 +526,13 @@
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2l_球外等效.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F23",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c29"
       ],
@@ -545,32 +545,32 @@
         "frontend": "pending"
       },
       "local_path": "../图示/F6-2m_偏差来源.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F11",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c18"
       ],
       "status": "generated",
       "description": "做功",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "1e29b8995e5f70cfeb1f2c842f4e9165b37ff71d948030280fb50d20872c55bc",
+      "sha256": "1f5778da1dfa70ca85768595f91daa84419eb6e4bddf5cdedc30199e4dd59d31",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/做功.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F12",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c14",
         "c28"
@@ -578,95 +578,95 @@
       "status": "generated",
       "description": "反演",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "2d8a25f695f166411d26839c64f548772d09e1faa658994520b4e6d42bb7cc11",
+      "sha256": "2845707b8c9626e1dc68bcc035b489b2e3ba518e17e9954ecb5b3a2eb555ac5d",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/反演.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F13",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%A3%B3%E9%9D%A2.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%A3%B3%E9%9D%A2.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c13"
       ],
       "status": "generated",
       "description": "壳面",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "9c4e99671cd0d31c0a29e4b0bec590eb2237f1a2eef6eca36d8dd5e34c268f2b",
+      "sha256": "3deff6ead7a833b8ca368cbfeb6ebce1f93167ce57eae06baf512853ab021569",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/壳面.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%A3%B3%E9%9D%A2.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%A3%B3%E9%9D%A2.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F14",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%BF%AB%E9%80%9F.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%BF%AB%E9%80%9F.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c30"
       ],
       "status": "generated",
       "description": "快速",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "4b735e92c214bf7c2759b1d294dbc61fe478c7d4c6fce4b2d34339c0e1711a4c",
+      "sha256": "406711eaad1f01ae2d116a0bc8cbb212ba95e18f849732a318ba69915801ccb7",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/快速.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%BF%AB%E9%80%9F.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E5%BF%AB%E9%80%9F.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F15",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E6%A3%80%E9%AA%8C.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E6%A3%80%E9%AA%8C.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c29"
       ],
       "status": "generated",
       "description": "检验",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "d9a86f6a063f207421c15fc2cb02b07ceccee2ba1a1d75586028a2a75c1afb01",
+      "sha256": "d9053c4b8356661209a08e634e32fd13df5043702ed34123da68b277125e1680",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/检验.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E6%A3%80%E9%AA%8C.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E6%A3%80%E9%AA%8C.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F16",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c14"
       ],
       "status": "generated",
       "description": "球体",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "2e25e46aa9696fdfcce9875717321273a0be021649da2d2d89fb4c00afaad131",
+      "sha256": "20ea9f5cd9a08203472941d3b5d7611d47f61f51032a5f4309ad5324bd54e6f6",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/球体.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F17",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E8%B0%B1%E7%B3%BB.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E8%B0%B1%E7%B3%BB.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c31"
       ],
@@ -680,26 +680,26 @@
       },
       "role": "genealogy",
       "local_path": "../图示/谱系.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E8%B0%B1%E7%B3%BB.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E8%B0%B1%E7%B3%BB.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F18",
       "type": "image",
       "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E9%97%B8%E9%97%A8.png",
+      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E9%97%B8%E9%97%A8.png?v=R5-Reader-20261210",
       "cell_ids": [
         "c23"
       ],
       "status": "generated",
       "description": "闸门",
       "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "3b4c637d50493f149e64c716b0312fdabe8cb0534b1e514712c47ef9a043df50",
+      "sha256": "23e7e881c5b2c2aa311461f511a67ef061d192dc6794b41b3aa7fcfbac72e919",
       "verification": {
         "content": "passed",
         "frontend": "pending"
       },
       "local_path": "../图示/闸门.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E9%97%B8%E9%97%A8.png"
+      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/%E5%9B%BE%E7%A4%BA/%E9%97%B8%E9%97%A8.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-V1",
@@ -729,6 +729,7 @@
     "resource_mode": "github",
     "pages_base": "https://chengqian212.github.io/qidian-ai4m/N6-2/",
     "raw_base": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/main/N6-2/",
-    "version": "R4-GitHub-20261210"
+    "version": "R5-Reader-20261210",
+    "asset_version": "R5-Reader-20261210"
   }
 }
