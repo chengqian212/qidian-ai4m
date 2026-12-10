@@ -18,7 +18,7 @@ old_ids={r.get('local_path',r['path']):r['id'] for r in old['resources']}
 new_number=max([int(r['id'].split('-F')[-1]) for r in old['resources'] if '-F' in r['id']]+[0])
 uses={}
 for cid,s in cells.items():
- for path in re.findall(r'\]\(([^)]+)\)',s):
+ for path in re.findall(r'\]\(([^)]+)\)',s)+re.findall(r'<iframe\b[^>]*\bsrc=["\']([^"\']+)',s):
   path=local_path(path)
   if not path.startswith('../'):continue
   if Path(path).suffix.lower() in {'.png','.html','.mp4'}:uses.setdefault(path,[]).append(cid)
@@ -39,6 +39,8 @@ for path,cids in sorted(uses.items()):
     'verification':{'content':'passed' if kind=='image' else 'inherited_or_program_checked','frontend':'pending'}}
  if f.stem=='谱系':r['role']='genealogy'
  if kind=='interactive':r['role']='entry_model' if f.name=='I6-2b_实心球引力.html' else 'deep_model'
+ if r.get('role')=='entry_model':
+  r['presentation']={'c00':'iframe','c03':'link','c15':'link'}
  if github:
   r['local_path']=path
   r['path']=(publication['raw_base'] if kind=='image' else publication['pages_base'])+quote(path[3:],safe='/')
