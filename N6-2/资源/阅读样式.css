@@ -1,0 +1,16 @@
+body{background:#f3f5fa;color:#26354d}
+.jp-Notebook{max-width:1080px;margin:28px auto;padding:30px 36px;background:white;box-shadow:0 8px 36px #26354d0c;border-radius:16px}
+.jp-RenderedHTMLCommon{font-family:"Microsoft YaHei","Segoe UI",sans-serif;font-size:16px;line-height:1.9;color:#26354d}
+.jp-RenderedHTMLCommon h1{font-size:30px;color:#26354d;line-height:1.5;margin:12px 0 24px}
+.jp-RenderedHTMLCommon h2{font-size:25px;line-height:1.6;border-top:1px solid #e4e9f2;padding-top:25px;margin-top:30px}
+.jp-RenderedHTMLCommon h3{font-size:20px;line-height:1.7;color:#3b5691}
+.jp-RenderedHTMLCommon img{display:block;max-width:100%;height:auto;margin:20px auto;border:1px solid #e8edf5;border-radius:10px}
+.jp-RenderedHTMLCommon p{margin:15px 0}
+.jp-RenderedHTMLCommon details{border:1px solid #dce4f1;background:#f8faff;border-radius:9px;padding:12px 17px;margin:20px 0}
+.jp-RenderedHTMLCommon summary{color:#3f629f;cursor:pointer;font-weight:600;line-height:1.75}
+.jp-RenderedHTMLCommon details[open]>summary{margin-bottom:17px}
+.jp-RenderedHTMLCommon a{color:#3769b2;text-decoration-thickness:1px;text-underline-offset:3px}
+[id="cell-id=c00"] a[href*="I6-2b"]{display:inline-block;background:#365fa7;color:white;padding:13px 20px;border-radius:9px;text-decoration:none;font-weight:600;line-height:1.7}
+.jp-InputArea-editor{border-radius:8px;border-color:#e0e6f0;background:#f7f9fd}
+.jp-CodeCell .highlight{font-size:13px;line-height:1.6}
+@media(max-width:700px){.jp-Notebook{margin:0;padding:18px 12px;border-radius:0}.jp-RenderedHTMLCommon{font-size:15px}.jp-RenderedHTMLCommon h1{font-size:25px}.jp-RenderedHTMLCommon h2{font-size:22px}.jp-RenderedHTMLCommon h3{font-size:18px}.jp-RenderedHTMLCommon details{padding:10px 12px}.jp-RenderedHTMLCommon img{border-radius:5px}}
