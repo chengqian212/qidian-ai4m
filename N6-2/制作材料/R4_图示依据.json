@@ -103,18 +103,6 @@
       "source": "制作材料/R4_绘制教学图.py"
     },
     {
-      "file": "E6-2_闸门情境.png",
-      "role": "question",
-      "explains": "闸门尺寸与水面；不预画切条答案",
-      "source": "制作材料/R4_绘制教学图.py"
-    },
-    {
-      "file": "闸门.png",
-      "role": "process",
-      "explains": "明确h/H/dh/b和压力方向，删除无支点的力臂说法",
-      "source": "制作材料/R4_绘制教学图.py"
-    },
-    {
       "file": "检验.png",
       "role": "question",
       "explains": "用通用扭秤原理说明引力到转动的观测链，不冒充论文装置",

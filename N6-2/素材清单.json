@@ -1,12 +1,12 @@
 {
   "unit": "N6-2_牛顿的球壳",
-  "version": "R5-Reader-20261210",
+  "version": "R6-Tone-20261210",
   "requirements": {
-    "body_experiments": 6,
+    "body_experiments": 5,
     "html_count": 3,
     "video_count": 1,
     "frontier_cards": 3,
-    "user_override": "本轮明确要求每部分仅1代码实验，覆盖原9至11项总配额"
+    "user_override": "用户明确删除第6部分液体压力；现5部分各保留1项代码实验。"
   },
   "components": {
     "opening": [
@@ -17,16 +17,14 @@
       "c06",
       "c10",
       "c14",
-      "c18",
-      "c22"
+      "c18"
     ],
     "thought_experiment": [
       "c02",
       "c06",
       "c10",
       "c14",
-      "c18",
-      "c22"
+      "c18"
     ],
     "prediction": [
       "c07",
@@ -40,8 +38,7 @@
     ],
     "loophole": [
       "c03",
-      "c07",
-      "c22"
+      "c07"
     ],
     "modern_comparison": [
       "c05",
@@ -55,8 +52,7 @@
       "c09",
       "c13",
       "c17",
-      "c21",
-      "c25"
+      "c21"
     ],
     "completion": [
       "c25",
@@ -118,16 +114,6 @@
         ],
         "code_cells": [
           "c20"
-        ]
-      },
-      {
-        "id": "6-2-L6",
-        "task_cells": [
-          "c22",
-          "c23"
-        ],
-        "code_cells": [
-          "c24"
         ]
       }
     ],
@@ -195,19 +181,6 @@
         ],
         "experiment_ids": [
           "6-2-L5"
-        ]
-      },
-      {
-        "id": "S6",
-        "title": "液体压力",
-        "cell_ids": [
-          "c22",
-          "c23",
-          "c24",
-          "c25"
-        ],
-        "experiment_ids": [
-          "6-2-L6"
         ]
       }
     ]
@@ -299,25 +272,6 @@
       },
       "local_path": "../图示/E6-2_球外情境.png",
       "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210"
-    },
-    {
-      "id": "6-2-F2",
-      "type": "image",
-      "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E9%97%B8%E9%97%A8%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210",
-      "cell_ids": [
-        "c22"
-      ],
-      "status": "generated",
-      "description": "E6-2_闸门情境",
-      "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "3737ca502160eb9cdffbc82e21cf2e0eac821c006685b25179c7f4d649efaddb",
-      "verification": {
-        "content": "passed",
-        "frontend": "pending"
-      },
-      "local_path": "../图示/E6-2_闸门情境.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E9%97%B8%E9%97%A8%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210"
     },
     {
       "id": "6-2-F3",
@@ -683,25 +637,6 @@
       "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E8%B0%B1%E7%B3%BB.png?v=R5-Reader-20261210"
     },
     {
-      "id": "6-2-F18",
-      "type": "image",
-      "storage": "github",
-      "path": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E9%97%B8%E9%97%A8.png?v=R5-Reader-20261210",
-      "cell_ids": [
-        "c23"
-      ],
-      "status": "generated",
-      "description": "闸门",
-      "evidence": "制作材料/R4_图文核验.json",
-      "sha256": "23e7e881c5b2c2aa311461f511a67ef061d192dc6794b41b3aa7fcfbac72e919",
-      "verification": {
-        "content": "passed",
-        "frontend": "pending"
-      },
-      "local_path": "../图示/闸门.png",
-      "url": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E9%97%B8%E9%97%A8.png?v=R5-Reader-20261210"
-    },
-    {
       "id": "6-2-V1",
       "type": "video",
       "storage": "github",
@@ -729,7 +664,7 @@
     "resource_mode": "github",
     "pages_base": "https://chengqian212.github.io/qidian-ai4m/N6-2/",
     "raw_base": "https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/",
-    "version": "R5-Reader-20261210",
+    "version": "R6-Tone-20261210",
     "asset_version": "R5-Reader-20261210",
     "asset_commit": "9ec7226a6631a3c272977dab28cdc0cc50767e6f"
   }

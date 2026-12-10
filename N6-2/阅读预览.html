@@ -7352,15 +7352,15 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="6-2-%E7%89%9B%E9%A1%BF%E7%9A%84%E7%90%83%E5%A3%B3">6-2 牛顿的球壳<a class="anchor-link" href="#6-2-%E7%89%9B%E9%A1%BF%E7%9A%84%E7%90%83%E5%A3%B3">¶</a></h1><p>站在地面上时，你脚下的岩石离你很近，地球另一侧的岩石离你很远。假如每一小块岩石都按距离的平方反比吸引你，为什么算地球的引力时，却常把全部质量写在球心？</p>
 <p>下面用一个密度均匀的实心球来研究这个问题。模型中的 $O$ 是球心，红色的 $P$ 是测量引力的位置；先把它放在球内，方便同时观察包住它和位于它以内的薄层。我们每次只算其中一层：暂时拿开其他各层，足够薄的一层就可以近似成一个空心球壳。先弄清单层怎样吸引 $P$，再把各层的作用相加。</p>
-<p>先在“整体展示”中观察：拖动空白处旋转球体，用“剖面”按钮切换剖切显示，再拖动红色的 $P$ 改变位置。留意哪些球层包住 $P$，哪些位于它以内。开头只需看清这两类球层，窄锥、圆环和公式会在后文逐步解释。</p>
+<p>可以先从“整体展示”看起：拖动空白处旋转球体，用“剖面”按钮切换剖切显示，再拖动红色的 $P$ 改变位置。观察哪些球层包住 $P$，哪些位于它以内。这里先看清两类球层的位置关系，后文再逐步解释窄锥、圆环和相应的公式。</p>
 <iframe allow="fullscreen" allowfullscreen="" height="820" loading="eager" src="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2b_%E5%AE%9E%E5%BF%83%E7%90%83%E5%BC%95%E5%8A%9B.html" style="display:block;width:100%;height:820px;border:0;border-radius:16px;background:#0e141c;" title="三维交互：一颗球的引力，怎样算？" width="100%"></iframe>
-<p>这节课先回答三个问题：偏离空心球壳的中心，会被拉向近处吗？站在球壳外，怎样合成整张球面的引力？薄壳的结论叠在一起，怎样变成实心球的结论？第四部分完成这条主线；第五、六部分再把“分小块、算局部、再累加”的办法用于做功和液体压力。</p>
+<p>这节课围绕三个问题展开：偏离空心球壳的中心，会被拉向近处吗？站在球壳外，怎样合成整张球面的引力？把薄壳的作用逐层相加，怎样得到实心球的引力？第四部分会回到开头的地球问题；第五部分再沿用“分小块、算局部、再累加”的办法，计算搬运物体所做的功。</p>
 <p>牛顿在《自然哲学的数学原理》第一编第 XII 节讨论球形物体的吸引。[1] 壳内的窄锥配对沿用命题 70 的几何思路；壳外采用现代圆环积分重述。</p>
 <details><summary>本节的模型、符号与代码单位</summary>
 <p>设均匀薄球壳半径为 $R$、总质量为 $M$，每单位面积的质量为 $\sigma=\dfrac{M}{4\pi R^2}$。测试质点 $P$ 的质量为 $m$，到球心距离为 $r$。每小块质量 $\mathrm dm$ 产生的引力大小为 $\dfrac{Gm\,\mathrm dm}{s^2}$，其中 $s$ 是该块到 $P$ 的距离，$G$ 是引力常量。力有方向，需要按向量相加。</p>
 <p>代码用 $q=\dfrac{r}{R}$、$u=\dfrac{x}{R}$ 表示位置，力以 $\dfrac{GMm}{R^2}$ 为单位，向外为正。零厚度壳面 $q=1$ 单独处理。入口三维模型的箭头表示引力加速度 $g$，正文计算物体受到的力 $F=mg$；两者方向相同，不把两个页面的数值单位直接混用。</p>
 </details>
-<p>遇到思维实验，先读情境、写下判断，再使用工具；运行后接着读解释。先运行下面的准备格，后面的代码只需改题旁标出的参数。第一次阅读可先把握图示与结论，再展开几何证明和积分细节。</p>
+<p>阅读思维实验时，可以先根据情境写下判断，再用工具检验，结合后面的解释看看原来的想法是否需要调整。运行代码前，请先执行下面的准备格；之后只需修改题旁标出的参数。第一次阅读可以先理解图示与结论，再展开几何证明和积分细节。</p>
 <p><a href="#frontier-cards">前沿问题卡</a></p>
 </div>
 </div>
@@ -7372,7 +7372,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'font.sans-serif'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Microsoft YaHei'</span><span class="p">,</span> <span class="s1">'SimHei'</span><span class="p">,</span> <span class="s1">'DejaVu Sans'</span><span class="p">],</span>
@@ -7451,7 +7451,7 @@ a.anchor-link {
 <li><strong>B</strong>　被拉回球心</li>
 <li><strong>C</strong>　仍然平衡</li>
 </ul>
-<p>你比较的是整张球面的作用，还是仅仅两块等面积小片的作用？试着找一种覆盖整张球面的配法。</p>
+<p>两块等面积小片的比较，能代表整张球面的作用吗？可以试着找一种把全部球面都考虑进去的配法。</p>
 <p>✍️ 先写下选择和理由，再往下阅读。</p>
 </div>
 </div>
@@ -7462,7 +7462,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E8%BF%91%E7%89%87%E6%9B%B4%E5%BC%BA%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%A6%81%E6%8D%A2%E4%B8%80%E7%A7%8D%E9%85%8D%E6%B3%95">近片更强，为什么还要换一种配法<a class="anchor-link" href="#%E8%BF%91%E7%89%87%E6%9B%B4%E5%BC%BA%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%A6%81%E6%8D%A2%E4%B8%80%E7%A7%8D%E9%85%8D%E6%B3%95">¶</a></h3><p>等面积小片在左右轴端附近，到 $P$ 的距离分别为 $R-r$、$R+r$，引力大小之比为 $\dfrac{(R+r)^2}{(R-r)^2}$。近片确实更强，但还有大片球面没有计算。要判断整壳的作用，还得找到一种不遗漏质量的分组。</p>
+<h3 id="%E8%BF%91%E7%89%87%E6%9B%B4%E5%BC%BA%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%A6%81%E6%8D%A2%E4%B8%80%E7%A7%8D%E9%85%8D%E6%B3%95">近片更强，为什么还要换一种配法<a class="anchor-link" href="#%E8%BF%91%E7%89%87%E6%9B%B4%E5%BC%BA%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%A6%81%E6%8D%A2%E4%B8%80%E7%A7%8D%E9%85%8D%E6%B3%95">¶</a></h3><p>等面积小片在左右轴端附近，到 $P$ 的距离分别为 $R-r$、$R+r$，引力大小之比为 $\dfrac{(R+r)^2}{(R-r)^2}$。这两片之中，近片的引力确实更强。不过，球面上其余部分的作用还没有算进去。要判断整壳的合力，需要找到一种能把全部质量都计入的分组。</p>
 <p>从 $P$ 发出一束很窄的射线，再把每条射线反向延长。球面上截出的两片从 $P$ 看去开口相同，远片的实际面积通常更大。这就是牛顿命题 70 可以采用的窄锥解释。[1]</p>
 <p><img alt="同一开口的反向窄锥与两块球面片" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2a_%E7%AA%84%E9%94%A5%E9%85%8D%E5%AF%B9.png?v=R5-Reader-20261210"/></p>
 <p>同一开口在远处截下更多质量，可能补偿距离增加带来的引力减弱。下面的几何关系说明，平方反比规律下，这个补偿恰好使两股微元引力相等。</p>
@@ -7479,7 +7479,7 @@ a.anchor-link {
 <p><img alt="近远面片的质量差与距离平方衰减互相补偿，在同一个P处产生等大反向的微元力" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2i_%E7%AA%84%E9%94%A5%E5%8F%97%E5%8A%9B%E6%80%BB%E7%BB%93.png?v=R5-Reader-20261210"/></p>
 <p>两支力箭头都从受力点 $P$ 出发，大小相同、方向相反。不断改变窄锥的方向，就能把整张球面分成这样的成对小片；每对只计一次，相加后合力为零。这个配法适用于球壳内部任意位置。图中小片被放大了，等式描述的是小片不断缩小时的微元关系。</p>
 <p>也可以回到<a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2b_%E5%AE%9E%E5%BF%83%E7%90%83%E5%BC%95%E5%8A%9B.html">开头的三维模型</a>：选“壳内·窄锥配对”，确认一层球壳，在球面上移动鼠标预览、点击确认，再拖动金色方向点。先看近远面片怎样变化，再点击“比较这一对引力”；需要时显示法线与夹角。模型用 $a$ 表示所选薄壳半径，对应本段单层模型的 $R$。</p>
-<p>改 <code>q</code> 和 <code>theta_deg</code>，比较等面积配对与等开口配对。图中每组都把近片拉力记为 $1$，观察远片能否与它配平；两组的质量分组不同，不能把两组柱子的总和当成同一个物体的合力。</p>
+<p>改变 <code>q</code> 和 <code>theta_deg</code>，可以比较等面积配对与等开口配对的结果。图中每组都把近片拉力记为 $1$，这样更容易看出远片能否与它配平。两组采用了不同的质量分组，柱子的总和分别属于各自的比较，不能合起来当作同一个物体的合力。</p>
 </div>
 </div>
 </div>
@@ -7490,7 +7490,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># 再试0、0.8；0 &lt;= q &lt;= 0.9</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># 再试0、0.8；0 &lt;= q &lt;= 0.9</span>
 <span class="n">theta_deg</span> <span class="o">=</span> <span class="mi">40</span>  <span class="c1"># 射线与+x轴夹角，0到90度</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">q</span> <span class="o">&lt;=</span> <span class="mf">0.9</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">theta_deg</span> <span class="o">&lt;=</span> <span class="mi">90</span><span class="p">):</span>
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'请使用题面范围。'</span><span class="p">)</span>
@@ -7536,7 +7536,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>同一开口在较远处截下更多质量，恰好补偿距离增加带来的引力减弱。代码核对了选定的位置和方向；前面的面积关系说明了为什么任意内部位置都能这样配对。</p>
-<p>这里的条件各有作用。均匀面密度使同样面积有同样质量，完整球面保证每束射线都有另一端，面积随距离的平方增长，恰好补偿引力的平方反比衰减。换成半个壳，或改变这些质量权重，都要重新求合力。薄壳内部零力的结论不能直接用于实心球。</p>
+<p>这个抵消关系依赖几个条件：均匀面密度使同样面积有同样质量，完整球面保证每束射线都有另一端，而面积随距离的平方增长，恰好补偿引力的平方反比衰减。换成半个壳，或改变这些质量权重，都要重新求合力。薄壳内部零力的结论不能直接用于实心球。</p>
 </div>
 </div>
 </div>
@@ -7562,7 +7562,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>以球心为原点、$OP$ 为 $x$ 轴，质点为 $P=(r,0,0)$。同一轴坐标 $x$ 上的球面点组成圆环。环上相对两点到 $P$ 距离相同，横向分力相反，轴向分力相同，因此每圈合力只沿轴。</p>
 <p><img alt="圆环上的相对两点、距离s与轴向投影" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2b_%E5%9C%86%E7%8E%AF%E5%88%86%E9%87%8F.png?v=R5-Reader-20261210"/></p>
-<p>按图中的①②③看：①的金色椭圆表示同一个圆环，$Q,Q'$ 是环上相对的两点；②只画几何关系，$QH$ 是环半径，$QP=s$，$HP=r-x$；③再单独画这两点对 $P$ 的引力。上下两个横向分量抵消，朝左的两个轴向分量相加。最下方把合力单独画出，避免它与原来的分力箭头重叠。</p>
+<p>图中的①②③分别说明三个关系：①的金色椭圆表示同一个圆环，$Q,Q'$ 是环上相对的两点；②只画几何关系，$QH$ 是环半径，$QP=s$，$HP=r-x$；③再单独画这两点对 $P$ 的引力。上下两个横向分量抵消，朝左的两个轴向分量相加。最下方把合力单独画出，避免它与原来的分力箭头重叠。</p>
 <p>还需知道窄球面带有多少质量。若半径与轴的夹角为 $\theta$，圈周长是 $2\pi R\sin\theta$，经线弧宽是 $R|\mathrm d\theta|$。切线垂直于半径，弧宽在轴上的投影为 $|\mathrm dx|=R\sin\theta|\mathrm d\theta|$，于是</p>
 <p>$$\mathrm dA=2\pi R\sin\theta\,R|\mathrm d\theta|=2\pi R|\mathrm dx|.$$</p>
 <p><img alt="球面带的弧宽与轴向宽度" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2h_%E7%90%83%E9%9D%A2%E5%B8%A6%E5%AE%BD%E5%BA%A6.png?v=R5-Reader-20261210"/></p>
@@ -7572,7 +7572,7 @@ a.anchor-link {
 <p>$$s^2=(r-x)^2+R^2-x^2=R^2+r^2-2rx.$$</p>
 <p>向内的投影因子是 $\dfrac{r-x}{s}$。用向外为正的约定，整环贡献为</p>
 <p>$$\mathrm dF_r=2\pi Gm\sigma R\dfrac{x-r}{(R^2+r^2-2rx)^{\frac{3}{2}}}\,\mathrm dx.$$</p>
-<p>图中的箭头指向球内；写成向外为正的径向分量时，它们取负号。这里不能只把力的大小相加。</p>
+<p>图中的箭头指向球内；写成向外为正的径向分量时，它们取负号。合成这些力时，需要保留各分量的方向和正负号。</p>
 <h3 id="%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y1%E3%80%80%E7%90%83%E5%A3%B3%E4%B8%8E%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E4%BC%9A%E7%9B%B8%E5%B7%AE%E5%A4%9A%E5%B0%91">预测题 <code>6-2-Y1</code>　球壳与中心质量会相差多少<a class="anchor-link" href="#%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y1%E3%80%80%E7%90%83%E5%A3%B3%E4%B8%8E%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E4%BC%9A%E7%9B%B8%E5%B7%AE%E5%A4%9A%E5%B0%91">¶</a></h3><p><img alt="在球外比较整壳和中心质量的作用" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210"/></p>
 <p>把 $P$ 放在 $r=1.5R$。比较整壳的向内合力与球心处质量为 $M$ 的质点所产生的引力，作出选择。</p>
 <ul>
@@ -7580,7 +7580,7 @@ a.anchor-link {
 <li><strong>B</strong>　球壳更小</li>
 <li><strong>C</strong>　两者相同</li>
 </ul>
-<p><strong>先不要打开实验！</strong> 写下选择，再到交互页提交预测、显示计算。</p>
+<p><strong>先写下选择和理由。</strong> 然后到交互页提交预测，查看计算结果。</p>
 <p><a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2a_%E7%90%83%E5%A3%B3%E5%9C%86%E7%8E%AF.html">打开球壳圆环交互页</a></p>
 <p>旋转模型，辨认圆环所在平面、$QH$ 和 $QP$；再移动圆环，看投影怎样改变。页面给出当前位置的数值比较，下一部分会证明一般结论。</p>
 <h3 id="%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C1%E3%80%80%E6%8A%8A%E5%90%84%E5%9C%88%E7%9A%84%E5%88%86%E9%87%8F%E7%9B%B8%E5%8A%A0">核心计算 <code>6-2-C1</code>　把各圈的分量相加<a class="anchor-link" href="#%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C1%E3%80%80%E6%8A%8A%E5%90%84%E5%9C%88%E7%9A%84%E5%88%86%E9%87%8F%E7%9B%B8%E5%8A%A0">¶</a></h3><p>计算时用 $R$ 作长度单位，令 $q=\dfrac{r}{R}$、$u=\dfrac{x}{R}$；例如 $q=1.5$ 就是 $r=1.5R$。再用 $\dfrac{GMm}{R^2}$ 作力的单位，把径向力写成无量纲的数 $f(q)=\dfrac{F_rR^2}{GMm}$。这样，积分变为</p>
@@ -7593,7 +7593,7 @@ a.anchor-link {
 <p>每条带的质量权重是 $\dfrac{1}{n}$，力大小还须乘轴向投影。对应项为 $\dfrac{u_j-q}{n(1+q^2-2qu_j)^{\frac{3}{2}}}$。</p>
 </details>
 <details><summary>提示 3 · 完整解答</summary>
-<p>$q=1.5$ 时归一化合力为 $-\dfrac{4}{9}$，$q=0.5$ 时为 $0$。前者的精确值由下一部分积分得到。解释时还应指出，为何横向分力能抵消、为何轴向分量必须保留符号。</p>
+<p>$q=1.5$ 时归一化合力为 $-\dfrac{4}{9}$，$q=0.5$ 时为 $0$。前者的精确值由下一部分积分得到。除了数值结果，还可以说明：为什么横向分力会抵消，为什么轴向分量需要保留正负号。</p>
 </details>
 </div>
 </div>
@@ -7605,7 +7605,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="mf">1.5</span>  <span class="c1"># 本题比较1.5与0.5</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="mf">1.5</span>  <span class="c1"># 本题比较1.5与0.5</span>
 <span class="n">n</span> <span class="o">=</span> <span class="mi">2000</span>
 <span class="n">answer</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># 当前q下归一化的径向合力</span>
 <span class="n">u</span><span class="p">,</span> <span class="n">terms</span> <span class="o">=</span> <span class="n">ring_terms</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
@@ -7653,7 +7653,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>左图画每条带的径向贡献，右图从球壳左端开始，一圈一圈累加。$P$ 在壳外时，各圈都朝球心拉，贡献都是负的。$P$ 在壳内时，有些圈向左拉，有些向右拉，右图的累加值会先偏离零，最后又回到零。这也说明，不能只比较最近和最远的两片，就判断整壳的合力。</p>
-<p>把所有力的大小相加，会丢掉横向抵消和轴向投影。现在已经知道该加哪些分量。接下来把积分算出来，看中心质量的替代在哪些位置精确成立。</p>
+<p>把所有力的大小相加，会丢掉横向抵消和轴向投影。将每圈的轴向分量相加后，就可以继续计算积分，看看哪些位置的球壳引力与中心质量的引力精确相同。</p>
 </div>
 </div>
 </div>
@@ -7666,7 +7666,7 @@ a.anchor-link {
 <h2 id="3.-%E7%A7%AF%E5%88%86%E6%80%8E%E6%A0%B7%E7%BB%99%E5%87%BA%E7%B2%BE%E7%A1%AE%E7%BB%93%E6%9E%9C">3. 积分怎样给出精确结果<a class="anchor-link" href="#3.-%E7%A7%AF%E5%88%86%E6%80%8E%E6%A0%B7%E7%BB%99%E5%87%BA%E7%B2%BE%E7%A1%AE%E7%BB%93%E6%9E%9C">¶</a></h2><p>圆环和提供了一个可计算的办法。牛顿的球外结论适用于任意球外位置，无须离球壳很远。有限次计算不能覆盖所有位置，还需要用积分说明。</p>
 <h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E3%E3%80%80%E6%94%B9%E7%94%A8%E8%B7%9D%E7%A6%BB%E6%A0%87%E8%AE%B0%E5%9C%86%E7%8E%AF">🧠 思维实验 <code>6-2-E3</code>　改用距离标记圆环<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E3%E3%80%80%E6%94%B9%E7%94%A8%E8%B7%9D%E7%A6%BB%E6%A0%87%E8%AE%B0%E5%9C%86%E7%8E%AF">¶</a></h3><p><img alt="分别在壳外和壳内辨认测量点与球面最近端、最远端的关系" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png?v=R5-Reader-20261210"/></p>
 <p>设 $P$ 到球心的距离为 $r$。圆环从球的最远端移到最近端时，它到 $P$ 的距离 $s$ 怎样变？先分别为 $r&gt;R$ 与 $0&lt;r&lt;R$ 写出最大、最小距离。</p>
-<p>特别检查“最小距离总是 $r-R$”这句话，能否同时用于内部与外部。</p>
+<p>再想一想：“最小距离总是 $r-R$”这句话，能同时用于球壳内部与外部吗？</p>
 <p>✍️ 先写出两种情况的距离范围，再往下核对。</p>
 </div>
 </div>
@@ -7677,7 +7677,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>这一步要把前面的数值比较，变成对所有壳外位置成立的证明。关键是最近距离：壳外为 $r-R$，壳内为 $R-r$，统一写成 $|r-R|$。换元后，这个区别决定积分是保留一个非零结果，还是两端恰好相减为零。</p>
+<p>前面比较了几个位置的数值结果，现在继续用积分说明，为什么结论适用于所有壳外位置。关键是最近距离：壳外为 $r-R$，壳内为 $R-r$，统一写成 $|r-R|$。换元后，这个区别决定积分是保留一个非零结果，还是两端恰好相减为零。</p>
 <details><summary>展开积分证明：用距离 s 换元，并分别代入内外两种下限</summary>
 <p>先记向内分量中的积分为</p>
 <p>$$I=\int_{-R}^{R}\dfrac{r-x}{(R^2+r^2-2rx)^{\frac{3}{2}}}\,\mathrm dx,\qquad F_{\rm 内}=2\pi Gm\sigma RI.$$</p>
@@ -7692,7 +7692,7 @@ a.anchor-link {
 </details>
 <p>用向外为正的约定，薄球壳的结论是</p>
 <p>$$F_r(r)=\begin{cases}0,&amp;0\le r&lt;R,\\-\dfrac{GMm}{r^2},&amp;r&gt;R.\end{cases}$$</p>
-<p>精确公式已经得到，下面检查有限圆环求和还差多少。先保持 <code>q_values=[0.5,1.5]</code>，再改为 <code>[0.99,1.01]</code>。比较同样圆环数下的误差，解释哪里需要更细的分割。</p>
+<p>有了精确公式，就可以用它作参照，看看有限个圆环求和的结果还差多少。先保持 <code>q_values=[0.5,1.5]</code>，再改为 <code>[0.99,1.01]</code>。比较同样圆环数下的误差，解释哪里需要更细的分割。</p>
 </div>
 </div>
 </div>
@@ -7703,7 +7703,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">q_values</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">]</span>  <span class="c1"># 再试[0.99,1.01]，不含1</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">q_values</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">1.5</span><span class="p">]</span>  <span class="c1"># 再试[0.99,1.01]，不含1</span>
 <span class="n">ns</span> <span class="o">=</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span><span class="mi">160</span><span class="p">,</span><span class="mi">640</span><span class="p">,</span><span class="mi">2560</span><span class="p">,</span><span class="mi">10240</span><span class="p">]</span>
 <span class="n">fig</span><span class="p">,</span><span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'位置q    圆环数    绝对误差'</span><span class="p">)</span>
@@ -7756,7 +7756,7 @@ a.anchor-link {
 <p><img alt="接近壳面时最近距离很小" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E5%A3%B3%E9%9D%A2.png?v=R5-Reader-20261210"/></p>
 <p>图③只放大图②中 $P$ 附近的虚线框：虽然整体图里两者看起来几乎重合，$P$ 与壳面仍隔着 $0.03R$。壳面上的点 $r=R$ 则要单独处理。理想零厚度球壳在这里有奇异性，本节不为这一点指定引力值。内侧极限为 $0$，外侧为 $-\dfrac{GMm}{R^2}$，不能把两边接成同一个值。真实有厚度的物体要按体密度处理。</p>
 <h3 id="%E7%94%A8%E4%B8%80%E4%B8%AA%E8%A7%86%E9%A2%91%E5%9B%9E%E7%9C%8B%E5%9C%86%E7%8E%AF%E7%9A%84%E5%87%A0%E4%BD%95%E5%85%B3%E7%B3%BB">用一个视频回看圆环的几何关系<a class="anchor-link" href="#%E7%94%A8%E4%B8%80%E4%B8%AA%E8%A7%86%E9%A2%91%E5%9B%9E%E7%9C%8B%E5%9C%86%E7%8E%AF%E7%9A%84%E5%87%A0%E4%BD%95%E5%85%B3%E7%B3%BB">¶</a></h3><p><a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E8%A7%86%E9%A2%91/V6-2a_%E7%90%83%E5%A3%B3%E4%B8%8E%E5%9C%86%E7%8E%AF.mp4">观看 48 秒圆环扫描</a></p>
-<p>金色圆环沿轴移动，$QH$ 是环半径，$QP=s$，有符号投影为 $\dfrac{r-x}{s}$。24 秒前看球外各环的方向，随后观察壳内圆环越过 $P$ 时投影的变化。对照图中的三角形，确认代码和积分中累加的是哪个分量。</p>
+<p>金色圆环沿轴移动，$QH$ 是环半径，$QP=s$，有符号投影为 $\dfrac{r-x}{s}$。24 秒前看球外各环的方向，随后观察壳内圆环越过 $P$ 时投影的变化。结合图中的三角形，可以进一步看看：代码和积分里累加的，具体是力的哪个分量。</p>
 </div>
 </div>
 </div>
@@ -7768,12 +7768,12 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="4.-%E4%BB%8E%E8%96%84%E7%90%83%E5%A3%B3%E5%8F%A0%E5%9B%9E%E4%B8%80%E9%A2%97%E7%90%83">4. 从薄球壳叠回一颗球<a class="anchor-link" href="#4.-%E4%BB%8E%E8%96%84%E7%90%83%E5%A3%B3%E5%8F%A0%E5%9B%9E%E4%B8%80%E9%A2%97%E7%90%83">¶</a></h2><p>地球有内部岩层。只算最外面的一张薄壳，尚未回答开头的问题。把球体分成同心薄层后，每一层都能使用刚证明的球壳结果，但要先辨认测量点在这一层的里面还是外面。</p>
 <h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E4%E3%80%80%E7%A9%BA%E5%BF%83%E4%B8%8E%E5%AE%9E%E5%BF%83%E4%BC%9A%E4%B8%80%E6%A0%B7%E5%90%97">🧠 思维实验 <code>6-2-E4</code>　空心与实心会一样吗<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E4%E3%80%80%E7%A9%BA%E5%BF%83%E4%B8%8E%E5%AE%9E%E5%BF%83%E4%BC%9A%E4%B8%80%E6%A0%B7%E5%90%97">¶</a></h3><p><img alt="同心薄层与测量半径r" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png?v=R5-Reader-20261210"/></p>
-<p>上图只画了实心球的分层。现在拿它与一个空心薄球壳比较：两者半径和总质量相同，前者均匀填满内部，后者的质量全在薄球面上。把测试质点放在距中心 $\dfrac{R}{2}$ 的位置。你认为两者都平衡，还是其中一个仍有向心合力？</p>
+<p>上图只画了实心球的分层。现在拿它与一个空心薄球壳比较：两者半径和总质量相同，前者均匀填满内部，后者的质量全在薄球面上。把测试质点放在距中心 $\dfrac{R}{2}$ 的位置。两者都会平衡吗？还是其中一个仍会受到指向球心的合力？</p>
 <p>试着把实心球画成几层，指出哪些层包住质点，哪些层位于质点半径以内。</p>
 <p>✍️ 先写下判断和理由，再继续比较下面的两个模型。</p>
 <h3 id="%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y2%E3%80%80%E8%B4%A8%E9%87%8F%E5%90%91%E6%A0%B8%E5%BF%83%E9%9B%86%E4%B8%AD%EF%BC%8C%E5%A4%96%E9%83%A8%E8%83%BD%E7%9C%8B%E5%87%BA%E6%9D%A5%E5%90%97">预测题 <code>6-2-Y2</code>　质量向核心集中，外部能看出来吗<a class="anchor-link" href="#%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y2%E3%80%80%E8%B4%A8%E9%87%8F%E5%90%91%E6%A0%B8%E5%BF%83%E9%9B%86%E4%B8%AD%EF%BC%8C%E5%A4%96%E9%83%A8%E8%83%BD%E7%9C%8B%E5%87%BA%E6%9D%A5%E5%90%97">¶</a></h3><p><img alt="总质量相同、内部质量分布不同的两个模型" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png?v=R5-Reader-20261210"/></p>
 <p>再比较两个总质量相同的模型：A 均匀填满半径 $R$；B 把全部质量均匀放进半径 $\dfrac{R}{2}$ 的核心，核心外为空。两图中的红点、金点分别标出同样的内部和外部测量位置。先在外部的 $r=1.5R$ 判断谁的引力更强，写好后再考虑内部的 $r=0.25R$。</p>
-<p><strong>先不要打开实验！</strong> 先作出预测，再到交互页显示测量；改变位置后重新预测。</p>
+<p><strong>先写下你的预测。</strong> 然后到交互页查看测量结果；改变位置后，同样先预测，再比较读数。</p>
 <p><a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2c_%E5%86%85%E9%83%A8%E5%8F%8D%E6%BC%94.html">打开同心层与内部测量交互页</a></p>
 <p>在页面中切换 A、B，并移动测量点。下面用薄层的结果解释两种模型的读数。</p>
 </div>
@@ -7791,8 +7791,8 @@ a.anchor-link {
 <p>若 $0&lt;r&lt;R$，半径 $a&gt;r$ 的层包住质点，贡献为零；只有 $a&lt;r$ 的层参与合力。记半径 $r$ 内的质量为 $M(r)$，便有</p>
 <p>$$M(r)=\int_0^r4\pi\rho(a)a^2\,\mathrm da,\qquad F_r=-\dfrac{GmM(r)}{r^2}.$$</p>
 <p><img alt="测量半径以外的薄壳包住P，内部各层则相当于球心处的质量，两组相加得到球体引力" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2k_%E8%96%84%E5%B1%82%E5%90%88%E6%88%90.png?v=R5-Reader-20261210"/></p>
-<p>这里的“外侧球层”是指它的半径 $a$ 大于测量距离 $r$，所以这层壳反而包住 $P$。对照图中的前两栏：先问“这一层包住 $P$ 吗”，再选用壳内或壳外的结论。也可在<a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2b_%E5%AE%9E%E5%BF%83%E7%90%83%E5%BC%95%E5%8A%9B.html">同一个三维入口模型</a>中保持 $P$ 不动，分别查看外层窄锥和内层圆环。</p>
-<p>修改核心半径 <code>c</code>，看内部质量和引力如何随位置变化。先用 <code>c=0.5</code> 对照页面，再改为 <code>0.25</code> 或 <code>0.8</code>。说明哪些半径的曲线变了，哪些没有变。</p>
+<p>这里的“外侧球层”是指它的半径 $a$ 大于测量距离 $r$，所以这层壳反而包住 $P$。对照图中的前两栏，可以先问“这一层包住 $P$ 吗”，再判断适合用壳内还是壳外的结论。也可在<a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2b_%E5%AE%9E%E5%BF%83%E7%90%83%E5%BC%95%E5%8A%9B.html">同一个三维入口模型</a>中保持 $P$ 不动，分别查看外层窄锥和内层圆环。</p>
+<p>修改核心半径 <code>c</code>，看内部质量和引力如何随位置变化。先用 <code>c=0.5</code> 对照页面，再改为 <code>0.25</code> 或 <code>0.8</code>。比较不同半径处的曲线：哪些位置发生了变化，哪些保持不变？</p>
 </div>
 </div>
 </div>
@@ -7803,7 +7803,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># 核心半径与R之比；再试0.25、0.8</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># 核心半径与R之比；再试0.25、0.8</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.2</span> <span class="o">&lt;=</span> <span class="n">c</span> <span class="o">&lt;=</span> <span class="mf">0.9</span><span class="p">:</span>
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'c须在[0.2,0.9]内。'</span><span class="p">)</span>
 <span class="n">qs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">500</span><span class="p">),</span><span class="n">c</span><span class="p">])</span>
@@ -7845,7 +7845,7 @@ a.anchor-link {
 <p>把质量集中到半径 $cR$ 的核心后，在核心内仍有 $\dfrac{M(r)}{M}=\left(\dfrac{r}{cR}\right)^3$，引力大小也随 $r$ 线性增加，只是增大得更快；走出核心后便按平方反比减弱。因此 B 的引力大小在核心边界达到最大。两模型的总质量相同，又都具有球对称性，所以在 $r&gt;R$ 处给出完全相同的引力。仅测外部引力，无法分辨它们的内部差别，前沿卡 P1 会继续讨论这个限制。</p>
 <h3 id="%E5%9B%9E%E5%88%B0%E5%BC%80%E5%A4%B4%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E8%83%BD%E6%8A%8A%E5%9C%B0%E7%90%83%E8%B4%A8%E9%87%8F%E5%86%99%E5%9C%A8%E7%90%83%E5%BF%83">回到开头：为什么能把地球质量写在球心<a class="anchor-link" href="#%E5%9B%9E%E5%88%B0%E5%BC%80%E5%A4%B4%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E8%83%BD%E6%8A%8A%E5%9C%B0%E7%90%83%E8%B4%A8%E9%87%8F%E5%86%99%E5%9C%A8%E7%90%83%E5%BF%83">¶</a></h3><p><img alt="测量点位于整颗球外时，也位于每一层薄壳外，各层等效质量落在同一个球心" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2l_%E7%90%83%E5%A4%96%E7%AD%89%E6%95%88.png?v=R5-Reader-20261210"/></p>
 <p>站在球对称天体外，每一层的作用都等效于放在同一球心的质量，所有质量相加就是 $M$，所以引力大小为 $\dfrac{GMm}{r^2}$。这里不要求内部密度处处相同，只要求同一半径上的密度相同。均匀球的表面值可由内外两侧连续取极限得到；它与零厚度薄壳的壳面问题不同。</p>
-<p>开头的问题到这里已有答案：远近不同的局部引力，经过方向合成和逐层累加，得到球外的中心质量等效。地形、形变和横向密度差异会偏离这个模型。接下来两部分保留这套累加方法，换一个需要计算的量。</p>
+<p>回到开头的问题，远近不同的局部引力经过方向合成和逐层累加，得到的球外引力就与质量集中在球心时相同。真实天体的地形、形变和横向密度差异会使结果偏离这个理想模型。第五部分继续沿用逐段累加的思路，看看把物体向外搬运时，所做的功怎样计算。</p>
 </div>
 </div>
 </div>
@@ -7857,7 +7857,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="5.-%E6%8A%8A%E8%B4%A8%E7%82%B9%E4%B8%BE%E9%AB%98%EF%BC%8C%E6%80%8E%E6%A0%B7%E8%AE%A1%E7%AE%97%E5%8F%98%E5%8A%9B%E7%9A%84%E5%8A%9F">5. 把质点举高，怎样计算变力的功<a class="anchor-link" href="#5.-%E6%8A%8A%E8%B4%A8%E7%82%B9%E4%B8%BE%E9%AB%98%EF%BC%8C%E6%80%8E%E6%A0%B7%E8%AE%A1%E7%AE%97%E5%8F%98%E5%8A%9B%E7%9A%84%E5%8A%9F">¶</a></h2><p>前面固定 $P$，累加各处质量产生的力。现在让物体沿径向向外移动，改为累加沿途每一小段的功。把起点、终点到球心的距离分别写成 $aR$、$bR$，其中 $1&lt;a&lt;b$；这里 $a,b$ 表示距离是球半径的多少倍。缓慢搬运，忽略动能变化及其他作用，所需向外的拉力就与当地引力等大反向。越搬越远，这个拉力会越来越小。</p>
 <h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E5%E3%80%80%E7%94%A8%E5%93%AA%E4%B8%80%E5%A4%84%E7%9A%84%E5%8A%9B%E4%B9%98%E5%85%A8%E7%A8%8B">🧠 思维实验 <code>6-2-E5</code>　用哪一处的力乘全程<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E5%E3%80%80%E7%94%A8%E5%93%AA%E4%B8%80%E5%A4%84%E7%9A%84%E5%8A%9B%E4%B9%98%E5%85%A8%E7%A8%8B">¶</a></h3><p><img alt="沿径向搬运质点，沿途的力随位置变化" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png?v=R5-Reader-20261210"/></p>
-<p>一位同学用起点的力乘全程，另一位用终点的力乘全程。先判断两人谁会高估、谁会低估，并构造一种让估计更接近真实功的分段办法。</p>
+<p>一位同学用起点的力乘全程，另一位用终点的力乘全程。这两种估计分别会偏大还是偏小？如果把路程分成几段，每段选一个力值来算，能不能得到更接近真实功的结果？</p>
 <p>✍️ 先写下估计和分段办法，再用代码检验。</p>
 </div>
 </div>
@@ -7889,7 +7889,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.2</span><span class="p">,</span><span class="mf">2.0</span>  <span class="c1"># 1 &lt; a &lt; b &lt;= 20；再试b=5</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.2</span><span class="p">,</span><span class="mf">2.0</span>  <span class="c1"># 1 &lt; a &lt; b &lt;= 20；再试b=5</span>
 <span class="n">n</span> <span class="o">=</span> <span class="mi">8</span>  <span class="c1"># 再试32；正整数</span>
 <span class="n">answer</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">1</span><span class="o">&lt;</span><span class="n">a</span><span class="o">&lt;</span><span class="n">b</span><span class="o">&lt;=</span><span class="mi">20</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="mi">1</span><span class="o">&lt;=</span><span class="n">n</span><span class="o">&lt;=</span><span class="mi">10000</span><span class="p">):</span>
@@ -7943,86 +7943,11 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>起点矩形始终盖住相应曲线下面积，终点矩形始终落在它里面，因此真实功被夹在两者之间。分割越细，上下界之差越小。这给出了可以检查的误差保证。中点和在本题通常更准，但“相邻两次结果很接近”本身不能代替上下界。</p>
+<p>起点矩形始终盖住相应曲线下面积，终点矩形始终落在它里面，因此真实功被夹在两者之间。分割越细，上下界之差越小。上下界之间的距离，也就给出了一个可以检查的误差范围。中点和在本题通常更准；不过，仅看相邻两次结果很接近，还不足以知道它们离精确值有多远。</p>
 <p>让各段长度都趋于零，就得到沿路的功积分。外力功元素为 $\mathrm dW_{\rm 外}=\dfrac{GMm}{r^2}\,\mathrm dr$，因此</p>
 <p>$$W_{\rm 外}=\int_{aR}^{bR}\dfrac{GMm}{r^2}\,\mathrm dr
 =\dfrac{GMm}{R}\left(\dfrac1a-\dfrac1b\right).$$</p>
 <p>引力功取它的负值。若一直搬到无穷远，外力功趋于 $\dfrac{GMm}{aR}$，因为后面的力越来越小。前面固定 $P$，累加不同圆环的分力；这里让 $P$ 移动，累加沿途各小段的功，两次积分的对象不同。</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c22">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6.-%E6%8D%A2%E6%88%90%E6%B6%B2%E4%BD%93%E5%8E%8B%E5%8A%9B%EF%BC%8C%E6%80%8E%E6%A0%B7%E9%80%89%E6%8B%A9%E5%BE%AE%E5%85%83">6. 换成液体压力，怎样选择微元<a class="anchor-link" href="#6.-%E6%8D%A2%E6%88%90%E6%B6%B2%E4%BD%93%E5%8E%8B%E5%8A%9B%EF%BC%8C%E6%80%8E%E6%A0%B7%E9%80%89%E6%8B%A9%E5%BE%AE%E5%85%83">¶</a></h2><p>计算闸门压力时，也可以先分小块，再把各块的作用相加。设水密度 $\rho_{\rm 水}$、重力加速度 $g$ 为常量。深度 $h$ 处相对液面气压增加的压强为 $p=\rho_{\rm 水}gh$，可由上方水柱重量除以底面积得到。</p>
-<h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E6%E3%80%80%E6%B0%B4%E5%B9%B3%E5%88%87%E8%BF%98%E6%98%AF%E7%AB%96%E7%9B%B4%E5%88%87">🧠 思维实验 <code>6-2-E6</code>　水平切还是竖直切<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E6%E3%80%80%E6%B0%B4%E5%B9%B3%E5%88%87%E8%BF%98%E6%98%AF%E7%AB%96%E7%9B%B4%E5%88%87">¶</a></h3><p><img alt="矩形闸门的宽度b、水深H与水面" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E9%97%B8%E9%97%A8%E6%83%85%E5%A2%83.png?v=R5-Reader-20261210"/></p>
-<p>一块宽 $b$、从水面延伸到深度 $H$ 的铅直矩形闸门，需要计算一侧水的总压力。先决定沿水平方向切窄条，还是沿竖直方向切窄条。哪种切法能让一条上的压强相同？</p>
-<p>再判断用最底部的压强乘整块面积，会高估还是低估。</p>
-<p>✍️ 先画图并写下判断，再往下检验。</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c23">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E8%AE%A1%E7%AE%97%E8%A7%82%E5%AF%9F-6-2-J1%E3%80%80%E5%8F%96%E5%80%BC%E4%BD%8D%E7%BD%AE%E6%80%8E%E6%A0%B7%E5%BD%B1%E5%93%8D%E6%80%BB%E5%8E%8B%E5%8A%9B">计算观察 <code>6-2-J1</code>　取值位置怎样影响总压力<a class="anchor-link" href="#%E8%AE%A1%E7%AE%97%E8%A7%82%E5%AF%9F-6-2-J1%E3%80%80%E5%8F%96%E5%80%BC%E4%BD%8D%E7%BD%AE%E6%80%8E%E6%A0%B7%E5%BD%B1%E5%93%8D%E6%80%BB%E5%8E%8B%E5%8A%9B">¶</a></h3><p>同一水平线上的水深相同，压强也相同。把附近的水平条取得足够薄，就可以用深度 $h$ 处的压强代表整条。压强是单位面积上的力，还要乘面积才得到这一条受到的压力。取条宽为 $b$、竖直厚度为 $\mathrm dh$，面积微元就是 $b\,\mathrm dh$，压力微元为 $\rho_{\rm 水}ghb\,\mathrm dh$。图的左栏看条的面积，右栏看力的方向：各条压力都垂直于闸门、方向相同，因此可以直接相加大小。</p>
-<p><img alt="选定水平窄条后，条内压强相同" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E9%97%B8%E9%97%A8.png?v=R5-Reader-20261210"/></p>
-<p>下面比较在每条上端、中点和下端取压强，算出的总压力有何不同。先取 <code>H=2,n=4</code>，再把 <code>n</code> 改为 <code>16</code>。观察中点和是否也像上下两种和那样变化。随后把水深加倍，先预测总压力会变成几倍，再改 <code>H</code> 核对。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c24">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">H</span> <span class="o">=</span> <span class="mf">2.0</span>  <span class="c1"># 米；再试4</span>
-<span class="n">b_width</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># 米</span>
-<span class="n">n</span> <span class="o">=</span> <span class="mi">4</span>  <span class="c1"># 再试16</span>
-<span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span><span class="o">&lt;</span><span class="n">H</span><span class="o">&lt;=</span><span class="mi">10</span> <span class="ow">and</span> <span class="n">b_width</span><span class="o">&gt;</span><span class="mi">0</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="mi">1</span><span class="o">&lt;=</span><span class="n">n</span><span class="o">&lt;=</span><span class="mi">1000</span><span class="p">):</span>
-    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'请检查正水深、正宽度与分割数。'</span><span class="p">)</span>
-<span class="n">rho_water</span><span class="p">,</span><span class="n">g</span> <span class="o">=</span> <span class="mf">1000.0</span><span class="p">,</span><span class="mf">9.81</span>
-<span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">H</span><span class="p">,</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">edges</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="n">edges</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span><span class="o">/</span><span class="mi">2</span>
-<span class="n">mid_force</span> <span class="o">=</span> <span class="n">rho_water</span><span class="o">*</span><span class="n">g</span><span class="o">*</span><span class="n">b_width</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">h</span><span class="p">)</span><span class="o">*</span><span class="n">H</span><span class="o">/</span><span class="n">n</span>
-<span class="n">top_force</span> <span class="o">=</span> <span class="n">rho_water</span><span class="o">*</span><span class="n">g</span><span class="o">*</span><span class="n">b_width</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">edges</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">*</span><span class="n">H</span><span class="o">/</span><span class="n">n</span>
-<span class="n">bottom_force</span> <span class="o">=</span> <span class="n">rho_water</span><span class="o">*</span><span class="n">g</span><span class="o">*</span><span class="n">b_width</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">edges</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span><span class="o">*</span><span class="n">H</span><span class="o">/</span><span class="n">n</span>
-<span class="n">fig</span><span class="p">,</span><span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="n">rho_water</span><span class="o">*</span><span class="n">g</span><span class="o">*</span><span class="n">h</span><span class="p">,</span><span class="n">height</span><span class="o">=</span><span class="mf">0.8</span><span class="o">*</span><span class="n">H</span><span class="o">/</span><span class="n">n</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">();</span> <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'各条中点的表压（Pa）'</span><span class="p">,</span><span class="n">ylabel</span><span class="o">=</span><span class="s1">'深度 h（m）'</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'用各条上端、中点、下端计算的总压力（N）'</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">top_force</span><span class="p">,</span><span class="n">mid_force</span><span class="p">,</span><span class="n">bottom_force</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'用最底压强乘整块面积（N）'</span><span class="p">,</span><span class="n">rho_water</span><span class="o">*</span><span class="n">g</span><span class="o">*</span><span class="n">H</span><span class="o">*</span><span class="n">b_width</span><span class="o">*</span><span class="n">H</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
-<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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AACAJZEIZ0EvrjFq1Ci3F9lAzhHX3EFciWsgob8S00BBXw3euLJqBAAAACyJEWEAAABYEokwAAAALIlEGAAAAJZEIgwAAABL4oIaHhw7dkzefvtt+eWXX8xVSvr37y+1a9e+tj8dP/bHH3/ItGnT5KeffjJX37vzzjvlgQcekJCQEEebyZMny5dffumy3y233CIvvfSSy7b58+fLkiVLJCUlRdq0aSOPPfaYhIWFZbtNMJg0aZJ89dVXLtuaNm0qI0aMcNn28ccfy9KlSyU1NVXuuOMOefTRRzNcp91XbQLd+PHjZd26dW4f69q1q/Tu3dt8/dprr8nXX3/t8vhtt90mw4cPd9k2b948WbZsmVy6dEnatm0rjzzySIaYedMmkK1cuVJ+/fVXeeqppzI8dvDgQZk6dars27dPKlasKE8//bRUq1Ytz9oES1w//fRTWbx4sVy4cEFq1aolTz75pJQuXdrxuF791N1+77zzjsvlZq0Y1+XLl8uhQ4ekX79+LtsPHDggAwcOzNB+xowZUrZsWcf9/fv3m7932r5SpUomHlWqVHHZx1dtAsmyZcvkt99+k8cff9yxTXOmoUOHum2vf7M/++wz8/XevXtl0KBBGdrMnDlTSpUq5bivfdAes+uvv14GDBgglStXdtnHmzaZCZ5XZh/SYNavX19WrFghN9xwg2zcuFEaNWokW7ZsyetT8wunT5+WunXryqpVq6Rq1apy9uxZ6d69u3mz4Gz16tXmxVlfQO035xcXpb8IvXr1kqioKClZsqQ888wzjsQkO22Chcb06NGjLjErU6aMSxv9Je/Tp4+5Ck+xYsXMi6kmsLnRJhho/JzjqTd986ZvAPLnz+9op2/a9A1wZrHXPt63b1+Jjo42N73/xBNPZLtNoPr999/N82nXrp1s3749w+M7d+40r53r1683yZr255tvvtn8ccyLNsES19jYWNOHdImpcuXKyQcffGAGZjS5s9OvtU9rIuDch537uNXiqr/PGre77rrLDNqkpwm/xkyTJueY5cuXz9FGfx4NGjQweYDmA1988YWJhyZyvm4TKI4ePWoGo+655x7TX5wVKFAgw+ut3nbs2GH2c86zNPaaQzi3Cw///+OzW7duNX3x+++/N31R39BozPQNRXbaZMmGDB588EFbrVq1bCkpKeb+xYsXbdWqVbN16NCBaNlstt9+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XaaM0VN9sK74oP1Vy8js/dX5in7OMdMyPm2vvxfu6v+9aZMZEmEAAABYEpPlAAAAYEkkwgAAALAkEmEAAABYEokwAAAALIlEGAAAAJZEIgwAAABLIhEGAACAJZEIAwAAwJJIhAEEHb2iUceOHc1VtnJi1KhR0rdvX3PFopz66quvMlzJylvTpk2Trl27etX2119/lTZt2pirVTn73//+J126dMnWc9i4caM0bNgwy3Y//fSTXH/99dm6ffTRR16fBwBcK8F3nVoAlqaJ35NPPilff/21uYypJw888IBMnDgxw/Z58+bJmDFjzOVPK1eu7HbfyZMnS6dOnTI9D710qCbkOaGXFF+yZIlJIN159913pW3bto5zKVCggJQoUcKljT43veR5SEiI19/34sWLcvjw4SzbpaSkmOeml6719vLR1apVk+w4ePCg3HvvvTJ//ny54YYbzLbHHnvMcblhvRxrpUqV5O6775ann37a4+WEneklg++8806ZPn263HLLLdk6HwDBiUQYQFAZPXq07NixQ0qWLCmzZs2SYsWKuTyuSdDcuXPljjvucDuKq/trAvnxxx+7XLNek79nn31W9u3bJ40aNcr151GrVi1z/u5ogq6J8sCBA+XYsWMSFRXlSJpnzpwpxYsXN89l+/bt8sUXX7jsu3fvXjNarPu6S4RPnz7tMQH/+eefpVChQo77zZo1k/Bw1z8jt912m7zwwgsmic2ptLQ06datm7nZk2B14sQJk3gPHjxYkpOTZfPmzfLcc8/JsmXLZOXKlVkeV/vE888/b46ro9qFCxfO8TkCCA4kwgCCxoQJE0wC+Msvv5hRXU32NJls3Lix7NmzxyRBmjhu2rTJJcFS+tH9v/71LzPKqcnjgw8+KHPmzJGmTZuaBPCRRx4xidP69eszJNc33XSTJCYmumzTRE1Hhd0llZokTpkyJdPnEhkZKfXr1/f4+Pnz501S+M033zi2de7c2ZSDjBgxwpRF6PO108SvX79+JnFt1aqVfPnllxmOqXHRmLl7TBUsWFCycvToUXNuV2PBggVmRHjo0KEZHitbtqwMGDDAcb9u3boycuRI2bBhg/lZZaV79+7y2muvydSpU2XYsGFXdZ4AAh+JMICgoMnT559/LkuXLjUJW3x8vLRr187c6tWrJ9999528+eab8uijj2YoF0hISJCXX35ZPv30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"/>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>用各条上端、中点、下端计算的总压力（N）
-14715.0 19620.0 24525.0
-用最底压强乘整块面积（N） 39240.0
-</pre>
-</div>
 </div>
 </div>
 </div>
@@ -8032,12 +7957,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>压强随深度线性增加，每条的平均压强恰好等于中点压强，因此中点和在这块矩形闸门上能直接算准。上下端取值仍分别给出偏小、偏大的估计。精确计算为</p>
-<p>$$F=\int_0^H\rho_{\rm 水}gbh\,\mathrm dh=\dfrac12\rho_{\rm 水}gbH^2.$$</p>
-<p>水深加倍时，总压力变成四倍。深度增加不仅扩大了受压面积，也提高了各处的压强。换成不同宽度的闸门或随深度变化的密度，就要重新建立压力元素，不能继续照搬中点恰好准确的结论。</p>
-<h3 id="%E4%BB%8E%E5%B1%80%E9%83%A8%E4%BD%9C%E7%94%A8%E8%B5%B0%E5%90%91%E6%95%B4%E4%BD%93%E8%AE%A1%E7%AE%97">从局部作用走向整体计算<a class="anchor-link" href="#%E4%BB%8E%E5%B1%80%E9%83%A8%E4%BD%9C%E7%94%A8%E8%B5%B0%E5%90%91%E6%95%B4%E4%BD%93%E8%AE%A1%E7%AE%97">¶</a></h3><p>回看三次分割：球壳选圆环，是因为同一圈到 $P$ 的距离和轴向投影相同；搬运过程分成短路段，是为了在每段上近似使用一个力值；闸门选水平条，是因为同一条的压强相同。写积分以前，先说清楚每一小块算的是什么、为什么能相加，再决定怎样分割。</p>
-<p>附近有其他天体时，还要把它们的引力按向量相加；质点运动时，距离和方向也会变。把这个合力代入“合力等于质量乘加速度”，就能继续研究运动。</p>
-<h3 id="%E5%AE%8C%E6%88%90%E6%83%85%E5%86%B5">完成情况<a class="anchor-link" href="#%E5%AE%8C%E6%88%90%E6%83%85%E5%86%B5">¶</a></h3><p>下格只汇总 C1、C2 的数值作答。改参后重新运行对应题目，再运行汇总；六道思维实验和前沿探索请对照正文自行检查理由。</p>
+<h3 id="%E5%AE%8C%E6%88%90%E6%83%85%E5%86%B5">完成情况<a class="anchor-link" href="#%E5%AE%8C%E6%88%90%E6%83%85%E5%86%B5">¶</a></h3><p>下格汇总 C1、C2 的数值作答。修改参数后，重新运行对应题目，再运行汇总；五道思维实验和前沿探索可以对照正文，检查自己的解释。</p>
 </div>
 </div>
 </div>
@@ -8048,7 +7968,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'6-2-C1'</span><span class="p">,</span> <span class="s1">'6-2-C2'</span><span class="p">]:</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'6-2-C1'</span><span class="p">,</span> <span class="s1">'6-2-C2'</span><span class="p">]:</span>
     <span class="n">item</span> <span class="o">=</span> <span class="n">checks</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="p">{</span><span class="s1">'状态'</span><span class="p">:</span><span class="s1">'尚未运行本题'</span><span class="p">,</span> <span class="s1">'参数'</span><span class="p">:</span><span class="kc">None</span><span class="p">})</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">item</span><span class="p">[</span><span class="s1">'状态'</span><span class="p">],</span> <span class="s1">'所核参数'</span><span class="p">,</span> <span class="n">item</span><span class="p">[</span><span class="s1">'参数'</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'数值已通过'</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s1">'状态'</span><span class="p">]</span><span class="o">==</span><span class="s1">'已通过'</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">checks</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="s1">'题（共2题）'</span><span class="p">)</span>
@@ -8080,7 +8000,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="frontier-cards"></a></p>
-<h2 id="%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1">前沿问题卡<a class="anchor-link" href="#%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1">¶</a></h2><p>下面的追问分别接着内部质量、平方反比和中心质量替代这三个条件。先用本节的例子动手比较，再带着问题读原论文。</p>
+<h2 id="%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1">前沿问题卡<a class="anchor-link" href="#%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1">¶</a></h2><p>沿着前面的计算，还可以继续追问：外部引力能告诉我们多少内部信息？平方反比怎样接受实验检验？缺少球对称时，还能把质量合到中心吗？下面先用本节的例子作比较，再联系原论文中的研究。</p>
 </div>
 </div>
 </div>
@@ -8093,7 +8013,7 @@ a.anchor-link {
 <h3 id="%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P1%E3%80%80%E5%A4%96%E9%83%A8%E5%BC%95%E5%8A%9B%E8%83%BD%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E5%A4%9A%E5%B0%91%E5%86%85%E9%83%A8%E7%BB%93%E6%9E%84">前沿问题卡 P1　外部引力能告诉我们多少内部结构<a class="anchor-link" href="#%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1-P1%E3%80%80%E5%A4%96%E9%83%A8%E5%BC%95%E5%8A%9B%E8%83%BD%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E5%A4%9A%E5%B0%91%E5%86%85%E9%83%A8%E7%BB%93%E6%9E%84">¶</a></h3><p><img alt="总质量相同而内部不同的两个球模型" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/%E5%8F%8D%E6%BC%94.png?v=R5-Reader-20261210"/></p>
 <p><strong>6-2-P1</strong>　第四部分的两个模型内部不同，外部引力却相同。由内部质量求引力叫正问题；反过来由轨迹或引力推断内部质量分布，叫反问题。两个不同模型产生完全相同的观测时，再精确的这一类观测也不能区分它们。</p>
 <p>真实小天体的形状通常不规则，外部引力也会偏离球对称的结果，这些差异能提供额外信息。Scheeres 等人在 2020 年结合航天器和小行星表面抛出颗粒的轨迹，估计 Bennu 的引力场；再与“按实际形状、内部密度均匀”算出的引力比较，得到质量分布不均匀的证据。[2，摘要及密度不均匀分析小节] 要从这些差异推断内部结构，还需要采用形状和内部质量分区等假设。</p>
-<h4 id="%E4%BB%8E%E5%A4%96%E9%83%A8%E6%AF%94%E8%BE%83%E8%B5%B0%E5%88%B0%E5%86%85%E9%83%A8%E6%AF%94%E8%BE%83">从外部比较走到内部比较<a class="anchor-link" href="#%E4%BB%8E%E5%A4%96%E9%83%A8%E6%AF%94%E8%BE%83%E8%B5%B0%E5%88%B0%E5%86%85%E9%83%A8%E6%AF%94%E8%BE%83">¶</a></h4><p>回到第四部分的交互页和代码，对照上图的两个测量位置。固定 <code>c=0.5</code>，先在外部的 $q=1.5$ 比较，再改到内部的 $q=0.25$。用测量半径内的质量 $M(r)$ 解释：为什么第一次读数相同，第二次不同？如果只在外部增加测量点，能改变结论吗？最后读原论文上述小节，记下一项作者采用的形状或分区模型假设，并说明去掉它后，哪一步推断会缺少依据。</p>
+<h4 id="%E4%BB%8E%E5%A4%96%E9%83%A8%E6%AF%94%E8%BE%83%E8%B5%B0%E5%88%B0%E5%86%85%E9%83%A8%E6%AF%94%E8%BE%83">从外部比较走到内部比较<a class="anchor-link" href="#%E4%BB%8E%E5%A4%96%E9%83%A8%E6%AF%94%E8%BE%83%E8%B5%B0%E5%88%B0%E5%86%85%E9%83%A8%E6%AF%94%E8%BE%83">¶</a></h4><p>回到第四部分的交互页和代码，对照上图的两个测量位置。固定 <code>c=0.5</code>，先在外部的 $q=1.5$ 比较，再改到内部的 $q=0.25$。用测量半径内的质量 $M(r)$ 解释：为什么第一次读数相同，第二次不同？如果只在外部增加测量点，能改变结论吗？阅读原论文上述小节时，还可以留意作者采用了哪些形状或分区模型假设，选出其中一项，想一想去掉它后，哪一步推断会缺少依据。</p>
 <details><summary>参考解释</summary>
 <p>球对称、总质量相同，保证所有外部点都给出 $-\dfrac{GMm}{r^2}$。$q=0.25$ 时，A、B 在测量半径内包含的质量 $M(r)$ 不同，归一化径向力分别为 $-0.25$、$-2$。外部增加再多测量点，也无法区分这两个理想模型。Bennu 的形状不规则，研究者才能利用额外的引力差异；但要进一步解释内部怎样分布，仍需形状和分区模型，不能仅凭一次拟合就认为内部结构已被唯一确定。</p>
 </details>
@@ -8111,7 +8031,7 @@ a.anchor-link {
 <p>扭秤把微弱引力转成可测的微小转角。左图是俯视图：悬丝垂直纸面，蓝色悬杆受到两侧吸引体的引力，绕中点转动；灰色虚线标出原方向，红色角弧标出转角，角度已放大示意。图只说明测量思路，不是下面论文装置的复原；真实装置还要精确控制吸引体形状、间距和其他干扰。</p>
 <p>Lee 等人在 2020 年用扭秤和旋转吸引体，在 $52\,\mu\mathrm m$ 至 $3.0\,\mathrm{mm}$ 的间距内检验牛顿模型，测量结果与模型相符。[3，摘要] 论文还考察一种随距离增大而迅速减弱的额外作用，称为 Yukawa 型附加作用。当模型把额外作用的强度系数设成与牛顿引力相同时，数据给出的 $95\%$ 置信约束是：作用范围小于 $38.6\,\mu\mathrm m$。这限制的是该附加模型的参数，并不意味着所有强度、所有距离上的偏差都已排除。</p>
 <h4 id="%E5%85%88%E6%89%BE%E8%83%BD%E9%80%A0%E6%88%90%E5%81%8F%E5%B7%AE%E7%9A%84%E6%9D%A1%E4%BB%B6%EF%BC%8C%E5%86%8D%E8%AF%BB%E5%AE%9E%E9%AA%8C%E8%8C%83%E5%9B%B4">先找能造成偏差的条件，再读实验范围<a class="anchor-link" href="#%E5%85%88%E6%89%BE%E8%83%BD%E9%80%A0%E6%88%90%E5%81%8F%E5%B7%AE%E7%9A%84%E6%9D%A1%E4%BB%B6%EF%BC%8C%E5%86%8D%E8%AF%BB%E5%AE%9E%E9%AA%8C%E8%8C%83%E5%9B%B4">¶</a></h4><p><img alt="质量模型误差与作用规律偏差需要分别辨认" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/9ec7226a6631a3c272977dab28cdc0cc50767e6f/N6-2/%E5%9B%BE%E7%A4%BA/F6-2m_%E5%81%8F%E5%B7%AE%E6%9D%A5%E6%BA%90.png?v=R5-Reader-20261210"/></p>
-<p>先在第一部分的窄锥式中，把力改成与 $\dfrac{\mathrm dA}{s^{1.8}}$ 成正比，指出哪一步不能继续配平；再保持平方反比，设两端面密度不同，构造另一种非平衡情形。最后读原论文摘要，分别记下最小测试间距和附加作用的范围约束，说明两者为何不同。</p>
+<p>先在第一部分的窄锥式中，把力改成与 $\dfrac{\mathrm dA}{s^{1.8}}$ 成正比，指出哪一步不能继续配平；再保持平方反比，设两端面密度不同，构造另一种非平衡情形。阅读原论文摘要时，可以分别记下最小测试间距和附加作用的范围约束，比较这两个数各自回答了什么问题。</p>
 <details><summary>参考解释</summary>
 <p>面积仍按 $s^2$ 增长，力却只按 $s^{1.8}$ 衰减，两者相除后还留下 $s^{0.2}$，近片与远片便不能配平。即使保持平方反比，两端面密度不同也会造成不平衡。因此，发现合力不为零，还不足以断定引力规律变了。$52\,\mu\mathrm m$ 是实际装置测到的最小间距；$38.6\,\mu\mathrm m$ 则是对某种附加作用范围的统计约束，两者回答的是不同问题。</p>
 </details>

@@ -10,7 +10,7 @@
       "name": "python",
       "version": "3.12.16"
     },
-    "revision": "R5-Reader-20261210",
+    "revision": "R6-Tone-20261210",
     "source_of_truth": "源稿与制作材料/构建配置.json"
   },
   "cells": [
@@ -151,27 +151,9 @@
       "metadata": {}
     },
     {
-      "id": "c22",
-      "cell_type": "markdown",
-      "path": "源稿/22_压力情境.md",
-      "metadata": {}
-    },
-    {
-      "id": "c23",
-      "cell_type": "markdown",
-      "path": "源稿/23_压力计算.md",
-      "metadata": {}
-    },
-    {
-      "id": "c24",
-      "cell_type": "code",
-      "path": "源稿/24_压力实验.py",
-      "metadata": {}
-    },
-    {
       "id": "c25",
       "cell_type": "markdown",
-      "path": "源稿/25_压力解释与回扣.md",
+      "path": "源稿/25_完成情况.md",
       "metadata": {}
     },
     {
