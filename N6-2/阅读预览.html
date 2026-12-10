@@ -7553,7 +7553,8 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-%E7%90%83%E5%A4%96%E5%85%88%E5%90%88%E6%88%90%E4%B8%80%E5%9C%88%E4%B8%8A%E7%9A%84%E5%8A%9B">2. 球外先合成一圈上的力<a class="anchor-link" href="#2.-%E7%90%83%E5%A4%96%E5%85%88%E5%90%88%E6%88%90%E4%B8%80%E5%9C%88%E4%B8%8A%E7%9A%84%E5%8A%9B">¶</a></h2><p>把 $P$ 放到球外，壳内的反向配对就不能照用了。有些方向碰不到壳，穿过球体的射线与球面相交的两端又都在 $P$ 同一侧。牛顿在命题 71 另作几何比较。[1] 下面改用圆环，把三维求和变成沿一根轴的累加。</p>
+<h2 id="2.-%E7%90%83%E5%A4%96%E5%85%88%E5%90%88%E6%88%90%E4%B8%80%E5%9C%88%E4%B8%8A%E7%9A%84%E5%8A%9B">2. 球外先合成一圈上的力<a class="anchor-link" href="#2.-%E7%90%83%E5%A4%96%E5%85%88%E5%90%88%E6%88%90%E4%B8%80%E5%9C%88%E4%B8%8A%E7%9A%84%E5%8A%9B">¶</a></h2><p>前一部分用反向窄锥说明了：<strong>$P$ 在均匀薄球壳内部时，整壳的引力合力为零。现在把 $P$ 移到壳外，计算整张球壳怎样吸引它。</strong></p>
+<p>壳内的反向配对在这里不能照用：有些方向碰不到球壳，穿过球体的射线与球面相交的两端又都在 $P$ 同一侧。牛顿在命题 71 另作几何比较。[1] 下面改用圆环分组：先算一圈的轴向合力，再把所有圈的贡献相加，得到整壳的合力。</p>
 <h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E2%E3%80%80%E6%80%8E%E6%A0%B7%E5%88%86%E7%BB%84%E6%89%8D%E8%83%BD%E5%8F%AA%E5%89%A9%E4%B8%80%E4%B8%AA%E6%96%B9%E5%90%91">🧠 思维实验 <code>6-2-E2</code>　怎样分组才能只剩一个方向<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E2%E3%80%80%E6%80%8E%E6%A0%B7%E5%88%86%E7%BB%84%E6%89%8D%E8%83%BD%E5%8F%AA%E5%89%A9%E4%B8%80%E4%B8%AA%E6%96%B9%E5%90%91">¶</a></h3><p><img alt="球壳半径R与球心到P的距离r" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/e8cdbe77a320217b269da08100cb1ee155602d7d/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png?v=R8-Cone-20261210"/></p>
 <p>让球心到 $P$ 的连线作为轴。你可以沿这根轴切成许多圆环，也可以先在球面上任意选一堆等面积小片。试着构造一对小片，使它们对 $P$ 的横向分力抵消、沿轴分力相加。</p>
 <p>先在纸上画出这两个力，再想怎样把这个配对扩展到一整圈。</p>
@@ -7592,7 +7593,8 @@ a.anchor-link {
 <p>最后代入刚算出的 $\mathrm dm=2\pi R\sigma\,\mathrm dx$ 和 $s^2=R^2+r^2-2rx$，便得到</p>
 <p>$$\mathrm dF_r=2\pi Gm\sigma R\dfrac{x-r}{(R^2+r^2-2rx)^{\frac{3}{2}}}\,\mathrm dx.$$</p>
 <p>这就是<strong>一条窄球面带的径向力</strong>，还不是整壳的合力。$P$ 在壳外时，$x-r&lt;0$，每条带都向内拉；$P$ 在壳内时，$x-r$ 可能为正，也可能为负，同一个公式会保留不同圆环的受力方向。</p>
-<h3 id="%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y1%E3%80%80%E7%90%83%E5%A3%B3%E4%B8%8E%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E4%BC%9A%E7%9B%B8%E5%B7%AE%E5%A4%9A%E5%B0%91">预测题 <code>6-2-Y1</code>　球壳与中心质量会相差多少<a class="anchor-link" href="#%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y1%E3%80%80%E7%90%83%E5%A3%B3%E4%B8%8E%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E4%BC%9A%E7%9B%B8%E5%B7%AE%E5%A4%9A%E5%B0%91">¶</a></h3><p><img alt="球壳半径R与球心到P的距离r" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/e8cdbe77a320217b269da08100cb1ee155602d7d/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png?v=R8-Cone-20261210"/></p>
+<h3 id="%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y1%E3%80%80%E7%90%83%E5%A3%B3%E4%B8%8E%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E4%BC%9A%E7%9B%B8%E5%B7%AE%E5%A4%9A%E5%B0%91">预测题 <code>6-2-Y1</code>　球壳与中心质量会相差多少<a class="anchor-link" href="#%E9%A2%84%E6%B5%8B%E9%A2%98-6-2-Y1%E3%80%80%E7%90%83%E5%A3%B3%E4%B8%8E%E4%B8%AD%E5%BF%83%E8%B4%A8%E9%87%8F%E4%BC%9A%E7%9B%B8%E5%B7%AE%E5%A4%9A%E5%B0%91">¶</a></h3><p>前面得到的还是<strong>一条窄球面带的引力</strong>，整壳的合力尚未算出。把所有圆环的贡献加起来，结果会不会等于球心处同等质量产生的引力？先作预测，随后用圆环求和检验。</p>
+<p><img alt="球壳半径R与球心到P的距离r" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/e8cdbe77a320217b269da08100cb1ee155602d7d/N6-2/%E5%9B%BE%E7%A4%BA/E6-2_%E7%90%83%E5%A4%96%E6%83%85%E5%A2%83.png?v=R8-Cone-20261210"/></p>
 <p>把 $P$ 放在 $r=1.5R$，也就是离球心一个半球壳半径的位置。比较整壳的向内合力与球心处质量为 $M$ 的质点所产生的引力，作出选择。</p>
 <ul>
 <li><strong>A</strong>　球壳更大</li>
@@ -7602,7 +7604,8 @@ a.anchor-link {
 <p><strong>先写下选择和理由。</strong> 然后到交互页提交预测，查看计算结果。</p>
 <p><a href="https://chengqian212.github.io/qidian-ai4m/N6-2/%E4%BA%A4%E4%BA%92/I6-2a_%E7%90%83%E5%A3%B3%E5%9C%86%E7%8E%AF.html">打开球壳圆环交互页</a></p>
 <p>旋转模型，辨认圆环所在平面、$QH$ 和 $QP$；再移动圆环，看投影怎样改变。页面给出当前位置的数值比较，下一部分会证明一般结论。</p>
-<h3 id="%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C1%E3%80%80%E6%8A%8A%E5%90%84%E5%9C%88%E7%9A%84%E5%88%86%E9%87%8F%E7%9B%B8%E5%8A%A0">核心计算 <code>6-2-C1</code>　把各圈的分量相加<a class="anchor-link" href="#%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C1%E3%80%80%E6%8A%8A%E5%90%84%E5%9C%88%E7%9A%84%E5%88%86%E9%87%8F%E7%9B%B8%E5%8A%A0">¶</a></h3><p><img alt="圆环求和中R、r、x的含义" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/e8cdbe77a320217b269da08100cb1ee155602d7d/N6-2/%E5%9B%BE%E7%A4%BA/F6-2o_%E5%BD%92%E4%B8%80%E5%8C%96%E5%87%A0%E4%BD%95%E9%87%8F.png?v=R8-Cone-20261210"/></p>
+<h3 id="%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C1%E3%80%80%E6%8A%8A%E5%90%84%E5%9C%88%E7%9A%84%E5%88%86%E9%87%8F%E7%9B%B8%E5%8A%A0">核心计算 <code>6-2-C1</code>　把各圈的分量相加<a class="anchor-link" href="#%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97-6-2-C1%E3%80%80%E6%8A%8A%E5%90%84%E5%9C%88%E7%9A%84%E5%88%86%E9%87%8F%E7%9B%B8%E5%8A%A0">¶</a></h3><p>刚才提出了整壳与中心质量的比较。现在沿用前面算出的单圈径向力，<strong>把球壳从一端到另一端的所有圆环贡献相加，求出整壳的合力</strong>。代码先用有限条窄带作近似；下一部分再用积分求精确结果。计算前，先对照下图确认各个距离的含义。</p>
+<p><img alt="圆环求和中R、r、x的含义" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/e8cdbe77a320217b269da08100cb1ee155602d7d/N6-2/%E5%9B%BE%E7%A4%BA/F6-2o_%E5%BD%92%E4%B8%80%E5%8C%96%E5%87%A0%E4%BD%95%E9%87%8F.png?v=R8-Cone-20261210"/></p>
 <p>图中两边是<strong>同一个半径为 $R$ 的球壳</strong>，改变的是测量点的位置：<strong>$r=OP$ 表示球心到 $P$ 的距离</strong>。$x$ 是圆环平面与轴的交点 $H$ 的坐标，扫描全部圆环时从 $-R$ 变到 $R$。图中的虚线只连接同一圆环在截面上的两个交点，并不表示质量铺满了圆盘。</p>
 <p>计算时用 $R$ 作长度单位，令 $q=\dfrac{r}{R}$、$u=\dfrac{x}{R}$。左图的 $q=1.5$ 表示 $r=1.5R$，右图的 $q=0.5$ 表示 $r=0.5R$。因此 $r=qR$、$x=uR$、$\mathrm dx=R\,\mathrm du$，圆环扫描范围变为 $-1\le u\le1$。</p>
 <p>将这些关系与 $\sigma=\dfrac{M}{4\pi R^2}$ 代入窄带径向力公式，再用 $\dfrac{GMm}{R^2}$ 作力的单位，就有</p>
@@ -7689,7 +7692,8 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-%E7%A7%AF%E5%88%86%E6%80%8E%E6%A0%B7%E7%BB%99%E5%87%BA%E7%B2%BE%E7%A1%AE%E7%BB%93%E6%9E%9C">3. 积分怎样给出精确结果<a class="anchor-link" href="#3.-%E7%A7%AF%E5%88%86%E6%80%8E%E6%A0%B7%E7%BB%99%E5%87%BA%E7%B2%BE%E7%A1%AE%E7%BB%93%E6%9E%9C">¶</a></h2><p>圆环和提供了一个可计算的办法。牛顿的球外结论适用于任意球外位置，无须离球壳很远。有限次计算不能覆盖所有位置，还需要用积分说明。</p>
+<h2 id="3.-%E7%A7%AF%E5%88%86%E6%80%8E%E6%A0%B7%E7%BB%99%E5%87%BA%E7%B2%BE%E7%A1%AE%E7%BB%93%E6%9E%9C">3. 积分怎样给出精确结果<a class="anchor-link" href="#3.-%E7%A7%AF%E5%88%86%E6%80%8E%E6%A0%B7%E7%BB%99%E5%87%BA%E7%B2%BE%E7%A1%AE%E7%BB%93%E6%9E%9C">¶</a></h2><p>前一部分先算一圈的引力，再用代码把许多圈的贡献相加。在选定的壳外位置，数值结果接近球心处同等质量产生的引力；在壳内，结果接近零。<strong>这些计算支持了猜想，但有限个圆环、几个测量位置，还不能给出一般证明。</strong></p>
+<p>这一部分把圆环不断分细，用积分求出整壳合力，说明壳外等效为什么对任意壳外位置都成立，也核对壳内合力确实为零。要把积分算出来，先把圆环的位置坐标 $x$ 换成它到 $P$ 的距离 $s$；下面从确定这个距离的变化范围开始。</p>
 <h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E3%E3%80%80%E6%94%B9%E7%94%A8%E8%B7%9D%E7%A6%BB%E6%A0%87%E8%AE%B0%E5%9C%86%E7%8E%AF">🧠 思维实验 <code>6-2-E3</code>　改用距离标记圆环<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E3%E3%80%80%E6%94%B9%E7%94%A8%E8%B7%9D%E7%A6%BB%E6%A0%87%E8%AE%B0%E5%9C%86%E7%8E%AF">¶</a></h3><p><img alt="P在壳内外时的最近和最远距离" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/e8cdbe77a320217b269da08100cb1ee155602d7d/N6-2/%E5%9B%BE%E7%A4%BA/F6-2j_%E5%86%85%E5%A4%96%E8%B7%9D%E7%A6%BB.png?v=R8-Cone-20261210"/></p>
 <p>设 $P$ 到球心的距离为 $r$。圆环从球的最远端移到最近端时，它到 $P$ 的距离 $s$ 怎样变？先分别为 $r&gt;R$ 与 $0&lt;r&lt;R$ 写出最大、最小距离。</p>
 <p>再想一想：“最小距离总是 $r-R$”这句话，能同时用于球壳内部与外部吗？</p>
@@ -7793,7 +7797,8 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-%E4%BB%8E%E8%96%84%E7%90%83%E5%A3%B3%E5%8F%A0%E5%9B%9E%E4%B8%80%E9%A2%97%E7%90%83">4. 从薄球壳叠回一颗球<a class="anchor-link" href="#4.-%E4%BB%8E%E8%96%84%E7%90%83%E5%A3%B3%E5%8F%A0%E5%9B%9E%E4%B8%80%E9%A2%97%E7%90%83">¶</a></h2><p>地球有内部岩层。只算最外面的一张薄壳，尚未回答开头的问题。把球体分成同心薄层后，每一层都能使用刚证明的球壳结果，但要先辨认测量点在这一层的里面还是外面。</p>
+<h2 id="4.-%E4%BB%8E%E8%96%84%E7%90%83%E5%A3%B3%E5%8F%A0%E5%9B%9E%E4%B8%80%E9%A2%97%E7%90%83">4. 从薄球壳叠回一颗球<a class="anchor-link" href="#4.-%E4%BB%8E%E8%96%84%E7%90%83%E5%A3%B3%E5%8F%A0%E5%9B%9E%E4%B8%80%E9%A2%97%E7%90%83">¶</a></h2><p>前面已经得到一层均匀薄球壳的两个结论：<strong>壳内合力为零，壳外引力等效于把这一层的质量集中在球心。现在把一层层球壳叠起来，计算整颗实心球的引力，回答开头的地球问题。</strong></p>
+<p>把球体分成同心薄层后，每层都能使用上述结论。关键是对同一个 $P$ 逐层判断：这一层包住 $P$，还是位于 $P$ 到球心的距离以内？据此算出各层的贡献，再把它们相加。下面先比较空心薄壳与实心球，看看质量填入内部后会有什么变化。</p>
 <h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E4%E3%80%80%E7%A9%BA%E5%BF%83%E4%B8%8E%E5%AE%9E%E5%BF%83%E4%BC%9A%E4%B8%80%E6%A0%B7%E5%90%97">🧠 思维实验 <code>6-2-E4</code>　空心与实心会一样吗<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E4%E3%80%80%E7%A9%BA%E5%BF%83%E4%B8%8E%E5%AE%9E%E5%BF%83%E4%BC%9A%E4%B8%80%E6%A0%B7%E5%90%97">¶</a></h3><p><img alt="P以内和包住P的两类球层" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/e8cdbe77a320217b269da08100cb1ee155602d7d/N6-2/%E5%9B%BE%E7%A4%BA/%E7%90%83%E4%BD%93.png?v=R8-Cone-20261210"/></p>
 <p>上图只画了实心球的分层。现在拿它与一个空心薄球壳比较：两者半径和总质量相同，前者均匀填满内部，后者的质量全在薄球面上。把测试质点放在距中心 $\dfrac{R}{2}$ 的位置。两者都会平衡吗？还是其中一个仍会受到指向球心的合力？</p>
 <p>试着把实心球画成几层，指出哪些层包住质点，哪些层位于质点半径以内。</p>
@@ -7883,7 +7888,9 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-%E6%8A%8A%E8%B4%A8%E7%82%B9%E4%B8%BE%E9%AB%98%EF%BC%8C%E6%80%8E%E6%A0%B7%E8%AE%A1%E7%AE%97%E5%8F%98%E5%8A%9B%E7%9A%84%E5%8A%9F">5. 把质点举高，怎样计算变力的功<a class="anchor-link" href="#5.-%E6%8A%8A%E8%B4%A8%E7%82%B9%E4%B8%BE%E9%AB%98%EF%BC%8C%E6%80%8E%E6%A0%B7%E8%AE%A1%E7%AE%97%E5%8F%98%E5%8A%9B%E7%9A%84%E5%8A%9F">¶</a></h2><p>前面固定 $P$，累加各处质量产生的力。现在让物体沿径向向外移动，改为累加沿途每一小段的功。把起点、终点到球心的距离分别写成 $aR$、$bR$，其中 $1&lt;a&lt;b$；这里 $a,b$ 表示距离是球半径的多少倍。缓慢搬运，忽略动能变化及其他作用，所需向外的拉力就与当地引力等大反向。越搬越远，这个拉力会越来越小。</p>
+<h2 id="5.-%E6%8A%8A%E8%B4%A8%E7%82%B9%E4%B8%BE%E9%AB%98%EF%BC%8C%E6%80%8E%E6%A0%B7%E8%AE%A1%E7%AE%97%E5%8F%98%E5%8A%9B%E7%9A%84%E5%8A%9F">5. 把质点举高，怎样计算变力的功<a class="anchor-link" href="#5.-%E6%8A%8A%E8%B4%A8%E7%82%B9%E4%B8%BE%E9%AB%98%EF%BC%8C%E6%80%8E%E6%A0%B7%E8%AE%A1%E7%AE%97%E5%8F%98%E5%8A%9B%E7%9A%84%E5%8A%9F">¶</a></h2><p>前一部分算出了实心球的引力，并说明在球外可以把总质量集中到球心来计算。<strong>现在引力已经知道了，接着要问：把物体从一个高度缓慢搬到更高处，外力需要做多少功？</strong></p>
+<p>物体沿径向向外移动时，引力随距离变化，所需的拉力也会改变。因此要把路程分成小段，逐段计算“拉力乘位移”，再把各段的功相加。前面累加的是各层质量产生的力，这里累加的是沿途各段的功。</p>
+<p>把起点、终点到球心的距离分别写成 $aR$、$bR$，其中 $1&lt;a&lt;b$；这里 $a,b$ 表示距离是球半径的多少倍。缓慢搬运，忽略动能变化及其他作用，所需向外的拉力就与当地引力等大反向。越搬越远，这个拉力会越来越小。</p>
 <h3 id="%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E5%E3%80%80%E7%94%A8%E5%93%AA%E4%B8%80%E5%A4%84%E7%9A%84%E5%8A%9B%E4%B9%98%E5%85%A8%E7%A8%8B">🧠 思维实验 <code>6-2-E5</code>　用哪一处的力乘全程<a class="anchor-link" href="#%F0%9F%A7%A0-%E6%80%9D%E7%BB%B4%E5%AE%9E%E9%AA%8C-6-2-E5%E3%80%80%E7%94%A8%E5%93%AA%E4%B8%80%E5%A4%84%E7%9A%84%E5%8A%9B%E4%B9%98%E5%85%A8%E7%A8%8B">¶</a></h3><p><img alt="向外搬运物体时的拉力与引力" src="https://raw.githubusercontent.com/chengqian212/qidian-ai4m/e8cdbe77a320217b269da08100cb1ee155602d7d/N6-2/%E5%9B%BE%E7%A4%BA/%E5%81%9A%E5%8A%9F.png?v=R8-Cone-20261210"/></p>
 <p>一位同学用起点的力乘全程，另一位用终点的力乘全程。这两种估计分别会偏大还是偏小？如果把路程分成几段，每段选一个力值来算，能不能得到更接近真实功的结果？</p>
 <p>✍️ 先写下估计和分段办法，再用代码检验。</p>
@@ -8029,7 +8036,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="frontier-cards"></a></p>
-<h2 id="%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1">前沿问题卡<a class="anchor-link" href="#%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1">¶</a></h2><p>沿着前面的计算，还可以继续追问：外部引力能告诉我们多少内部信息？平方反比怎样接受实验检验？缺少球对称时，还能把质量合到中心吗？下面先用本节的例子作比较，再联系原论文中的研究。</p>
+<h2 id="%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1">前沿问题卡<a class="anchor-link" href="#%E5%89%8D%E6%B2%BF%E9%97%AE%E9%A2%98%E5%8D%A1">¶</a></h2><p>到这里，我们已从球壳算到实心球，并用随距离变化的引力计算了搬运功。前面的结论依赖球对称和平方反比规律，也显示出一个限制：总质量相同的球对称模型，内部不同，外部引力却可能完全一样。</p>
+<p>下面从这些条件和限制继续追问：外部引力能告诉我们多少内部信息？平方反比怎样接受实验检验？缺少球对称时，还能把质量合到中心吗？每张卡先用本节的例子作比较，再联系原论文中的研究。</p>
 </div>
 </div>
 </div>
