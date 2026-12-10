@@ -189,7 +189,7 @@ for ax,rad,head in zip(axs,[.86,.32,1],['外侧层 a > r','内侧层 a < r','合
   dot(ax,(0,0),'',color=TEAL);arrow(ax,(.55,0),(.09,0),TEAL,2.6);text(ax,0,-1.35,'等效到 O，再累加质量',TEAL,14,ha='center')
  else:
   circ(ax,.55,TEAL,fill=True,alpha=.15);arrow(ax,(.55,0),(.1,0),TEAL,2.7);text(ax,0,-1.35,r'$F_r=-\frac{GmM(r)}{r^2}$',INK,14,ha='center')
-note(fig,'只有测量半径以内的质量 M(r) 参与合力；这不是把整个实心球内部都当成零引力。')
+note(fig,'包住 P 的外层球壳合力为零；测量半径以内的各层合力相加，得到实心球在 P 处的引力。')
 save(fig,'F6-2k_薄层合成','result','外层零作用加内层中心质量等效得到M(r)')
 
 fig,axs=canvas('球外的 P，在每一层薄壳之外',2)
@@ -241,7 +241,7 @@ ax=axs[1];ax.set(xlim=(0,1),ylim=(0,1));ax.set_aspect('auto');title(ax,'模型�
 for yy,label in [(.80,'设定质量形状与作用规律'),(.49,'预测可测信号'),(.18,'与实际观测比较')]:
  ax.add_patch(Rectangle((.03,yy-.09),.94,.18,facecolor=PALE,edgecolor=BLUE,lw=1.3));text(ax,.5,yy,label,INK,15,ha='center',transform=ax.transAxes)
 for yy in [.68,.37]:arrow(ax,(.5,yy),(.5,yy-.08),GOLD,1.7)
-note(fig,'通用原理示意，并非 Lee 等装置复原；其研究使用旋转吸引体，装置与尺度详见论文 [3]。')
+note(fig,'悬丝的扭转提供回复力矩，平衡时的转角用于推算引力矩。')
 save(fig,'检验','question','用通用扭秤原理说明引力到转动的观测链，不冒充论文装置')
 
 fig,axs=canvas('残差来自规律，还是来自质量分布？',2)
@@ -273,7 +273,6 @@ for ax,upper,lower in zip(axs,['壳内窄锥配对\nNewton，命题70','壳外�
  for y,txt in [(.72,upper),(.22,lower)]:
   ax.add_patch(Rectangle((.02,y-.17),.96,.34,facecolor=PALE,edgecolor=BLUE,lw=1.4));text(ax,.5,y,txt,INK,14,ha='center')
  arrow(ax,(.5,.54),(.5,.41),GOLD,1.8)
-note(fig,'箭头表示本节的问题联系，不表示历史传承或直接因果。正式文献与链接见正文参考文献。')
 save(fig,'谱系','genealogy','教学联系不暗示历史因果；三个追问按对应前提对齐')
 
 from R7_重点图 import draw_focus_figures
