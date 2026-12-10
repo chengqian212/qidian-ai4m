@@ -76,3 +76,37 @@ input[type=range]{appearance:none;width:100%;height:4px;background:#515963;borde
 #labelP{color:#ffb29b;border-color:#dd8a71;background:#59362eee}
 .cone-distance-label{color:#eee1bd;background:#18212bf2}
 .cone-angle-label{color:var(--red);background:#18212bf2}
+
+/* The canvas fills the former instruction footer; controls float over the stage. */
+#viewport{top:48px;bottom:8px}
+.scene-card>.view-tools{position:absolute;top:7px;right:8px;z-index:6;gap:4px;max-width:calc(100% - 16px);justify-content:flex-end}
+.scene-card>.view-tools button{font-size:12px;padding:4px 7px;background:#151e2be0;backdrop-filter:blur(8px)}
+.scene-navigation{top:8px;left:8px}
+.scene-legend{bottom:12px;left:12px;gap:9px;font-size:11px}
+.scene-badge{top:auto;bottom:10px;right:12px;font-size:11px}
+/* Short platform resource frames keep the entire sphere in view. */
+@media(max-width:900px) and (max-height:700px){
+ :root{--header:82px}
+ html,body{height:100%;overflow:hidden}
+ .topbar{height:var(--header);padding:7px 12px;gap:4px 10px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto}
+ .topbar h1{font-size:18px;line-height:1.35}
+ .shared-core{display:none}
+ .shared-position{grid-row:2;grid-template-columns:150px minmax(0,1fr);gap:10px}
+ .shared-position label{font-size:12px}
+ .shared-position output{font-size:17px}
+ .header-actions button{font-size:12px;padding:4px 7px}
+ .workspace{height:calc(100dvh - var(--header));min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:8px;gap:7px}
+ .scene-tabs{gap:5px}
+ .scene-tabs .module-heading{display:none}
+ .scene-tabs button{min-height:38px;padding:6px 4px}
+ .scene-tabs strong{font-size:13px}
+ .scene-tabs small{display:none}
+ .content-area,.scene-card{min-height:0;height:100%}
+ #viewport{top:44px;bottom:8px}
+ .side-panel{max-height:calc(100dvh - 92px)}
+}
+
+/* Give native HTML resource auto-sizing a stable minimum scene height. */
+html,body{min-height:520px}
+.workspace{height:calc(max(100dvh,520px) - var(--header))}
+@media(max-width:900px) and (max-height:700px){.workspace{height:calc(max(100dvh,520px) - var(--header))}}

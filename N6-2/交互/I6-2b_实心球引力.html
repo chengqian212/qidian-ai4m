@@ -80,6 +80,40 @@ input[type=range]{appearance:none;width:100%;height:4px;background:#515963;borde
 .cone-distance-label{color:#eee1bd;background:#18212bf2}
 .cone-angle-label{color:var(--red);background:#18212bf2}
 
+/* The canvas fills the former instruction footer; controls float over the stage. */
+#viewport{top:48px;bottom:8px}
+.scene-card>.view-tools{position:absolute;top:7px;right:8px;z-index:6;gap:4px;max-width:calc(100% - 16px);justify-content:flex-end}
+.scene-card>.view-tools button{font-size:12px;padding:4px 7px;background:#151e2be0;backdrop-filter:blur(8px)}
+.scene-navigation{top:8px;left:8px}
+.scene-legend{bottom:12px;left:12px;gap:9px;font-size:11px}
+.scene-badge{top:auto;bottom:10px;right:12px;font-size:11px}
+/* Short platform resource frames keep the entire sphere in view. */
+@media(max-width:900px) and (max-height:700px){
+ :root{--header:82px}
+ html,body{height:100%;overflow:hidden}
+ .topbar{height:var(--header);padding:7px 12px;gap:4px 10px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto}
+ .topbar h1{font-size:18px;line-height:1.35}
+ .shared-core{display:none}
+ .shared-position{grid-row:2;grid-template-columns:150px minmax(0,1fr);gap:10px}
+ .shared-position label{font-size:12px}
+ .shared-position output{font-size:17px}
+ .header-actions button{font-size:12px;padding:4px 7px}
+ .workspace{height:calc(100dvh - var(--header));min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:8px;gap:7px}
+ .scene-tabs{gap:5px}
+ .scene-tabs .module-heading{display:none}
+ .scene-tabs button{min-height:38px;padding:6px 4px}
+ .scene-tabs strong{font-size:13px}
+ .scene-tabs small{display:none}
+ .content-area,.scene-card{min-height:0;height:100%}
+ #viewport{top:44px;bottom:8px}
+ .side-panel{max-height:calc(100dvh - 92px)}
+}
+
+/* Give native HTML resource auto-sizing a stable minimum scene height. */
+html,body{min-height:520px}
+.workspace{height:calc(max(100dvh,520px) - var(--header))}
+@media(max-width:900px) and (max-height:700px){.workspace{height:calc(max(100dvh,520px) - var(--header))}}
+
 </style></head><body>
 <header class="topbar"><h1>一颗球的引力，怎样算？</h1><div class="shared-core"><div class="core-formula">\(\rho=\dfrac{3M}{4\pi R^3}\)</div><span class="core-note">均匀实心球 · 薄壳配对与引力合成</span></div><div class="shared-position"><label for="position">P 的位置 <span>\(\dfrac{r}{R}\)</span><output id="positionValue">0.50</output></label><input aria-label="P 到球心的距离与总半径之比" id="position" max="0.8" min="0.2" step="0.01" type="range" value="0.5"/></div><div class="header-actions"><button aria-controls="sidePanel" aria-expanded="false" id="explainToggle">面板</button><button id="fullscreen">全屏</button></div></header>
 <main class="workspace"><nav aria-label="观察模式" class="scene-tabs"><div class="module-heading"><span id="moduleKicker">整体展示</span><h2 id="moduleTitle">实心球的内外分区</h2><p id="moduleDescription"></p></div><button aria-pressed="true" class="active" data-view="whole" id="returnWhole"><span class="mode-number">01</span><strong>整体展示</strong><small>以 P 的位置分区</small></button><button aria-pressed="false" data-view="outer"><span class="mode-number">02</span><strong>壳内 · 窄锥配对</strong><small>包住 P 的外侧薄壳</small></button><button aria-pressed="false" data-view="inner"><span class="mode-number">03</span><strong>壳外 · 圆环累加</strong><small>位于 P 以内的薄壳</small></button></nav>
@@ -93,7 +127,7 @@ input[type=range]{appearance:none;width:100%;height:4px;background:#515963;borde
 <button class="model-tag result-tag" id="zeroTag"><small>所有外侧球壳相加</small><div>\(g_{\text{外侧}}=0\)</div><small>由反向窄锥配对得到</small></button>
 <span class="scene-label aggregate-label" hidden="" id="aggregateIn">向内各圈合计</span><span class="scene-label aggregate-label red" hidden="" id="aggregateOut">向外各圈合计</span><button aria-label="拖动 P 改变 OP 距离" class="scene-label red" id="labelP" title="沿 OP 拖动 P">P</button><span class="scene-label" id="labelO">O</span><span class="scene-label gold" id="labelBoundary">s = r</span><button aria-label="拖动窄锥方向点" class="drag-handle cone-handle" hidden="" id="coneHandle" title="在球面拖动，改变配对方向">↗</button><span class="scene-label cone-end-label" hidden="" id="coneLabelA"></span><span class="scene-label cone-end-label far" hidden="" id="coneLabelB"></span><span class="scene-label cone-balance" hidden="" id="coneBalance"></span><span class="scene-label cone-distance-label" hidden="" id="coneDistanceA"></span><span class="scene-label cone-distance-label" hidden="" id="coneDistanceB"></span><span class="scene-label cone-angle-label" hidden="" id="coneAlphaA"></span><span class="scene-label cone-angle-label" hidden="" id="coneAlphaB"></span></div>
 <div class="scene-navigation"><button hidden="" id="backStep">← 上一步</button></div><div class="scene-badge" id="sceneBadge">整体 · 以 r 为界</div><div class="scene-legend"><span><i class="inner-dot"></i>内侧</span><span><i class="outer-dot"></i>外侧</span><span><i class="gold-dot"></i><span id="goldLegend">分界面</span></span><span><i class="red-dot"></i>P</span></div>
-<div class="scene-bottom" id="sceneBottom"><div aria-label="视角与模型显示" class="view-tools"><button aria-pressed="true" data-camera="perspective">透视</button><button aria-pressed="false" data-camera="top">俯视</button><button aria-pressed="false" data-camera="side">侧视</button><button id="resetCamera">重置</button><button aria-pressed="true" id="cut">剖面</button><button aria-label="自动旋转" aria-pressed="true" id="orbit">暂停自转</button></div><div class="hover-hint" id="hoverHint"><strong>点击内侧或外侧，进入对应分析</strong><span>空白处拖动旋转 · 滚轮缩放 · 拖动 P 改变分界</span></div><div class="motion-status" id="motionStatus" role="status">慢速自转</div></div>
+<div aria-label="视角与模型显示" class="view-tools"><button aria-pressed="true" data-camera="perspective">透视</button><button aria-pressed="false" data-camera="top">俯视</button><button aria-pressed="false" data-camera="side">侧视</button><button id="resetCamera">重置</button><button aria-pressed="true" id="cut">剖面</button><button aria-label="自动旋转" aria-pressed="true" id="orbit">暂停自转</button></div>
 </section></section>
 <aside aria-label="公式、读数与操作参数" class="side-panel" id="sidePanel"><div class="mobile-panel-heading"><strong>公式与操作</strong><button aria-label="关闭面板" id="closeExplain">关闭 ×</button></div><section aria-label="当前公式与读数" class="live-proof" id="liveProof"><div class="panel-caption">公式与读数</div><div class="proof-readout" id="proofReadout"></div>
 <article data-proof="whole"><div class="lesson-kicker">从一个问题开始</div><h3>各处离你有近有远，整颗球怎样拉你？</h3><p>先把球分成许多同心薄壳。对同一个 P，有些薄壳包住它，有些位于它以内。</p><ol class="lesson-route"><li><span>01</span><div>壳内：用窄锥配对<small>近处与远处，怎样互相补偿？</small></div></li><li><span>02</span><div>壳外：用圆环累加<small>哪些分力抵消，哪些需要相加？</small></div></li><li><span>03</span><div>把薄壳叠回一颗球<small>用前两步回答整体引力问题。</small></div></li></ol><button class="primary-action" id="startExplore">先研究包住 P 的一层薄壳 →</button><div hidden="" id="wholeResult"><div class="proof-math">\[g(r)=\frac{GM}{R^3}r\]</div><p>外侧各层不贡献合力，内侧质量等效到球心。方向指向 O。</p></div><details class="proof-detail"><summary>模型与符号</summary><p>这是密度均匀的理想实心球。R、M 是原球半径与总质量，r=OP。P 只是测量位置，可直接拖动。所有力箭头表示每单位质量受到的引力。</p></details></article>
@@ -193,7 +227,7 @@ let renderer,scene,camera,root,innerVolume,outerVolume,outerCap,innerGuides,oute
 let cameraGoal,lookGoal,lookCurrent,cameraReady=false,pendingUpdate=false,currentForcePair=0,forceKind='sample';
 let resumeAt=0,modelHover=false,readingHover=false;
 function pauseMotion(){resumeAt=performance.now()+2000;}
-let yaw=.34,pitch=.23,zoom=1,drag=null,raf,last=0,geometryKey='',mathKey='',diagramKey='',observer,bottomObserver;
+let yaw=.34,pitch=.23,zoom=1,drag=null,raf,last=0,geometryKey='',mathKey='',diagramKey='',observer;
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),clippingUniform={value:1};
 const vec=(x,y,z)=>new THREE.Vector3(x,y,z);
 function ringPoints(u,r=1,offset=0){const rr=Math.sqrt(Math.max(0,r*r-u*u));return Array.from({length:193},(_,i)=>{const t=i*TAU/192;return vec(u+offset,rr*Math.cos(t),rr*Math.sin(t))})}
@@ -233,16 +267,15 @@ function init(){
  netArrow=new THREE.ArrowHelper(vec(-1,0,0),vec(.5,0,0),.35,red,.08,.035);root.add(netArrow);
  forceRoot=new THREE.Group();arrows=new THREE.Group();guide=new THREE.Group();forceRoot.add(arrows,guide);root.add(forceRoot);
  const positions=[];let seed=633;for(let i=0;i<260;i++){seed=seed*16807%2147483647;const x=(seed/2147483647-.5)*20;seed=seed*16807%2147483647;const y=(seed/2147483647-.5)*14;seed=seed*16807%2147483647;positions.push(x,y,-4-seed/2147483647*10)}const stars=new THREE.BufferGeometry();stars.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));scene.add(new THREE.Points(stars,new THREE.PointsMaterial({color:0x7897a9,size:.009,transparent:true,opacity:.08,depthWrite:false})));
- observer=new ResizeObserver(resize);observer.observe($('viewport'));bottomObserver=new ResizeObserver(syncSceneInsets);bottomObserver.observe($('sceneBottom'));syncSceneInsets();setupPointer();update();resize();raf=requestAnimationFrame(frame);
+ observer=new ResizeObserver(resize);observer.observe($('viewport'));setupPointer();update();resize();raf=requestAnimationFrame(frame);
 }
-function syncSceneInsets(){const height=$('sceneBottom').getBoundingClientRect().height;$('viewport').style.bottom=(height+26)+'px';document.querySelector('.scene-legend').style.bottom=(height+30)+'px';}
 function resize(){const box=$('viewport').getBoundingClientRect();if(!box.width||!box.height)return;renderer.setSize(box.width,box.height,false);camera.aspect=box.width/box.height;camera.updateProjectionMatrix();updateCamera()}
 function updateCamera(immediate=false){
  if(drag&&drag.mode!=='orbit')return;
  const close=state.view!=='whole'&&state.stage>=2,center=close&&state.r>state.a?(state.r-state.a)/2:0;
  const extent=close?Math.max(state.a+Math.abs(center),state.r-center+.06):1.04;
  const halfV=THREE.MathUtils.degToRad(camera.fov/2),halfH=Math.atan(Math.tan(halfV)*camera.aspect);
- const distance=extent/Math.sin(Math.min(halfV,halfH))*1.22*zoom;
+ const distance=extent/Math.sin(Math.min(halfV,halfH))*1.10*zoom;
  cameraGoal.set(center+Math.sin(yaw)*Math.cos(pitch)*distance,Math.sin(pitch)*distance,Math.cos(yaw)*Math.cos(pitch)*distance);lookGoal.set(center,0,0);
  if(immediate||!cameraReady){camera.position.copy(cameraGoal);lookCurrent.copy(lookGoal);camera.lookAt(lookCurrent);cameraReady=true;}
 }
@@ -382,11 +415,6 @@ function forceDiagram(aggregate=false){
  return '<svg viewBox="0 0 320 170" role="img" aria-label="横向分量抵消，轴向分量相加">'+defs+'<text x="12" y="19" fill="#a4bccb" font-size="12">取一对相对面片，分解它们的引力</text><path d="M260 83L180 38M260 83L180 128" fill="none" stroke="#f9cd7c" stroke-width="2" marker-end="url(#forceHead)"/><g class="transverse" stroke="#bca1ff" stroke-width="2" fill="none"><path d="M260 83V38M260 83V128" marker-end="url(#forceHead)"/><path d="M180 38H260M180 128H260" stroke-dasharray="3 4"/></g><path d="M260 83H180" stroke="#70e8e3" stroke-width="3" marker-end="url(#forceHead)"/><path class="residual" d="M260 83H100" stroke="#70e8e3" stroke-width="4" marker-end="url(#forceHead)"/><circle cx="260" cy="83" r="4" fill="#ff897b"/><text x="271" y="88" fill="#ff897b" font-size="14">P</text><text x="15" y="157" fill="#70e8e3" font-size="14">横向相消，留下朝向球壳的轴向分量</text></svg>';
 }
 
-function updateHint(){
- const outer=state.view==='outer';
- $('hoverHint').querySelector('strong').textContent=state.view==='whole'?'先把一颗球，拆成许多同心薄壳':state.stage===1?'移动鼠标预览薄壳，点击选定':state.stage===2?(outer?'在球面上移动鼠标，选择一对反向窄锥':'在球面上移动鼠标，点击选定圆环'):outer?'拖动金色方向点，换一对面片观察':'拖动圆环，观察分力变化';
- $('hoverHint').querySelector('span').textContent='空白处拖动旋转 · 滚轮缩放 · 拖动 P 改变位置';
-}
 function typesetDynamic(key,formula){if(key===mathKey)return;mathKey=key;const target=$('relationFormula');if(window.MathJax?.typesetClear)window.MathJax.typesetClear([target]);target.textContent=formula;if(window.MathJax?.startup?.promise)window.MathJax.startup.promise.then(()=>window.MathJax.typesetPromise([target])).catch(console.error);}
 function updateReading(){
  const whole=state.view==='whole',outer=state.view==='outer',st=state.stage;
@@ -418,7 +446,6 @@ function updateReading(){
  if(!whole){$('stageTitle').textContent=$('moduleTitle').textContent;$('stageCopy').textContent=$('moduleDescription').textContent;$('analysisContext').textContent=(outer?'a > r，P 在壳内。':'a < r，P 在壳外。')+'a = '+state.a.toFixed(3)+'R。';}
  typesetDynamic(state.view+'|'+st,outer?String.raw`\[\frac{\mathrm dA_1}{s_1^2}=\frac{\mathrm dA_2}{s_2^2}\]`:String.raw`\[\ell^2=a^2+r^2-2rx\]`);
  $('bottomConclusion').textContent=whole?'地球的引力为什么能算在球心？先拆成同心薄壳。':outer?'所有方向都能成对抵消，整层及全部外侧球壳的合力为零。':'内侧薄壳等效到球心，累加其质量，得到实心球内部的引力。';
- updateHint();
 }
 function fitViewport(){resize();}
 
@@ -431,8 +458,6 @@ function frame(ms){
  if(!document.hidden){
   const moving=state.orbit&&!drag&&!modelHover&&!readingHover&&ms>=resumeAt;
   if(moving){yaw+=dt*.04;updateCamera();}
-  const status=state.orbit?(moving?'慢速自转 · 0.04 rad/s':modelHover||readingHover?'读取中 · 自转暂缓':'操作后 2 秒恢复自转'):'自转已暂停';
-  if($('motionStatus').textContent!==status)$('motionStatus').textContent=status;
   if(!drag){const blend=reduced?1:1-Math.exp(-dt*7);camera.position.lerp(cameraGoal,blend);lookCurrent.lerp(lookGoal,blend);camera.lookAt(lookCurrent);}
   renderer.render(scene,camera);placeLabel('labelP',vec(state.r,0,0));placeLabel('labelO',vec(0,0,0));
   const detailed=state.view!=='whole'&&state.stage>=2;placeLabel('labelBoundary',vec(0,detailed?state.a:state.r,0),detailed?'a':'分界 r');placeAnnotations();
@@ -568,7 +593,7 @@ for(const element of document.querySelectorAll('.model-tag,.side-panel,.drag-han
 for(const element of document.querySelectorAll('button,input,summary')){element.addEventListener('pointerdown',pauseMotion);element.addEventListener('keydown',pauseMotion);}
 document.addEventListener('keydown',event=>{if(event.key==='Escape')showDrawer(false)});
 window.addEventListener('resize',fitViewport);
-document.addEventListener('visibilitychange',()=>last=0);window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);observer?.disconnect();bottomObserver?.disconnect();scene?.traverse(o=>{o.geometry?.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}});renderer?.dispose()},{once:true});
+document.addEventListener('visibilitychange',()=>last=0);window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);observer?.disconnect();scene?.traverse(o=>{o.geometry?.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}});renderer?.dispose()},{once:true});
 try{init()}catch(error){$('error').hidden=false;$('error').textContent='三维画面未能启动。'+error.message;console.error(error)}
 })();
 
