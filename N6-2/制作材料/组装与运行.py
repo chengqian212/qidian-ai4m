@@ -75,7 +75,7 @@ mathjax = r'''<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],
 html=re.sub(r'<!-- Load mathjax -->.*?<!-- End of mathjax configuration -->',lambda m:mathjax,html,flags=re.S)
 html=re.sub(r'<script[^>]*src="https://[^\"]*require[^\"]*"[^>]*></script>','',html)
 html=re.sub(r'<script type="module">.*?</script>','',html,flags=re.S)
-# 阅读预览也用原生折叠收起准备格源码，六个实验的源码仍正常展开。
+# 阅读预览也用原生折叠收起准备格源码，正文实验的源码仍正常展开。
 soup=BeautifulSoup(html,'html.parser')
 # nbconvert会将中文路径编码；预览从notebook/移至单元根目录，须同时处理编码后的路径。
 for tag in soup.find_all(True):

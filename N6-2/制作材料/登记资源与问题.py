@@ -49,21 +49,26 @@ for path,cids in sorted(uses.items()):
    r['path']+='?v='+quote(publication['asset_version'],safe='');r['url']=r['path']
  if kind=='image':r['title']=json.loads((ROOT/'制作材料/图片标题.json').read_text(encoding='utf-8'))[f.name]
  resources.append(r)
-old['version']='R4-20261210';old['requirements']['html_count']=3;old['resources']=resources
+old['version']='R17-Concise-20261211';old['resources']=resources
+old['requirements']={'body_experiments':1,'html_count':1,'video_count':0,'frontier_cards':1,'user_override':'用户批准三部分精简课：保留一个圆环求和实验和一张研究卡，额外交互与视频移至配套素材。'}
+old['components']={'opening':['c00','c00a','c00b'],'story':['c02','c06','c14'],'thought_experiment':['c02','c14'],'prediction':['c07'],'core_calculation':['c07','c08'],'loophole':['c03','c07'],'modern_comparison':['c11','c15','c17'],'explanation':['c05','c09','c17'],'frontier_cards':['c28']}
+old['learning_design']={'experiments':[{'id':'6-2-L2','task_cells':['c06','c07'],'code_cells':['c08']}],'steps':[{'id':'S1','title':'壳内窄锥配对','cell_ids':['c02','c03','c05'],'experiment_ids':[]},{'id':'S2','title':'壳外圆环求和与积分','cell_ids':['c06','c07','c08','c09','c10','c11'],'experiment_ids':['6-2-L2']},{'id':'S3','title':'同心薄壳叠成实心球','cell_ids':['c14','c15','c17'],'experiment_ids':[]}]}
+assert all(cid in cells for group in old['components'].values() for cid in group)
+assert all(cid in cells for step in old['learning_design']['steps'] for cid in step['cell_ids'])
 old.pop('publication',None);old['reference_mode']='local'
 if github:
  old['publication']=publication;old['reference_mode']='github';old['version']=publication['version']
 manifest_path.write_text(json.dumps(old,ensure_ascii=False,indent=2),encoding='utf-8')
 problem_path=ROOT/'问题轨道/problems.json'
 problems=json.loads(problem_path.read_text(encoding='utf-8'))
-for p in problems:p['来源与更新时间']='源稿/31_文献.md；课堂推演自编；图文更新2026-12-10'
+for p in problems:p['来源与更新时间']='源稿/31_文献.md；课堂推演自编；图文更新2026-12-11'
 if github:
  for p in problems:
   local=p.get('local_resource',p['相关教材位置'])
   p['local_resource']=local
   p['资源']='https://github.com/'+publication['repository']+'/blob/'+publication['branch']+'/'+publication['unit_path']+'/'+quote(local,safe='/#')
 problem_path.write_text(json.dumps(problems,ensure_ascii=False,indent=2),encoding='utf-8')
-report={'version':publication['version'] if github else 'local','parts':5,'thought_experiments':5,'body_code_experiments':5,'html_pages':sum(r['type']=='interactive' for r in resources),'video_count':sum(r['type']=='video' for r in resources),'frontier_cards':3,'images':sum(r['type']=='image' for r in resources),'local_missing':[],'frontend':'pending'}
-assert report['html_pages']==3 and report['images']==21 and report['video_count']==1
+report={'version':publication['version'] if github else 'local','parts':3,'thought_experiments':2,'body_code_experiments':1,'html_pages':sum(r['type']=='interactive' for r in resources),'video_count':sum(r['type']=='video' for r in resources),'frontier_cards':1,'images':sum(r['type']=='image' for r in resources),'local_missing':[],'frontend':'pending'}
+assert report['html_pages']==1 and report['images']==15 and report['video_count']==0
 (ROOT/'制作材料/结构核验.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(report,ensure_ascii=False,indent=2))

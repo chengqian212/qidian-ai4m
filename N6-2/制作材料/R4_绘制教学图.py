@@ -277,6 +277,8 @@ save(fig,'谱系','genealogy','教学联系不暗示历史因果；三个追问�
 
 from R7_重点图 import draw_focus_figures
 draw_focus_figures(globals())
+from R17_球体结果图 import draw_result
+records.append(draw_result())
 
 # Geometry checks tied to actual drawing parameters.
 p,a,b,d=endpoints();assert abs(np.linalg.norm(a)-1)<1e-12 and abs(np.linalg.norm(b)-1)<1e-12

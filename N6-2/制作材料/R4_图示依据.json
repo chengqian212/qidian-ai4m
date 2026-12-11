@@ -153,6 +153,13 @@
       "explains": "同一球壳内外的r与R定义、环坐标x及归一化q的物理含义",
       "source": "制作材料/R4_绘制教学图.py",
       "title": "圆环求和中R、r、x的含义"
+    },
+    {
+      "file": "F6-2p_均匀球引力.png",
+      "role": "result",
+      "title": "均匀实心球内外的引力大小",
+      "explains": "uniform sphere: linear interior magnitude and inverse-square exterior, continuous at r=R",
+      "source": "制作材料/R17_球体结果图.py"
     }
   ],
   "geometry_checks": "sphere intersections, equal normal angles, ring radius and local tangent projection constructed analytically",

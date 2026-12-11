@@ -94,7 +94,7 @@ def draw_focus_figures(h):
     assert abs(np.cos(beta)-(r-x)/s)<1e-12
 
     fig,axs=canvas('圆环求和中的几何量与无量纲坐标',2,height=5.9)
-    for ax,q,head in zip(axs,[1.5,.5],['壳外测量：r = 1.5R，q = 1.5','壳内测量：r = 0.5R，q = 0.5']):
+    for ax,q,head in zip(axs,[1.5,.5],['壳外测量：r = 1.5R','壳内测量：r = 0.5R']):
         title(ax,head);ax.set(xlim=(-1.25,2.0),ylim=(-1.65,1.40));circ(ax,1)
         segment(ax,(-1.14,0),(1.8,0),GRAY,1)
         for xx in [-.8,-.5,.1,.45,.75]:

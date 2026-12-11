@@ -469,7 +469,7 @@ function updateReading(){
  $(&#x27;coneTheta&#x27;).value=state.theta*180/Math.PI;$(&#x27;conePhi&#x27;).value=state.phi*180/Math.PI;
  $(&#x27;thetaValue&#x27;).value=(state.theta*180/Math.PI).toFixed(0)+&#x27;°&#x27;;$(&#x27;phiValue&#x27;).value=(state.phi*180/Math.PI).toFixed(0)+&#x27;°&#x27;;
  $(&#x27;cut&#x27;).setAttribute(&#x27;aria-pressed&#x27;,state.cut);$(&#x27;orbit&#x27;).setAttribute(&#x27;aria-pressed&#x27;,state.orbit);$(&#x27;orbit&#x27;).textContent=state.orbit?&#x27;暂停自转&#x27;:&#x27;开启自转&#x27;;
- $(&#x27;moduleKicker&#x27;).textContent=whole?&#x27;问题入口 · 对应第四部分&#x27;:outer?&#x27;壳内配对 · 对应第一部分&#x27;:&#x27;壳外圆环 · 对应第二、三部分&#x27;;
+ $(&#x27;moduleKicker&#x27;).textContent=whole?&#x27;问题入口 · 对应第三部分&#x27;:outer?&#x27;壳内配对 · 对应第一部分&#x27;:&#x27;壳外圆环 · 对应第二部分&#x27;;
  $(&#x27;moduleTitle&#x27;).textContent=whole?&#x27;一颗球，怎样合成引力？&#x27;:st===1?&#x27;先选一层薄球壳&#x27;:st===2?(outer?&#x27;让 P 连起两片球面&#x27;:&#x27;选择一个圆环&#x27;):st===3?(outer?&#x27;远片更大，拉力呢？&#x27;:&#x27;横向相消，轴向相加&#x27;):outer?&#x27;从一对，到整层球壳&#x27;:&#x27;把薄壳叠回实心球&#x27;;
  $(&#x27;moduleDescription&#x27;).textContent=whole?&#x27;以 P 的位置为界，分别研究包住它的外层和位于它以内的各层。&#x27;:outer?&#x27;这一层包住 P。用同一开口的反向窄锥，把近片与远片配起来。&#x27;:&#x27;P 在这一层之外。先合成每个圆环的力，再累加整层。&#x27;;
  $(&#x27;forceAddition&#x27;).hidden=true;$(&#x27;outerCalculations&#x27;).hidden=true;$(&#x27;innerCalculations&#x27;).hidden=whole||outer||st&lt;4;
