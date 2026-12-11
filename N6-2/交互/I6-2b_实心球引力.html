@@ -469,7 +469,7 @@ function updateReading(){
  $('coneTheta').value=state.theta*180/Math.PI;$('conePhi').value=state.phi*180/Math.PI;
  $('thetaValue').value=(state.theta*180/Math.PI).toFixed(0)+'°';$('phiValue').value=(state.phi*180/Math.PI).toFixed(0)+'°';
  $('cut').setAttribute('aria-pressed',state.cut);$('orbit').setAttribute('aria-pressed',state.orbit);$('orbit').textContent=state.orbit?'暂停自转':'开启自转';
- $('moduleKicker').textContent=whole?'问题入口 · 对应第四部分':outer?'壳内配对 · 对应第一部分':'壳外圆环 · 对应第二、三部分';
+ $('moduleKicker').textContent=whole?'问题入口 · 对应第三部分':outer?'壳内配对 · 对应第一部分':'壳外圆环 · 对应第二部分';
  $('moduleTitle').textContent=whole?'一颗球，怎样合成引力？':st===1?'先选一层薄球壳':st===2?(outer?'让 P 连起两片球面':'选择一个圆环'):st===3?(outer?'远片更大，拉力呢？':'横向相消，轴向相加'):outer?'从一对，到整层球壳':'把薄壳叠回实心球';
  $('moduleDescription').textContent=whole?'以 P 的位置为界，分别研究包住它的外层和位于它以内的各层。':outer?'这一层包住 P。用同一开口的反向窄锥，把近片与远片配起来。':'P 在这一层之外。先合成每个圆环的力，再累加整层。';
  $('forceAddition').hidden=true;$('outerCalculations').hidden=true;$('innerCalculations').hidden=whole||outer||st<4;
