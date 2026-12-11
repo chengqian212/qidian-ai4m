@@ -4,6 +4,7 @@ import json
 import hashlib
 import re
 import sys
+from html import escape as html_escape
 import nbformat
 from nbclient import NotebookClient
 from nbconvert import HTMLExporter
@@ -11,13 +12,25 @@ from jupyter_client import KernelManager
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
-from build_notebook import build
+from build_notebook import build, assemble
+
+# A dedicated raw HTML cell survives the target platform's Notebook importer.
+# Embed the complete model so import does not depend on fetching another page.
+resource_config = json.loads((ROOT/'制作材料/资源引用配置.json').read_text(encoding='utf-8'))
+entry_document = (ROOT/'交互/I6-2b_实心球引力.html').read_text(encoding='utf-8')
+entry_markup = ('<iframe src="'+html_escape(resource_config['entry_html'],quote=True)+'" '
+    'title="三维交互：一颗球的引力，怎样算？" width="100%" height="520" '
+    'style="display:block;width:100%;height:520px;border:0;border-radius:16px;background:#0e141c;" '
+    'allow="fullscreen" allowfullscreen srcdoc="'+html_escape(entry_document,quote=True)+'"></iframe>\n')
+(ROOT/'源稿/00a_三维入口.html').write_text(entry_markup,encoding='utf-8')
 
 files = sorted((ROOT/'源稿').glob('*'))
 cells = [{'id':'c'+p.stem.split('_')[0],
-          'cell_type':'code' if p.suffix=='.py' else 'markdown',
+          'cell_type':{'.py':'code','.md':'markdown','.html':'raw'}[p.suffix],
           'path':p.relative_to(ROOT).as_posix(),
-          'metadata':{'jupyter':{'source_hidden':True}} if p.stem.startswith('01_') else {}} for p in files if p.suffix in {'.md','.py'}]
+          'metadata':({'jupyter':{'source_hidden':True}} if p.stem.startswith('01_') else
+                      {'raw_mimetype':'text/html'} if p.suffix=='.html' else {})}
+         for p in files if p.suffix in {'.md','.py','.html'}]
 config = {'mode':'sources', 'metadata':{
     'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},
     'language_info':{'name':'python','version':sys.version.split()[0]},
@@ -27,15 +40,17 @@ cp.write_text(json.dumps(config,ensure_ascii=False,indent=2),encoding='utf-8')
 nbpath = ROOT/'notebook/N6-2_牛顿的球壳.ipynb'
 reuse_outputs = '--reuse-outputs' in sys.argv
 if reuse_outputs:
-    nb = nbformat.read(nbpath,as_version=4)
-    nb.metadata.update(config['metadata'])
-    assert [c.id for c in nb.cells] == [c['id'] for c in cells], '单元格身份有变，须重新运行'
-    for c,entry in zip(nb.cells,cells):
-        source = (ROOT/entry['path']).read_text(encoding='utf-8')
+    previous = nbformat.read(nbpath,as_version=4)
+    previous_code = {c.id:c for c in previous.cells if c.cell_type=='code'}
+    assert list(previous_code) == [c['id'] for c in cells if c['cell_type']=='code'], '代码格身份或顺序有变，须重新运行'
+    assembled,_ = assemble(cp)
+    nb = nbformat.from_dict(assembled)
+    for c in nb.cells:
         if c.cell_type == 'code':
-            assert c.source == source, '计算源码有变，须重新运行'
-        else:
-            c.source = source
+            old = previous_code[c.id]
+            assert old.source == c.source, '计算源码有变，须重新运行'
+            c.outputs = old.outputs
+            c.execution_count = old.execution_count
 else:
     build(cp, nbpath, overwrite=True)
     nb = nbformat.read(nbpath,as_version=4)

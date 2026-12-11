@@ -40,7 +40,7 @@ for path,cids in sorted(uses.items()):
  if f.stem=='谱系':r['role']='genealogy'
  if kind=='interactive':r['role']='entry_model' if f.name=='I6-2b_实心球引力.html' else 'deep_model'
  if r.get('role')=='entry_model':
-  r['presentation']={'c00':'iframe','c03':'link','c15':'link'}
+  r['presentation']={'c00a':'raw_html_iframe','c03':'link','c15':'link'}
  if github:
   r['local_path']=path
   r['path']=(publication['raw_base'] if kind=='image' else publication['pages_base'])+quote(path[3:],safe='/')

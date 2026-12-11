@@ -26,12 +26,12 @@ def assemble(config_path):
     cells, ids, inputs = [], set(), {config_path}
     for entry in config['cells']:
         cid, kind = entry['id'], entry['cell_type']
-        if not isinstance(cid,str) or not cid or cid in ids or kind not in ['markdown','code']:
+        if not isinstance(cid,str) or not cid or cid in ids or kind not in ['markdown','code','raw']:
             raise ValueError('单元格ID为空/重复，或类型不支持')
         ids.add(cid)
         path = local_file(root, entry['path']); inputs.add(path)
-        if path.suffix.lower() != ('.md' if kind == 'markdown' else '.py'):
-            raise ValueError('正文须为.md，Python计算须为.py')
+        if path.suffix.lower() != {'markdown':'.md','code':'.py','raw':'.html'}[kind]:
+            raise ValueError('正文须为.md，Python计算须为.py，HTML展示须为.html')
         source = path.read_text(encoding='utf-8')
         if any(ord(c) < 32 and c not in '\n\r\t' for c in source):
             raise ValueError(f'{entry["path"]}: 含异常控制字符，请修复源文件；不推测修补LaTeX')
